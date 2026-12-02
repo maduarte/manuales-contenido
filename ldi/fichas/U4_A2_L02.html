@@ -1,0 +1,328 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U4 A2 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U4 A2 L2 · Propiedades de las antiderivadas</h1>
+<p class="lead">Lección 2 de la Actividad 2 de la Unidad 4 del curso implementado, base de U4T2L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-propiedades-de-las-antiderivadas"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U4.html#U4T2L2"><i></i>Propuesta nueva · U4T2L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U4_A2_Clase 2_PropiedadesAntiderivadas</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Calcular antiderivadas usando sus propiedades algebraicas.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular antiderivadas de sumas, restas y múltiplos de potencias, proponiendo una forma, derivándola y ajustando sus coeficientes, y reescribiendo productos, raíces y fracciones antes de antiderivar.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo. Es la U4T2L2 de la ruta nueva: con la regla de la potencia de la L1 y dos propiedades heredadas de la derivada, el estudiante antideriva cualquier suma de múltiplos de potencias.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante usa dos propiedades, que salen de las de la derivada:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Una antiderivada</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(k \cdot f(x)\)</td>
+<td>\(k \cdot F(x)\)</td>
+<td>\((k F)' = k F' = k f\)</td>
+</tr>
+<tr>
+<td>\(f(x) + g(x)\)</td>
+<td>\(F(x) + G(x)\)</td>
+<td>\((F + G)' = F' + G' = f + g\)</td>
+</tr>
+</tbody>
+</table></div>
+<p>La resta es la suma con el múltiplo \(-1\), y una constante \(k\) tiene como antiderivada \(kx\). Escribe "una antiderivada" y no "la antiderivada", y agrega \(+ C\) cuando pide la familia.</p>
+<p>Calcula antiderivadas de expresiones como \(2x - 3x^2 + 4x^3 - 5x^4\) o \(\frac{2}{\sqrt{x}} - 3\sqrt{x} - \sqrt[4]{x}\). Antes de antiderivar, reescribe:</p>
+<ul>
+<li><strong>Raíces y fracciones como potencias:</strong> \(\frac{1}{\sqrt{x^3}} = x^{-3/2}\), \(\frac{1}{\sqrt[3]{x^2}} = x^{-2/3}\).</li>
+<li><strong>Productos y cocientes de polinomios como sumas:</strong> \((x + 1)(x - 2) = x^2 - x - 2\), \(\frac{x^2 + 1}{x^2} = 1 + x^{-2}\).</li>
+</ul>
+<p>Sabe que <strong>la antiderivada de un producto no es el producto de las antiderivadas</strong>: para \(x \cdot x\) daría \(\frac{x^2}{2} \cdot \frac{x^2}{2} = \frac{x^4}{4}\), cuya derivada es \(x^3\) y no \(x^2\). Tampoco divide por la constante en lugar de multiplicar: una antiderivada de \(a f - b g\) es \(aF - bG\), no \(\frac{F}{a} - \frac{G}{b}\).</p>
+<p>Comprueba cada antiderivada derivándola. Con la regla de la cadena de la Unidad 3 comprueba que \(-\frac{1}{x + a}\) es una antiderivada de \(\frac{1}{(x + a)^2}\).</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Usar antiderivadas para calcular integrales definidas: L3 (U4T2L3).</li>
+<li>Encontrar la antiderivada que toma un valor dado en un punto (el costo a partir del costo marginal): U4T3L3.</li>
+<li>Antiderivadas de \(\frac{1}{x}\), \(e^x\) y funciones trigonométricas: no están en la ruta (decisiones 8 y 9).</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> La definición de antiderivada y su familia, la tabla de la L1 y la regla de la potencia, con la pregunta de la familia de \(x^5\). Las propiedades de la derivada de una suma y de un múltiplo (Unidad 3).</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre funciones (decisión 2 del plan).</li>
+<li><strong>Construcción, proponer y ajustar.</strong> Para una antiderivada de \(6x^2\) se propone \(x^3\), porque su derivada tiene \(x^2\); se deriva, da \(3x^2\), y se ajusta el coeficiente: \(2x^3\). Con \(5x\) se propone una cuadrática \(ax^2 + bx + c\), se deriva y se obtienen \(a = \frac{5}{2}\) y \(b = 0\). La pregunta nueva es qué pasa con \(c\): cualquier valor sirve, y eso es la familia de la L1.</li>
+<li><strong>Construcción, el múltiplo.</strong> De \(\frac{5}{2}x^2 = 5 \cdot \frac{x^2}{2}\) sale la propiedad del múltiplo. Se conjetura y se comprueba derivando una antiderivada de \(\frac{x^2}{3}\) y de \(-3x^3\), y de \(k\), que es \(kx\).</li>
+<li><strong>Construcción, la suma.</strong> Con \(x^2 + 5x\) se propone \(ax^3 + bx^2\) y se ajustan los coeficientes; la antiderivada resultante es la suma de las antiderivadas de \(x^2\) y de \(5x\). La resta se obtiene con el múltiplo \(-1\). Una cápsula reúne las dos propiedades con su porqué.</li>
+<li><strong>Construcción, obstáculo.</strong> Un personaje propone, para \(x \cdot x\), multiplicar las antiderivadas: \(\frac{x^4}{4}\). El estudiante deriva y obtiene \(x^3\). Cierre: primero se multiplica, \(x \cdot x = x^2\), y después se antideriva. Lo mismo con \((x + 1)(x - 2)\), cuya antiderivada es \(\frac{x^3}{3} - \frac{x^2}{2} - 2x\).</li>
+<li><strong>Construcción, reescribir.</strong> El estudiante obtiene él mismo las filas de la tabla que hoy se entrega sin desarrollo (\(\frac{1}{x^3}\), \(\frac{1}{\sqrt{x}}\), \(\frac{1}{\sqrt{x^3}}\), \(\frac{1}{\sqrt[3]{x^2}}\)), reescribiendo cada una como potencia.</li>
+<li><strong>Construcción, regla de la cadena.</strong> Se comprueba derivando que \(-\frac{1}{x + a}\) es una antiderivada de \(\frac{1}{(x + a)^2}\), y se usa en \(\frac{2}{(x + 3)^2}\).</li>
+<li><strong>Sistematización.</strong> Diapositivas con las dos propiedades y su porqué, lo que no vale para el producto, la reescritura como potencias y la comprobación derivando.</li>
+<li><strong>Práctica.</strong> Las preguntas 1 a 6 actuales, que ya van de lo simple a lo compuesto, la pregunta 2 de 2.6 (\(\frac{10}{x^2} + \frac{2}{\sqrt[3]{x^2}}\)) y la familia de \(2x - 5x^2\) que hoy está en la L1.</li>
+<li><strong>Ticket.</strong> El verdadero o falso actual de seis filas, que ya incluye el producto y la división por la constante.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase construye las dos propiedades con un argumento claro y practica bien la reescritura como potencias. Se alarga con dos componentes de construcción que llegan después de la Práctica, entrega sin desarrollo una tabla que el estudiante podría obtener y deja el error del producto solo para el Ticket. Moodle tiene una clave errónea.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Antiderivada, familia y tabla de la L1; familia de \(x^5\); tarjeta con la familia de \(x^n\)</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.2)</td>
+<td>\(5x\): tipo de función, forma \(ax^2 + bx + c\), coeficientes; propiedad del múltiplo; conjeturar y comprobar para \(\frac{x^2}{3}\), \(-3x^3\) y \(kx^2\)</td>
+<td>8</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.3)</td>
+<td>\(x^2 + 5x\): forma \(ax^3 + bx^2\), coeficientes; propiedad de la suma; \(x^3 + 4x^2\); la resta; \(u - v\) y \(u + v\)</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Tabla de cuatro propiedades</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Tarjetas y familias de sumas de potencias, con raíces en las dos últimas</td>
+<td>6</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.6)</td>
+<td>Tabla de cinco antiderivadas entregada; tarjetas; \(\frac{10}{x^2} + \frac{2}{\sqrt[3]{x^2}}\); \(x^2 - \frac{4}{x^3} - \frac{3}{\sqrt{x^3}}\)</td>
+<td>4</td>
+<td>Construcción y Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.7)</td>
+<td>Antiderivadas de \(\frac{1}{(x + a)^2}\) y \(\frac{1}{(ax + b)^2}\) con la regla de la cadena; una combinación de ambas</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Verdadero o falso sobre seis familias</td>
+<td>6</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La constante \(c\) de la forma propuesta se descarta en silencio.</strong> Al ajustar \(ax^2 + bx + c\), cualquier \(c\) sirve, y es la familia de la L1. La clase lo pasa por alto.</li>
+<li><strong>No hay obstáculo.</strong> Multiplicar antiderivadas aparece solo en la última fila del Ticket, sin que la clase lo haya puesto en juego.</li>
+<li><strong>La tabla de 2.6 se entrega "sin demostración"</strong>, cuando cada fila sale de reescribir como potencia, que es justo lo que la Práctica acaba de ejercitar.</li>
+<li><strong>Dos componentes de construcción quedan después de la Práctica</strong> (2.6 y 2.7), y la Práctica queda en medio de la clase.</li>
+<li><strong>Demasiadas letras.</strong> Cada pregunta nombra funciones nuevas (\(u, v, w, j, h\) y sus mayúsculas), y en 2.3 \(f\) pasa a nombrar \(x^3\) dentro de la antiderivada de \(j\).</li>
+<li><strong>La Toma nota dice "la antiderivada"</strong> de la suma o del múltiplo, cuando la clase acaba de insistir en que hay infinitas.</li>
+<li><strong>La regla de la cadena trae una segunda fórmula</strong>, \(\frac{1}{(ax + b)^2}\), que la ruta nueva no pide y ninguna lección posterior usa.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Clave errónea en Moodle, pregunta 6 de 2.3.</strong> Marca como correcta \(x^6 + x^4\) para \(x^5 + 3x^3\). La correcta es \(\frac{x^6}{6} + \frac{3}{4}x^4\), como dice el guion.</li>
+<li><strong>Guion y Moodle.</strong> La cápsula de observación del guion sobre la antiderivada de una constante (\(k\) se escribe \(k \cdot x^0\) y su antiderivada es \(kx\)) no está en Moodle.</li>
+<li><strong>Evaluación de la Actividad 2, ítem 3.</strong> Moodle marca como verdadero que la familia de \(\frac{1}{4} \cdot \frac{1}{\sqrt{x}} + f(x)\) es \(\int_0^x t^{-1/2}\,dt + F(x) + C\). Esa integral vale \(2\sqrt{x}\), y una antiderivada de \(\frac{1}{4\sqrt{x}}\) es \(\frac{1}{2}\sqrt{x}\): la clave es falso. El ítem es una variante de la fila \(\sqrt{x} + g(x)\) del Ticket, que sí está bien. Importa porque la L6 nueva toma ejercicios de esa evaluación.</li>
+<li><strong>Redacción y notación.</strong> En el guion, "Nombre de la lección: Antiderivadas" (es "Propiedades de las antiderivadas") y una tabla inicial con 8 componentes para una clase que tiene 9; <code>x^frac{5}{4}</code> sin barra en la pregunta 6 de la Práctica; en el guion y en Moodle, <code>(G'(x)=g(x).\\)</code> sin abrir en 2.7; "Usa la ideas", "comparala" y "la la derivada".</li>
+<li><strong>Condiciones que faltan.</strong> \(\frac{1}{(ax + b)^2}\) pide \(a \neq 0\), y las familias con exponente negativo valen en un intervalo que no contiene el punto donde la función no está definida.</li>
+<li>Se verificaron y están correctas las demás claves: los coeficientes \(a = \frac{5}{2}\), \(b = 0\), \(a = \frac{1}{3}\), \(b = \frac{5}{2}\); las antiderivadas de \(\frac{x^2}{3}\), \(-3x^3\), \(kx^2\), \(x^3 + 4x^2\) y \(x^5 - 3x^3\); toda la Práctica; las tarjetas y las dos preguntas de 2.6; la antiderivada de \(x^2 - \frac{4}{x^3} - \frac{3}{\sqrt{x^3}}\), que es \(\frac{x^3}{3} + \frac{2}{x^2} + \frac{6}{\sqrt{x}}\); la de 2.7; y el Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> solo la función área del Recordemos (<code>8baba483ccf9</code>), que se reutiliza.</li>
+<li><strong>Tarjetas arrastrables:</strong> sus textos están en las IPD del guion. Se reutilizan todas.</li>
+<li>No hay GeoGebra, videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; las secuencias de 2.2 y 2.3, que proponen una forma y ajustan coeficientes; la Toma nota, con "una antiderivada"; la cápsula de la constante del guion; la Práctica completa; la pregunta 2 de 2.6 y la de 2.7 con \(\frac{2}{(x + 3)^2}\); el Ticket.</li>
+<li><strong>Sale:</strong> la tabla de 2.6 entregada sin desarrollo, que pasa a construirse; la fórmula de \(\frac{1}{(ax + b)^2}\), y con ella la parte \(-\frac{5}{(4x + 1)^2}\) de la pregunta 2 de 2.7; la mitad de las letras para funciones auxiliares.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si la regla de la cadena queda en esta clase.</strong> La ruta la pone como último paso, pero ninguna lección posterior de la ruta antideriva \(\frac{1}{(x + a)^2}\). Sin ese paso la clase se acorta en dos preguntas.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

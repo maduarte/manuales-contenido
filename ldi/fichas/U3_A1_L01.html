@@ -1,0 +1,303 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A1 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A1 L1 · Velocidad instantánea</h1>
+<p class="lead">Lección 1 de la Actividad 1 de la Unidad 3 del curso implementado, base de U3T1L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-velocidad-instantánea"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T1L1"><i></i>Propuesta nueva · U3T1L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A1_Lección1_DerivadaSignificado</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Comprender la definición de la velocidad instantánea de un objeto usando la idea de límites, e interpretarla como la pendiente de la recta tangente al gráfico de la posición en función del tiempo.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular la velocidad media de un objeto en intervalos de tiempo cada vez más cortos, obtener la velocidad instantánea como el límite de esas velocidades medias, interpretarla como la pendiente de la recta tangente al gráfico de la posición, y leer en un gráfico de posición dónde la velocidad es positiva, negativa o 0, y cuál de dos móviles va más rápido en un instante.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. Es la lección U3T1L1 de la ruta nueva: lleva la pendiente de la tangente de la Unidad 2 a un movimiento.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante distingue dos números:</p>
+<ul>
+<li><strong>Velocidad media entre dos instantes:</strong> el cambio de posición dividido por el tiempo transcurrido. En el gráfico de la posición es la pendiente de la recta secante. Es la razón de cambio media de la Unidad 1 aplicada a la posición.</li>
+<li><strong>Velocidad instantánea en un instante:</strong> el número al que se acercan las velocidades medias cuando el intervalo se achica. En el gráfico es la pendiente de la recta tangente.</li>
+</ul>
+<p>Escribe la velocidad instantánea en \(t_0\) como \(\lim_{t \to t_0} \frac{s(t) - s(t_0)}{t - t_0}\) y la calcula para la pelota con la estrategia de la Unidad 2: simplificar el cociente para \(t \neq t_0\) y evaluar.</p>
+<p>Lee la cercanía con un número elegido: en \(t = 0.6\) s, la velocidad media en un intervalo de largo \(h\) que parte en 0.6 vale \(-1.88 - 4.9h\), así que queda a menos de 0.01 m/s de \(-1.88\) cuando el intervalo dura menos de 0.002 s.</p>
+<p>Sabe que la velocidad tiene signo y la rapidez no. En la pelota, la velocidad baja todo el tiempo: es positiva mientras sube, 0 en lo más alto y negativa mientras cae. La rapidez disminuye al subir y aumenta al caer.</p>
+<p>Lee un gráfico de posición:</p>
+<ul>
+<li>Donde la tangente sube, la velocidad es positiva y la posición aumenta; donde baja, es negativa; donde es horizontal, vale 0.</li>
+<li>Entre dos móviles, en un mismo instante va más rápido el que tiene la tangente más empinada.</li>
+</ul>
+<p>Ya no calcula la velocidad en un instante dividiendo la posición por el tiempo.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La razón de cambio instantánea de cualquier cantidad, el nombre derivada, la notación \(f'(a)\), la recta tangente con su ecuación y los puntos sin derivada: A1 L2 (U3T1L2).</li>
+<li>La derivada como función y su signo para todos los \(x\): A1 L3 (U3T1L3).</li>
+<li>Estimar razones instantáneas con datos medidos, donde el intervalo no se puede achicar: U3T1L4.</li>
+<li>La aceleración como derivada de la velocidad: el proyecto de la unidad.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Recupera la razón de cambio media de la Unidad 1 (U1T1L2) y la recta tangente como límite de secantes del camino de la colina (U2T3L1 y U2T3L5: para \(x \neq 1\), la pendiente de la secante es \(1.2 - 0.8x\), y su límite en 1 es 0.4). Se conservan las dos preguntas del Recordemos, que leen pendientes de una secante y una tangente.</li>
+<li><strong>Contexto.</strong> Una pelota se lanza hacia arriba desde 1.5 m a 4 m/s. Su altura es \(s(t) = 1.5 + 4t - 4.9t^2\), en metros, con \(t\) en segundos; sube hasta 0.41 s, llega a 2.32 m y toca el suelo a los 1.10 s. Se pregunta cómo cambia su velocidad mientras sube y mientras cae. La respuesta esperada separa velocidad y rapidez.</li>
+<li><strong>Construcción, velocidad media.</strong> El estudiante calcula la velocidad media entre dos instantes y la reconoce como pendiente de la secante.</li>
+<li><strong>Construcción, obstáculo.</strong> Se pide la velocidad a los 0.6 s. Un diálogo pone en juego el error: un personaje divide la altura por el tiempo, \(\frac{s(0.6)}{0.6} = \frac{2.136}{0.6} = 3.56\) m/s. El otro recuerda que a los 0.6 s la pelota ya baja, así que la velocidad tiene que ser negativa. El estudiante decide quién tiene razón con el gráfico.</li>
+<li><strong>Construcción, intervalos que se achican.</strong> Una tabla de velocidades medias a los dos lados de 0.6, con intervalos de 0.1, 0.01 y 0.001 s: −2.37, −1.929 y −1.8849 después de 0.6, y −1.39, −1.831 y −1.8751 antes. Las dos columnas se acercan a −1.88. Una pregunta lee la cercanía con un número elegido: qué tan corto debe ser el intervalo para que la velocidad media quede a menos de 0.01 m/s de −1.88.</li>
+<li><strong>Construcción, el límite.</strong> Para \(t \neq 0.6\), la velocidad media entre 0.6 y \(t\) vale \(4 - 4.9(t + 0.6)\), y su límite cuando \(t\) tiende a 0.6 es \(-1.88\). Una cápsula nombra la velocidad instantánea como ese límite.</li>
+<li><strong>Construcción, la tangente.</strong> Con el recurso de GeoGebra, el estudiante acerca el segundo punto y ve que la secante se acerca a la tangente: la velocidad instantánea es la pendiente de la tangente. Una cápsula reúne la definición, la lectura en el gráfico y el signo.</li>
+<li><strong>Sistematización.</strong> Velocidad media y secante, velocidad instantánea como límite y como tangente, velocidad y rapidez.</li>
+<li><strong>Práctica.</strong> El globo aerostático (signo de la velocidad en cuatro puntos) y la carrera de Patricio y Elizabeth (quién va más rápido en cuatro instantes y cuándo alcanza Patricio su mayor velocidad).</li>
+<li><strong>Ticket.</strong> El ascensor: signo de la velocidad en los puntos marcados.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega a la definición con el límite, la calcula a los 2 m de altura y la practica en gráficos. Le faltan un obstáculo, una tabla que muestre las velocidades medias acercándose desde los dos lados y una separación clara entre velocidad y rapidez.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Secante y tangente como límite de secantes; leer el tipo y la pendiente de dos rectas</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación</td>
+<td>Caída libre, la Luna, MRUA; lanzar una goma; el gráfico es una parábola</td>
+<td>2</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Analizando la situación</td>
+<td>Deslizador de \(v_0\); velocidad media como pendiente de la secante; instante en que la altura es 2 m; tres velocidades medias; la secante se acerca a la tangente; cápsula; cálculo del límite (era una animación narrada en el guion)</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Velocidad media; velocidad instantánea con \(t \to t_\star\) y con \(\Delta t \to 0\); la tangente</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Globo aerostático; carrera de Patricio y Elizabeth</td>
+<td>5</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Secante, tangente y límite, con desplegables</td>
+<td>4 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Ascensor: arrastrar el signo de la velocidad a nueve puntos</td>
+<td>1</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> Ninguna pregunta pone a prueba una idea previa del estudiante. La velocidad a los 2 m se calcula mientras la pelota sube, donde dividir la altura por el tiempo también da un número positivo, y el error no se nota.</li>
+<li><strong>Velocidad y rapidez se mezclan.</strong> La respuesta esperada a "¿cómo cambia la velocidad?" describe la rapidez ("sube cada vez más lento, cae cada vez más rápido"). Después, la clase usa la velocidad con signo: 2.491 positivo "porque sube", y velocidades negativas en la Práctica. Con la rapidez, la velocidad de la pelota parecería bajar y luego subir, y con el signo baja todo el tiempo.</li>
+<li><strong>La velocidad media se ve de un solo lado.</strong> Las tres velocidades medias tienen \(t_A &lt; t_B\), así que el estudiante no ve que por los dos lados se llega al mismo número.</li>
+<li><strong>El contexto se alarga con física.</strong> La Luna, el MRUA y el deslizador de \(v_0\) no sirven a la idea de la clase. La pregunta del deslizador pide describir cambios de altura máxima y tiempo de vuelo, que no se usan después.</li>
+<li><strong>La cápsula define antes de calcular.</strong> La cápsula de la Construcción define la velocidad instantánea como pendiente de la tangente, y el límite aparece después como motivación. El orden de la ruta es el inverso: primero el límite de velocidades medias, después la tangente.</li>
+<li><strong>El cálculo era un video.</strong> La animación narrada (IPV 2 del guion) ya está como texto en Moodle; queda así (decisión 5 del plan), dividida en pasos con preguntas.</li>
+<li><strong>La Práctica sirve.</strong> El globo y la carrera son buenos contextos de lectura. En la carrera, el eje dice "s [m]" para dos ciclistas que dan una vuelta a un parque: lo que se grafica es la distancia recorrida, no la posición.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>El punto fijo del recurso no está a 2 m.</strong> En <code>sfym9jg8</code>, el punto fijo está en \(t = 0.15394\), donde la altura es 1.99964 m. El instante exacto es \(t = 0.15408\) y la velocidad exacta a 2 m es \(\sqrt{6.2} \approx 2.490\) m/s, no 2.491. Las claves 3.001, 2.756 y 2.496 calzan con el recurso; con \(t_B = 0.154\), como dice el texto, darían 3.000, 2.755 y 2.496. Moodle acepta solo el valor de la clave.</li>
+<li><strong>El signo de \(g\).</strong> Moodle dice que \(g\) es "la aceleración de gravedad" y que es negativa, y el modelo escribe \(-\frac{1}{2}g\,t^2\) con \(g = 9.8\). El guion decía "módulo de la aceleración de gravedad", que es lo correcto.</li>
+<li><strong>Recordemos, pregunta 2.</strong> Moodle dice "tangente a la función \(f(x)\)" y la imagen rotula \(g(x)\), como el guion. La opción "1/2," lleva una coma de más.</li>
+<li><strong>Notación.</strong> \(t_\star\) para el instante fijo; "seg" y "s" mezclados; "9,8" con coma; en el guion, LaTeX roto en varias líneas (<code>\\(2\\,m)</code>, <code>(\\dfrac{m}{seg}</code>).</li>
+<li><strong>Redacción.</strong> "pasa esos puntos" (es "pasa por esos puntos"); "se parece cada vez a la recta tangente" (falta "más"); "la recta secante se transforma en la recta tangente", que la secante nunca hace: se acerca a ella.</li>
+<li><strong>Ticket.</strong> La imagen del ascensor no está en el respaldo de Moodle, así que la clave no se verificó.</li>
+<li>Se verificaron y están correctas: las pendientes del Recordemos (2 y −2), la clave de la parábola, el instante 0.154, el cálculo simplificado \(4 - 4.9(0.154 + t)\), las claves del globo (A y B positivas, C cero, D negativa) y las de la carrera.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>xtmjqvrh</code> (secante que pasa a tangente, Activación); <code>sfym9jg8</code> (secante entre un punto fijo y uno móvil), que hay que rehacer con el punto fijo en \(t = 0.6\) y el punto móvil a los dos lados; <code>nsrsjpsc</code> (secante y tangente en \(B\)); <code>fzpew3bz</code> (tangente sobre el gráfico de Patricio). Sale <code>zqcmprdx</code> (deslizador de \(v_0\)).</li>
+<li><strong>Imágenes:</strong> las dos rectas del Recordemos (<code>15f80c93346f</code>, <code>31ce3bdd3252</code>), el gráfico de la pelota con \(A\) y \(B\) (<code>df66966662d9</code>, <code>79bd02adcd17</code>), la tangente de la definición (<code>65764cebdb04</code>, <code>d90dd5573894</code>), el globo (<code>b06c36bdcf35</code>), la carrera (<code>605e1b6ff69b</code>) y el ascensor (IPD 3 del guion). Se reutilizan, redibujados en la paleta MatCon, con el gráfico de la pelota marcado en 0.6 s. Salen las dos capturas del deslizador (<code>e23369b5db53</code>, <code>6436c6487e4b</code>).</li>
+<li><strong>Videos:</strong> el gif de la astronauta (IPV 1) ya estaba tachado en el guion. La animación del cálculo (IPV 2) pasa a texto con preguntas.</li>
+<li>No hay personajes. El diálogo del obstáculo es nuevo.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; el modelo de la pelota; la velocidad media como pendiente de la secante; la secante que se acerca a la tangente; el cálculo del límite simplificando el cociente, en \(t = 0.6\); la Toma nota, con \(t_0\) en lugar de \(t_\star\) y el límite antes que la tangente; el globo, la carrera y el ascensor.</li>
+<li><strong>Sale:</strong> la Luna y el MRUA; el deslizador de \(v_0\) y su pregunta; el cálculo a los 2 m de altura, que exige resolver una ecuación cuadrática; la versión con \(\Delta t \to 0\) en la Toma nota, que entra en la L2 con \(h\); la pregunta de la parábola, que pasa a la Activación si hace falta.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Notación del instante fijo:</strong> \(t_0\), \(a\) o \(t_\star\) (decisión 18). La ficha usa \(t_0\) en el movimiento y \(a\) desde la L2, como la ruta.</li>
+<li><strong>Si el límite se calcula con álgebra o solo con la tabla.</strong> La ruta dice "como en la Unidad 2", y U2T3L5 deja la estrategia de simplificar el cociente. Calcularlo aquí alarga la clase; dejarlo para la L2 la deja sin el número exacto.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

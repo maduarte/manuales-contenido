@@ -1,0 +1,388 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U1 A2 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U1 A2 L3 · Componiendo gráficos</h1>
+<p class="lead">Lección 3 de la Actividad 2 de la Unidad 1 del curso implementado, base de U1T2L3 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-componiendo-gráficos"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U1.html#U1T2L3"><i></i>Propuesta nueva · U1T2L3</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U1_A2_Clase 3: Composición</code>; copia ajustada <code>Copia de LDI_U1_A2_Clase 3: Composición</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Evaluar la composición de funciones representadas por gráficos e interpretar el resultado en un problema en contexto.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Evaluar una composición leyendo los gráficos de las dos funciones, estimar su recorrido, y reconocer las traslaciones y los estiramientos de un gráfico como composiciones con funciones afines.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong>. La clase se parte en dos: la composición de gráficos va a U1T2L3 y el modelo del globo, a U1T2L4</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. Corresponde a U1T2L3 de la ruta nueva, "Componer gráficos". Lo que la clase implementada hace con el globo pasa a U1T2L4 (ver "Lo que queda para otras lecciones").</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante lee en un gráfico el dominio de una función en el eje horizontal y su recorrido en el eje vertical, con rectas verticales y horizontales que recorren el plano.</p>
+<p>Evalúa una composición con dos gráficos: para calcular \(f(g(a))\), lee \(g(a)\) en el eje vertical del gráfico de \(g\) y busca ese número en el eje horizontal del gráfico de \(f\).</p>
+<p>Estima el recorrido de una composición: los valores que toma \(f\) en los valores de \(g\) que están en su dominio. Con \(f(x) = 2x(1 - x)\) y \(g(x) = x^2\), las dos en \([0, 1]\):</p>
+<ul>
+<li>\(g\) toma todos los valores de \([0, 1]\), así que \(f \circ g\) toma los mismos valores que \(f\): su recorrido es \([0, 0.5]\).</li>
+<li>\(f\) toma solo los valores de \([0, 0.5]\), así que \(g \circ f\) toma los valores de \(g\) en ese intervalo: su recorrido es \([0, 0.25]\).</li>
+</ul>
+<p>Reconoce las transformaciones de un gráfico como composiciones con funciones afines:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Composición</th>
+<th>Efecto en el gráfico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(f(x - h)\)</td>
+<td>primero \(x - h\), después \(f\)</td>
+<td>traslada \(h\) unidades a la derecha</td>
+</tr>
+<tr>
+<td>\(f(x) + k\)</td>
+<td>primero \(f\), después \(x + k\)</td>
+<td>traslada \(k\) unidades hacia arriba</td>
+</tr>
+<tr>
+<td>\(a \cdot f(x)\)</td>
+<td>primero \(f\), después \(a x\)</td>
+<td>estira en vertical</td>
+</tr>
+<tr>
+<td>\(f\left(\frac{x}{c}\right)\), con \(c &gt; 1\)</td>
+<td>primero \(\frac{x}{c}\), después \(f\)</td>
+<td>estira en horizontal: lo que \(f\) hace entre 0 y 1, \(f\left(\frac{x}{c}\right)\) lo hace entre 0 y \(c\)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ya no comete este error: creer que \(f(x - 3)\) mueve el gráfico hacia la izquierda por el signo menos. Sabe explicarlo con la composición: en \(x = 3\), \(f(x - 3)\) vale \(f(0)\), así que lo que \(f\) hacía en 0, \(f(x - 3)\) lo hace en 3.</p>
+<p>Sabe que GeoGebra entrega la fórmula de una composición sin simplificar, y la simplifica: con \(f(x) = -x + 7\) si \(x \le 6\) y \(f(x) = x - 5\) si \(x &gt; 6\), y \(g(x) = 3x\), \(f(g(x))\) cambia de tramo en \(x = 2\) y \(g(f(x))\) en \(x = 6\). La función que se aplica primero mueve el cambio de tramo; la que se aplica después no lo mueve.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li><strong>El globo, a U1T2L4 (Práctica de aplicación).</strong> La clase implementada ajusta a mano un modelo afín a cada tabla, mide su calidad con las diferencias absolutas, discute un criterio en pareja, compone los dos modelos y pide estimar cuándo revienta el globo. U1T2L4 conserva ese camino y lo cierra con un número. Cifras verificadas, con 701 mbar a 3000 m:
+<ul>
+<li>Altura según tiempo: la recta de mínimos cuadrados es \(h(t) \approx 182.2t + 492.9\); la de los personajes, \(185t + 500\), es razonable.</li>
+<li>Presión según altura: con el modelo de los personajes, \(p(h) = -0.1h + 1000\), la composición da \(-18.5t + 950\) y el globo revienta a los \(\frac{550}{18.5} \approx 29.7\) minutos. Con la recta de mínimos cuadrados para la presión, unos 31.6 minutos.</li>
+<li>La presión baja cerca de un 12 % cada 1000 m (factor 0.88). Con un modelo exponencial para la presión, unos 37.8 minutos. El modelo elegido cambia la respuesta, que es lo que la ruta pide mostrar.</li>
+</ul></li>
+<li>La inversa como reflejo del gráfico: U1T3L1.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El gráfico de una función es el conjunto de puntos \((x, f(x))\). Completar la tabla de una función a partir de su gráfico, con el gráfico actual (\(f(-3) = -3\), \(f(0) = 2\), \(f(4) = 4\)).</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja con gráficos sin fórmula (decisión 2 del plan).</li>
+<li><strong>Construcción, dominio y recorrido en un gráfico.</strong> Con dos deslizadores de GeoGebra, una recta vertical \(x = b\) y una horizontal \(y = a\): el dominio son los \(b\) cuya recta corta el gráfico, y el recorrido, los \(a\) cuya recta lo corta. Ejemplo: la función definida en \([0, 10]\) con recorrido \([-4, 2.25]\).</li>
+<li><strong>Construcción, evaluar con dos gráficos.</strong> Con los gráficos de \(f\) (rojo) y \(g\) (azul), con los ejes numerados, el estudiante calcula \(f(g(-4))\): lee \(g(-4) = -2\) en el eje vertical, busca \(-2\) en el eje horizontal del gráfico de \(f\) y lee \(f(-2) = 0\). Una cápsula breve fija el procedimiento.</li>
+<li><strong>Construcción, recorrido de una composición.</strong> \(f(x) = 2x(1 - x)\) y \(g(x) = x^2\) en \([0, 1]\), con un deslizador para \(x\) en cada gráfico. Primero la tabla en 0, 0.5 y 1; después los recorridos \([0, 0.5]\) de \(f \circ g\) y \([0, 0.25]\) de \(g \circ f\); al final, asociar cada gráfico con su composición.</li>
+<li><strong>Construcción, obstáculo.</strong> Con un gráfico conocido, por ejemplo \(f(x) = x^2\), un personaje anticipa que \(f(x - 3)\) se mueve 3 unidades hacia la izquierda, por el signo menos. El otro calcula \(f(x - 3)\) en \(x = 3\): vale \(f(0) = 0\), así que el vértice quedó en 3. GeoGebra lo muestra. Cierre: en \(f(x - h)\), \(x - h\) se aplica primero, y lo que \(f\) hacía en un valor, \(f(x - h)\) lo hace \(h\) unidades más a la derecha.</li>
+<li><strong>Construcción, las cuatro transformaciones.</strong> \(f(x) + k\), \(a \cdot f(x)\) y \(f\left(\frac{x}{c}\right)\), cada una escrita como composición. Se retoman los parámetros de U1T1L4: \(a(x - h)^2 + k\) es \(x^2\) compuesta con funciones afines. Cápsula con la tabla del Logro.</li>
+<li><strong>Construcción, GeoGebra.</strong> La función por tramos \(f\) y \(g(x) = 3x\): graficar \(f(g(x))\) y \(g(f(x))\), simplificar la fórmula que entrega GeoGebra, y observar dónde cambia de tramo cada una.</li>
+<li><strong>Sistematización.</strong> Diapositivas con dominio y recorrido en el gráfico, la evaluación con dos gráficos, el recorrido de una composición y la tabla de transformaciones.</li>
+<li><strong>Práctica.</strong> Completar la tabla de \(f\), \(g\), \(g \circ f\) y \(f \circ g\) con los gráficos rojo y azul, con las claves corregidas; reconocer en gráficos las transformaciones de una función; dominio y recorrido de una composición leídos en dos gráficos.</li>
+<li><strong>Ticket.</strong> Los gráficos actuales de \(f\) y \(g\): dominio y recorrido de \(f\), \(g\) y \(f \circ g\), con más de dos alternativas por hueco, más un gráfico de \(f(x - 2)\) para identificar.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase son dos lecciones en una, con 13 componentes. La primera mitad lee dominio y recorrido en un gráfico y compone gráficos en dos preguntas. La segunda retoma el globo: ajusta un modelo afín a cada tabla, compone los modelos y pide estimar cuándo revienta. La composición de gráficos queda corta, sin cápsula ni obstáculo, y la pregunta del globo no se cierra con un número. La segunda mitad tiene varias claves erróneas.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Gráfico como conjunto de puntos; completar una tabla desde el gráfico</td>
+<td>6 huecos</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Toma nota: dominio y recorrido a partir de un gráfico</td>
+<td>Rectas verticales y horizontales con GeoGebra; una función en \([0, 10]\) y otra que se extiende sin fin</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Tabla de \(f\), \(g\), \(g \circ f\), \(f \circ g\) desde dos gráficos; tabla de \(f \circ g\)</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>\(2x(1 - x)\) y \(x^2\) en \([0, 1]\): tabla, recorridos, identificar gráficos</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Trabajemos con GeoGebra</td>
+<td>Componer una función por tramos con \(3x\); simplificar; qué tipo de función resulta</td>
+<td>3</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Presentando una situación</td>
+<td>El globo de la L1; diálogo: no todos los valores se pueden componer</td>
+<td>—</td>
+<td>Contexto de U1T2L4</td>
+</tr>
+<tr>
+<td>Analizando la situación</td>
+<td>Ajustar una recta a la altura con deslizadores; describir el proceso; tabla de diferencias absolutas</td>
+<td>3</td>
+<td>U1T2L4</td>
+</tr>
+<tr>
+<td>Analizando la situación (en pareja)</td>
+<td>Comparar modelos; criterio A</td>
+<td>2</td>
+<td>U1T2L4</td>
+</tr>
+<tr>
+<td>Reflexionemos (video y texto)</td>
+<td>Errores del modelo; extrapolación</td>
+<td>—</td>
+<td>U1T2L4</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Volver a ajustar; extrapolar la altura; rango de validez</td>
+<td>3</td>
+<td>U1T2L4</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Ajustar una recta a la presión; diferencias; extrapolar; rango de validez; cápsula del modelo exponencial</td>
+<td>5</td>
+<td>U1T2L4</td>
+</tr>
+<tr>
+<td>Analizando la situación</td>
+<td>Diálogo con los modelos de los personajes; componer; estimar el tiempo en GeoGebra</td>
+<td>2</td>
+<td>U1T2L4</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>8 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Dominio y recorrido de \(f\), \(g\) y \(f \circ g\) desde gráficos</td>
+<td>6 huecos</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La composición de gráficos ocupa dos preguntas.</strong> No hay cápsula que diga cómo se evalúa \(f(g(a))\) con dos gráficos; la Toma nota trata del dominio y el recorrido de una sola función.</li>
+<li><strong>No hay obstáculo.</strong> El error de leer \(g(a)\) y buscarlo otra vez en el eje vertical, o el de mover \(f(x - h)\) hacia la izquierda, no aparecen.</li>
+<li><strong>Las traslaciones no están.</strong> La ruta nueva las agrega aquí, unidas a los parámetros de U1T1L4.</li>
+<li><strong>El ejemplo de la función que se extiende sin fin afirma más de lo que el gráfico muestra.</strong> La Toma nota concluye \(\operatorname{Dom}(g) = ]-\infty, 4[\) y \(\operatorname{Rec}(g) = [-3, \infty[\) desde una ventana del gráfico. En la imagen, la curva sale por arriba cerca de \(x = 3.4\), y nada muestra qué pasa en 4. Hacia la izquierda, las oscilaciones crecen; si siguen creciendo, la curva baja de \(-3\) más allá de la ventana y el recorrido son todos los reales. El texto admite que "no podemos chequear esto" y concluye igual. Es el mismo problema que U1T1L3 enseña con tablas: una ventana de valores no basta.</li>
+<li><strong>La respuesta de la actividad de GeoGebra deja un hueco.</strong> Para mostrar que componer dos funciones afines por tramos da una función afín por tramos, dice que "en cada tramo estamos frente a una composición de funciones lineales". Falta partir cada tramo de la función de adentro donde sus valores cruzan un cambio de tramo de la de afuera. La pregunta 3 dice "las dos funciones lineales" donde quiere decir "por tramos".</li>
+<li><strong>El globo no se cierra.</strong> La última pregunta pide estimar en GeoGebra cuándo revienta, sin retroalimentación. Con los modelos de los personajes, el globo revienta a los 29.7 minutos.</li>
+<li><strong>El diálogo de la segunda mitad ya trae el obstáculo de la L1</strong> ("no todos los valores se pueden componer"), que en la ruta nueva va en U1T2L1.</li>
+<li><strong>Léxico.</strong> "Lineal" para las funciones \(mt + b\); el Tema 1 de la ruta nueva dice afín.</li>
+<li><strong>El Ticket da dos alternativas por hueco,</strong> así que se acierta la mitad al azar.</li>
+<li><strong>Trabajo manuscrito y foro.</strong> Tres entregas de archivos de GeoGebra, preguntas en pareja y un foro (decisión 17).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Clave errónea en la tabla de \(f \circ g\).</strong> En \(x = 5\), la clave es \(-2\). En el gráfico, \(g(5) \approx 1\) y \(f(1) \approx -0.6\), así que \(f(g(5)) \approx -0.6\). La copia ajustada anota que la plataforma no aceptaba \(-2\).</li>
+<li><strong>El gráfico de \(f\) y \(g\) no tiene números en los ejes</strong>, y los dos ejes dicen "y". La copia ajustada pide numerarlos; la imagen de Moodle no cambió. Leído con la cuadrícula, \(f(4) \approx 3.5\), \(g(f(4)) \approx 2.8\) y \(f(g(4)) \approx 2.1\), frente a las claves 3.4, 2.6 y 2; hay que fijar las claves al redibujarlo.</li>
+<li><strong>Retroalimentación de GeoGebra.</strong> La forma simplificada de \(g(f(x))\) pone el cambio de tramo en \(x = 2\); va en \(x = 6\), donde cambia \(f\): \(g(f(x)) = -3x + 21\) si \(x \le 6\) y \(3x - 15\) si \(x &gt; 6\).</li>
+<li><strong>Claves de las tablas de diferencias.</strong> En las dos tablas (altura y presión), la clave de "estimación del modelo" es el dato y la de "diferencia absoluta" es 0, así que ningún modelo pasa. El guion pide no validar.</li>
+<li><strong>Estimación de la altura a los 7 minutos.</strong> Con \(185t + 500\), la clave es 1900; es 1795. Las otras tres (2720, 6050, 7900) están bien.</li>
+<li><strong>Estimación de la presión.</strong> Con \(-0.1h + 1000\), a 7000 m la clave es 540 y es 300; a 11 000 m la clave es 420 y es \(-100\). La retroalimentación espera justamente un valor negativo a 11 000 m.</li>
+<li><strong>Las preguntas de ajuste aceptan solo los números de los personajes</strong> (185 y 500; \(-0.1\) y 1000; \(-18.5\) y 950), aunque cada estudiante elige su modelo. El guion pedía rangos, y los de la altura son demasiado amplios: \(b\) entre \(-2000\) y 2000 acepta rectas que no pasan cerca de los datos.</li>
+<li><strong>Notación de la composición.</strong> En la pregunta final, Moodle escribe "\(h(t) =\)" para la presión según el tiempo; es \((p \circ h)(t)\).</li>
+<li><strong>Pauta para el profesor del guion.</strong> Con \(185t + 500\), la diferencia en \(t = 5\) es \(-95\), no \(-105\). Las demás (0, 200, 145, \(-120\), 125) están bien.</li>
+<li><strong>Toma nota de dominio y recorrido.</strong> Moodle dice dos veces "trazando una recta vertical \(y = a\)"; es horizontal. La imagen de la función que se extiende sin fin la rotula \(f\), y el texto la llama \(g\). El ejemplo del guion original es otro, con errores (\(b \in ]1, 2]\) contradice el recorrido que incluye 2), y quedó obsoleto.</li>
+<li><strong>Guion y Moodle.</strong> El guion original omite la \(t\) en la fórmula de Nicolás; la copia ajustada y Moodle la agregan. Moodle reemplaza la animación del Reflexionemos por un video con su texto.</li>
+<li><strong>Redacción.</strong> Decimales con coma (\(-0,1\); \(-18,5\); "0,5" en las alternativas); "de modelo de ir reduciendo el error" (es "de modo de"); "la presión del globo" por la presión atmosférica; la pista escribe "\(f(g(x)\)" sin cerrar.</li>
+<li><strong>No se pudo verificar</strong> la asociación de los gráficos de \(f \circ g\) y \(g \circ f\) (la imagen no está en el respaldo) ni el Ticket contra sus gráficos, que tampoco están. Las claves del Ticket son coherentes entre sí: como el recorrido de \(g\) es el dominio de \(f\), \(\operatorname{Dom}(f \circ g) = \operatorname{Dom}(g)\).</li>
+<li>Se verificaron y están correctas: el Recordemos (\(-3\), \(-2\), 2, 1, 0, 4), la fila de \(x = -4\), la tabla de \(2x(1 - x)\) y \(x^2\) y sus recorridos, la forma simplificada de \(f(g(x))\), la extrapolación a los 18 minutos (3830 m) y la composición de los personajes (\(-18.5t + 950\)).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes de la composición de gráficos:</strong> el gráfico del Recordemos (<code>c08e2c4b35a6</code>), las dos funciones de la Toma nota (<code>f15fc240911f</code>, <code>046338c9d68e</code>) y los gráficos rojo y azul (<code>85bdd654cb99</code>). Se reutilizan, redibujados en la paleta MatCon; el rojo y azul, con los ejes numerados.</li>
+<li><strong>GeoGebra:</strong> las rectas vertical y horizontal con deslizador (<code>funcion 01.ggb</code> y <code>funcion 02.ggb</code>, en la carpeta <code>Geogebra A2_L3</code> de Drive), y los gráficos de \(2x(1 - x)\) y \(x^2\) con un deslizador cada uno. Se conservan. Hace falta uno nuevo para las transformaciones.</li>
+<li><strong>Para U1T2L4:</strong> las imágenes del Reflexionemos (<code>60e194d6221d</code>, <code>3a08e8b6e2ca</code>, <code>8233ac213bf3</code>: los datos, los errores y la extrapolación), los dos ajustes con deslizadores (hechos en Desmos, <code>l1obnottki</code> y <code>knsjrqtckc</code>; hay que rehacerlos en GeoGebra) y la cápsula del modelo exponencial de la presión.</li>
+<li><strong>Video del Reflexionemos.</strong> Narraba que los datos no siguen una recta, que el error se mide con la distancia vertical entre el dato y la recta, cómo se ajusta una recta probando parámetros y qué es extrapolar. Su texto pasa a U1T2L4; el video no se reutiliza (decisión 5 del plan).</li>
+<li><strong>Personajes:</strong> Alejandra y Nicolás, en los diálogos de la segunda mitad.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; la Toma nota de dominio y recorrido con el ejemplo de \([0, 10]\); las dos tablas de los gráficos rojo y azul, con las claves corregidas; la Práctica de \(2x(1 - x)\) y \(x^2\); la actividad de GeoGebra de la función por tramos, con la retroalimentación corregida; el Ticket, con más alternativas. Para U1T2L4: el ajuste de las dos rectas, la tabla de diferencias, el criterio A, la extrapolación, el rango de validez y la cápsula del modelo exponencial.</li>
+<li><strong>Sale:</strong> el ejemplo de la función que se extiende sin fin, o pasa a darse con su expresión; las entregas de archivos y el foro (decisión 17); el diálogo que anticipa que no todos los valores se pueden componer, que ya está en U1T2L1; el video.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El obstáculo de U1T2L3.</strong> La ruta no marca uno. Esta ficha propone la traslación \(f(x - 3)\), que el estudiante mueve hacia la izquierda por el signo menos y que la composición explica. La otra opción es buscar \(g(a)\) en el eje vertical del gráfico de \(f\). Si se acepta, habría que marcarlo en la ruta.</li>
+<li><strong>La función que se extiende sin fin.</strong> Se puede dar con su expresión, para que el dominio y el recorrido se justifiquen, o sacarla y dejar el ejemplo de \([0, 10]\). Mostrar en la clase que una ventana no basta retomaría el obstáculo de U1T1L3.</li>
+<li><strong>El largo de U1T2L4.</strong> La versión implementada ajusta dos modelos, discute en pareja y compara criterios. Como Práctica de aplicación quizás no cabe entera; el criterio A y la comparación en pareja son lo primero que podría salir. Además sigue abierta la decisión 4 de la ruta: globo o recorrido de frenado.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

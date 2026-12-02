@@ -1,0 +1,313 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A4 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A4 L1 · Derivada de funciones exponenciales</h1>
+<p class="lead">Lección 1 de la Actividad 4 de la Unidad 3 del curso implementado, base de U3T2L4 y U3T2L6 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-derivada-de-funciones-exponenciales"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T2L4"><i></i>Propuesta nueva · U3T2L4</a><a style="--c:#423475" href="../ruta_U3.html#U3T2L6"><i></i>Propuesta nueva · U3T2L6</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A4_Lección1_DerivadaExponencial</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Resolver problemas en contexto que involucran la derivada de funciones exponenciales.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Reconocer que la derivada de una exponencial \(b^x\) es proporcional a la misma función, obtener que en la base \(e\) la constante es 1 y que \((e^x)' = e^x\), derivar funciones con \(e^{kx}\) combinando las reglas del producto, el cociente y la cadena, y usarlas para encontrar el máximo de un modelo de concentración de alcohol y evaluar si la conclusión del modelo se sostiene con los datos.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo. Es U3T2L4 en la ruta nueva: la primera regla de una función que no es potencia, después de las reglas de la suma, el producto, el cociente y la cadena.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li>Escribe con la definición que \((b^x)' = b^x \cdot \lim_{h \to 0} \frac{b^h - 1}{h}\): la derivada de una exponencial es la misma función multiplicada por una constante que depende de la base.</li>
+<li>Estima esa constante con una tabla: vale cerca de 0.693 para \(b = 2\) y cerca de 1.099 para \(b = 3\). Sabe que existe una base entre 2 y 3 en que vale 1, que es 2.718…, el número \(e\) de la Unidad 2, y que por eso \((e^x)' = e^x\). La exponencial de base \(e\) se llama <strong>exponencial natural</strong>.</li>
+<li>Distingue \(e^x\) de \(x^n\): en \(e^x\) la variable está en el exponente y la regla de las potencias no se aplica. Sabe que la tangente a \(e^x\) en \((0, 1)\) tiene pendiente 1.</li>
+<li>Deriva \(e^{kx}\) como \(k e^{kx}\) con la regla de la cadena, y combina esa regla con las del producto y el cociente: \(x^2 e^x\), \(e^{-0.5x^2}\), \(\frac{1}{1 + e^{-2x}}\).</li>
+<li>Encuentra el máximo de \(C(t) = 1.75\,t\,e^{-0.8t}\): \(C'(t) = 1.75\,e^{-0.8t}(1 - 0.8t)\) pasa de positiva a negativa en \(t = 1.25\) horas, y \(C(1.25) = \frac{35}{16e} \approx 0.805\) g/L. Interpreta el resultado: el modelo pasa apenas de 0.8 g/L, y solo durante unos 16 minutos (entre 1.12 y 1.39 horas), mientras que el dato más alto del estudio es 0.77 g/L.</li>
+</ul>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La derivada de \(a^x\) con la constante escrita como \(\ln a\), y la del logaritmo: U3T2L5.</li>
+<li>La catenaria: U3T2L6, la práctica del tema.</li>
+<li>La epidemia y el punto de inflexión del modelo logístico: U3T3L3, porque usa la segunda derivada.</li>
+<li>Ejercitar las reglas: U3T2L8.</li>
+<li>El coseno hiperbólico y la función logística como familia: salen.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se recuperan la exponencial (Unidad 1, Tema 1, L3), el número \(e\) como valor al que se acerca \(\left(1 + \frac{1}{n}\right)^n\) (Unidad 2, Tema 2), la definición de derivada (Tema 1, L2) y las reglas del producto y de la cadena (Tema 2, L2 y L3). Una pregunta asocia los gráficos de \(a^x\) con \(0 &lt; a &lt; 1\) y con \(a &gt; 1\).</li>
+<li><strong>Contexto.</strong> La concentración de alcohol en la sangre de un adulto, \(C(t) = 1.75\,t\,e^{-0.8t}\) g/L, con el gráfico del modelo y los datos del estudio. Se calcula \(C(1) \approx 0.786\) g/L y se lee en el gráfico que la persona está "bajo la influencia del alcohol" (desde 0.3 g/L) entre unas 0.2 y 3.9 horas; el máximo está cerca de los 75 minutos. La pregunta que abre la clase: ¿cuándo es máxima y llega a 0.8 g/L, el nivel de estado de ebriedad? Para responder con exactitud hay que derivar un producto, y falta la derivada de \(e^{-0.8t}\).</li>
+<li><strong>Construcción, la derivada de una exponencial.</strong> Con la definición, el estudiante escribe \((2^x)'\) y factoriza \(2^x\): queda \(2^x \cdot \lim_{h \to 0} \frac{2^h - 1}{h}\). Una tabla con \(h\) = 0.1, 0.01 y 0.001 da 0.718, 0.696 y 0.693; con \(b = 3\), 1.161, 1.105 y 1.099. Se concluye que la derivada de una exponencial es proporcional a la función.</li>
+<li><strong>Construcción, la base en que la constante es 1.</strong> Con un deslizador para \(b\), el estudiante busca entre 2 y 3 la base en que el límite vale 1, achicando el intervalo como con el teorema de Bolzano (Unidad 2, Tema 4): con \(b = 2.7\) vale 0.994 y con \(b = 2.72\), 1.001. Resulta 2.718…, que coincide con el número \(e\) de la Unidad 2; la clase lo observa y no lo demuestra. Una cápsula nombra la exponencial natural y escribe \((e^x)' = e^x\).</li>
+<li><strong>Construcción, obstáculo.</strong> Un personaje deriva \(e^x\) con la regla de las potencias y obtiene \(x e^{x-1}\). En \(x = 0\) esa expresión vale 0, y la tangente a \(e^x\) en \((0, 1)\), dibujada en GeoGebra, tiene pendiente 1. Cierre: en \(e^x\) la variable está en el exponente; la regla de las potencias vale para \(x^n\), con el exponente fijo.</li>
+<li><strong>Construcción, reglas combinadas.</strong> Con la regla de la cadena, \((e^{kx})' = k e^{kx}\). Tres derivadas de la Práctica actual: \(x^2 e^x\), \(e^{-0.5x^2}\) (identificando la función de afuera y la de adentro) y \(\frac{e^x - e^{-x}}{4}\).</li>
+<li><strong>Construcción, vuelta al problema.</strong> Con la regla del producto, \(C'(t) = 1.75\,e^{-0.8t}(1 - 0.8t)\). Como \(e^{-0.8t}\) es siempre positivo, el signo de \(C'\) es el de \(1 - 0.8t\): positivo antes de 1.25 horas y negativo después (Tema 1, L3). El máximo es a la 1 hora 15 minutos, con 0.805 g/L.</li>
+<li><strong>Construcción, evaluar la conclusión.</strong> El modelo dice "estado de ebriedad", pero lo supera por 0.005 g/L y solo por unos 16 minutos, y los datos del estudio no llegan a 0.8 g/L: el modelo pasa por encima de los datos cerca del máximo. Una pregunta pide decidir qué se puede afirmar con el modelo y qué no (OA 3, evaluar el modelo).</li>
+<li><strong>Sistematización.</strong> La derivada de \(b^x\) es proporcional a \(b^x\); en la base \(e\) la constante es 1; \((e^{kx})' = k e^{kx}\); \(e^x\) no es una potencia de \(x\).</li>
+<li><strong>Práctica.</strong> El modelo general \(C(t) = A\,t\,e^{-rt}\): el máximo es en \(t = \frac{1}{r}\) y vale \(\frac{A}{re}\), con deslizadores para \(A\) y \(r\) (hoy, "problema propuesto"). La derivada de \(\frac{1}{1 + e^{-2x}}\) por la regla del cociente y como potencia \((1 + e^{-2x})^{-1}\), comprobando que dan lo mismo (preguntas 6 a 9 actuales).</li>
+<li><strong>Ticket.</strong> Derivar \(f(x) = x\,e^{-2x}\) y encontrar dónde la derivada vale 0: \(f'(x) = e^{-2x}(1 - 2x)\), que vale 0 en \(x = \frac{1}{2}\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase obtiene \((e^x)' = e^x\) con la definición y una conjetura gráfica, la aplica bien al problema del alcohol y practica las reglas combinadas. Pero junta cuatro clases en una: el alcohol, una práctica de nueve derivadas, la catenaria y la epidemia, con 37 preguntas. No muestra que la derivada de cualquier exponencial es proporcional a la función, que es lo que hace especial a la base \(e\), y no tiene obstáculo.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Gráficos de \(a^x\) según la base; el carbono 14; \(e\) como límite; la exponencial natural</td>
+<td>1</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación: alcohol</td>
+<td>\(C(t) = 1.75\,t\,e^{-0.8t}\) con datos; \(C(1)\); intervalo bajo la influencia; máximo estimado; qué falta para derivar</td>
+<td>4</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Abordando la situación</td>
+<td>\((e^x)'\) con la definición; gráfico de \(\frac{e^h - 1}{h}\); conjetura de que el límite es 1; cápsula; problema propuesto sobre \((a^x)'\)</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Nueve derivadas con \(e^x\): producto, cadena, cociente, potencia</td>
+<td>9</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Abordando la situación</td>
+<td>Máximo de \(C(t)\); ¿estado de ebriedad?; resumen; problema propuesto con \(A t e^{-rt}\)</td>
+<td>3</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido: catenaria</td>
+<td>Cordón en grupo; \(k(x) = 10\left(e^{x/20} + e^{-x/20}\right)\); distancia al poste, pendiente y ángulo; cápsula histórica</td>
+<td>10</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Presentando una situación: epidemia</td>
+<td>Ébola en Sierra Leona, modelo logístico, punto de inflexión con \(f''\)</td>
+<td>5</td>
+<td>Otra lección (U3T3L3)</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases sobre \(e^x\), el alcohol, la catenaria y la logística</td>
+<td>5 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>\(s''(x)\) para \(s(x) = \frac{e^{3x} - e^{-3x}}{2}\)</td>
+<td>1</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La clase no muestra por qué la base \(e\) es especial.</strong> Calcula directamente \((e^x)'\) y conjetura que \(\lim \frac{e^h - 1}{h} = 1\) mirando un gráfico; el problema propuesto sobre \((a^x)' = k\,a^x\) queda como opcional. Sin comparar con otras bases, el estudiante no sabe por qué la clase eligió \(e\). El documento <code>Reciclaje clase 1</code> de la carpeta de la actividad tiene una versión tachada que hacía esa comparación con GeoGebra (el cociente \(\frac{f'(x)}{f(x)}\) es constante y vale 0.693 para \(2^x\)); sirve para el paso 3.</li>
+<li><strong>No hay obstáculo.</strong> El distractor \(x e^x\) de la pregunta 4 es el lugar natural para el error de aplicar la regla de las potencias, y no tiene retroalimentación que lo aborde.</li>
+<li><strong>El gráfico de \(g(h) = \frac{e^h - 1}{h}\)</strong> (<code>c52cb883e1db.png</code>) dibuja la curva continua en \(h = 0\), donde \(g\) no está definida, y no permite distinguir 1 de 1.01. Una tabla lo muestra mejor; si se conserva el gráfico, lleva un punto abierto en \((0, 1)\).</li>
+<li><strong>La conclusión "estado de ebriedad" no se discute.</strong> El modelo da 0.805 g/L, y los datos del estudio, en el mismo gráfico, no pasan de 0.77 g/L. La clase concluye "se encontraría en estado de ebriedad" sin mirar ese margen, cuando el OA 3 pide evaluar el modelo.</li>
+<li><strong>La clase es demasiado larga</strong> (nueve componentes, 37 preguntas) y mezcla tres contextos. La catenaria es una práctica completa y la epidemia necesita la segunda derivada, que en la ruta nueva llega en U3T3L3.</li>
+<li><strong>La Práctica de reglas va en medio de la Construcción</strong>, antes de volver al problema, y el resumen de la cadena se repite en cada pregunta.</li>
+<li><strong>El Ticket usa la segunda derivada</strong>, que en la ruta nueva se nombra recién en U3T3L3.</li>
+<li><strong>La catenaria usa el logaritmo natural</strong> para despejar \(d\) y una cápsula enseña a calcularlo con la calculadora: en la ruta nueva, el logaritmo natural se nombra en U3T2L5, así que la catenaria va después.</li>
+<li><strong>Léxico.</strong> "Coeficientes que se determinan experimentalmente" para \(A\) y \(r\); en la Unidad 1 nueva se llaman parámetros. "Tasa de contagios acumulados" mezcla los acumulados con los diarios.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Clave errónea en la pregunta 1 del Contexto.</strong> \(C(1) = 1.75\,e^{-0.8} \approx 0.786\) g/L. Moodle marca 0.796 y ofrece 0.776: las dos alternativas son falsas.</li>
+<li><strong>Guion y Moodle.</strong> El guion pregunta "la concentración luego de consumir unas 4 cervezas", sin decir "luego de 1 hora"; Moodle lo corrige. El guion lista un video (la resolución de la catenaria) que en Moodle quedó como retroalimentación escrita.</li>
+<li><strong>La parábola de la cápsula de la catenaria está mal.</strong> Dice que la catenaria es similar a \(y = a + \frac{x^2}{a}\); como \(\cosh t \approx 1 + \frac{t^2}{2}\), la parábola cercana es \(y = a + \frac{x^2}{2a}\). En \(x = 10\), con \(a = 20\): catenaria 22.55, \(a + \frac{x^2}{2a}\) da 22.5 y \(a + \frac{x^2}{a}\), 25.</li>
+<li><strong>Epidemia.</strong> La pregunta 3 dice "la cantidad de contagios comenzara a descender": los acumulados nunca descienden; lo que baja desde el día 200 es la cantidad diaria. La clave numérica es 200, y el guion pedía aceptar entre 150 y 250: hay que verificar la tolerancia en la plataforma. En el guion, "cóncava hacia {arriba, menor}" y "\((x_c, f(x_c)\)" sin cerrar.</li>
+<li><strong>Redondeo.</strong> \(\frac{35}{16e} = 0.8047\): Moodle escribe 0.804, la ruta 0.805.</li>
+<li><strong>Redacción y notación.</strong> "Da la pregunta anterior" (es "De"); "se obtienen" por "se obtiene"; "a partir de a 0.8"; la opción "ñ" en ¿Qué aprendimos?; en el guion, dos componentes rotulados "3º" y dos "Lección 1.7", y LaTeX roto (<code>(f \circ g\)</code>, <code>\(k)</code>); decimales con coma.</li>
+<li>Se verificaron y están correctas: la derivada de \(C(t)\) y su máximo; el intervalo bajo la influencia (0.20 a 3.91 horas); las nueve derivadas de la Práctica; la catenaria (\(d = 20 \ln \frac{3 + \sqrt{5}}{2} \approx 19.25\) m, pendiente \(\frac{\sqrt{5}}{2}\), ángulo de 41.8° con el poste); la epidemia (\(f'\), \(f''\) e inflexión en el día 200.6); el Ticket (\(s'' = 9s\)).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> los gráficos de \(a^x\) (<code>6da863ef53bb</code>, <code>c744937b68b0</code>), el modelo del alcohol con los datos (<code>b35dfeb60bda</code>, <code>3d24a31c2cf7</code>), el gráfico de \(g(h)\) (<code>c52cb883e1db</code>), que se reemplaza por una tabla. Se reutilizan, redibujados en la paleta MatCon. Las de la catenaria (<code>176fb05c8a83</code>, <code>23e707dc5dca</code>, <code>10fd491080f8</code>, <code>7a9a8913368a</code>) y la tecla <code>ln</code> (<code>19809697a1c9</code>) pasan a U3T2L6. Las de la epidemia (<code>ddc593c213e5</code>, <code>312f1689ffc4</code>, <code>9c7682cfa4ba</code>, <code>ad21bed04130</code>) pasan a U3T3L3.</li>
+<li><strong>GeoGebra:</strong> <code>rgzasevk</code> (tangente sobre el modelo de la epidemia) pasa a U3T3L3. Hacen falta dos nuevos: un deslizador para \(b\) que muestre \(\frac{b^h - 1}{h}\) con \(h\) pequeño, y la tangente a \(e^x\) en \((0, 1)\) para el obstáculo.</li>
+<li><strong>Video:</strong> la resolución de la ecuación de la catenaria; Moodle ya la tiene escrita. No hay videos de contexto ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la pregunta de los gráficos de \(a^x\); el contexto del alcohol con sus datos y sus preguntas 2 a 4, con la pregunta 1 corregida; la deducción de \((e^x)'\) con la definición, extendida a \(b^x\); las preguntas 1 a 5 de la Práctica de reglas, dentro de la Construcción; el máximo de \(C(t)\); el problema propuesto del modelo general, como Práctica; las preguntas 6 a 9 sobre \(\frac{1}{1 + e^{-2x}}\).</li>
+<li><strong>Sale:</strong> el carbono 14 del Recordemos; el gráfico de \(g(h)\) como única evidencia; la catenaria (a U3T2L6); la epidemia (a U3T3L3); el coseno hiperbólico; el Ticket con la segunda derivada; la frase de ¿Qué aprendimos? sobre la función logística.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Dónde se nombra la exponencial natural.</strong> La ruta de la Unidad 2 obtiene el número \(e\) como valor al que se acerca una sucesión, y ninguna lección anterior a esta usa \(e^x\) como función. Esta clase la nombra en el paso 4; hay que confirmar que la Activación puede recuperar \(e\) de U2T3.</li>
+<li><strong>Si la clase evalúa la conclusión del modelo</strong> (paso 8). Agrega una pregunta a la secuencia de la ruta y es la única del Tema 2 que trabaja el "evaluar el modelo" del OA 3.</li>
+<li><strong>El contexto del alcohol</strong> con estudiantes de 3° y 4° medio. Se conserva porque la ruta lo elige y porque la ley de tránsito le da sentido; la revisión docente puede opinar sobre el modo de presentarlo.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

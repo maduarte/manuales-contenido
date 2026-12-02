@@ -1,0 +1,307 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A3 L04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A3 L4 · Límite de sucesiones</h1>
+<p class="lead">Lección 4 de la Actividad 3 de la Unidad 2 del curso implementado, base de U2T2L3 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-4-límite-de-sucesiones"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T2L3"><i></i>Propuesta nueva · U2T2L3</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A3_Lección4_LímiteSucesiones</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Comprender la relación entre convergencia de sucesiones y límites de funciones cuando \(x \to \infty\). Aplicar esta relación para visualizar el límite de algunas sucesiones.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular límites de sucesiones con los límites al infinito de las funciones que extienden su fórmula a los reales, reconocer que la recíproca no vale, encontrar el candidato al límite de una sucesión definida por recurrencia, y escribir con la distancia qué significa que una sucesión converja a \(L\).</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo y precisión. Usa las estrategias de las Lecciones 5 y 6 del Tema 1 para sucesiones y traduce la definición de la L4 del Tema 1. Es la U2T2L3 de la ruta.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante calcula límites de sucesiones con la función que extiende su fórmula a los reales:</p>
+<blockquote>
+<p>Si \(\lim_{x \to \infty} f(x) = L\), la sucesión \(a_n = f(n)\) también tiende a \(L\). Lo mismo vale si \(f(x)\) diverge a infinito o a menos infinito.</p>
+</blockquote>
+<p>Sabe por qué: si desde cierto \(x\) todos los valores de \(f(x)\) quedan tan cerca de \(L\) como queramos, los de \(x\) natural también, porque son algunos de esos valores. Calcula así límites de cocientes de polinomios en \(n\), dividiendo por la mayor potencia del denominador, que es lo mismo que multiplicar por \(\frac{1}{n^2}\) o \(\frac{1}{n^3}\): \(\frac{3n^2+1}{n^2+2}\) tiende a 3, \(\frac{3n^2+2n+1}{3n^2+5n+10}\) a 1, \(\frac{8n^3+3n^2+2n+1}{4n^3+3n^2+5n+10}\) a 2.</p>
+<p>Sabe que <strong>la recíproca no vale</strong>. El columpio a ritmo constante de la L3 del Tema 1, \(p(t) = 1.5\cos\left(\frac{2\pi t}{2.5}\right)\), mirado una vez por período, en \(t = 2.5, 5, 7.5, \ldots\), vale siempre 1.5: esa sucesión tiende a 1.5, y \(p(t)\) no tiene límite. Una sucesión tiene muchas funciones que la extienden, y algunas no tienen límite aunque la sucesión sí lo tenga. Hay sucesiones sin una extensión natural, como \(\frac{(-1)^n}{n}\): \((-1)^x\) no está definido para \(x = \frac{5}{4}\).</p>
+<p>Sabe que las propiedades del Tema 1 tienen condiciones, y no las usa donde no se cumplen. En \(\left(1 + \frac{1}{n}\right)^n\), el monto del depósito de la L1, la propiedad de la potencia daría \(1^n = 1\), pero esa propiedad pide un exponente fijo, y aquí el exponente crece con \(n\). La tabla muestra que la sucesión se acerca a 2.718…: 2.594 en \(n = 10\), 2.705 en \(n = 100\), 2.717 en \(n = 1000\). Ese número es \(e\), el número de Euler.</p>
+<p>Encuentra el candidato al límite de una sucesión definida por recurrencia: si los términos de \(a_{n+1} = \frac{a_n}{2} + 1\) se acercan a \(L\), los de \(a_n\) y los de \(a_{n+1}\) se acercan al mismo número, así que \(L = \frac{L}{2} + 1\), y \(L = 2\). La tabla, que parte en \(a_1 = 0\) (0, 1, 1.5, 1.75, 1.875, …), muestra que los términos sí se acercan a 2. La ecuación da el candidato; que la sucesión converja se ve aparte: en \(a_{n+1} = 2a_n\), con \(a_1 = 1\), la ecuación \(L = 2L\) da \(L = 0\), y los términos 1, 2, 4, 8, … divergen a infinito.</p>
+<p>Escribe la definición con la distancia, la misma de la L4 del Tema 1 para sucesiones:</p>
+<blockquote>
+<p>\(\lim_{n \to \infty} a_n = L\) si, para cada distancia \(d &gt; 0\), por pequeña que sea, hay un término desde el cual todos los términos quedan a una distancia de \(L\) menor que \(d\).</p>
+</blockquote>
+<p>La lee en el plano como una franja entre \(y = L - d\) e \(y = L + d\). Encuentra el término desde el cual la sucesión queda dentro: para \(\frac{n^2+5n+4}{n^2-3n+7}\) y \(L = 1\), desde \(n = 19\) con \(d = 0.5\) y desde \(n = 83\) con \(d = 0.1\). Para \(\frac{(-1)^n}{n}\) y \(L = 0\), con \(d = 0.1\), desde \(n = 11\): en \(n = 10\), la distancia es exactamente 0.1. Sabe que una sucesión no puede converger a dos números distintos.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Recurrencias que modelan una dosis repetida de un medicamento y la aproximación de \(\sqrt{2}\) con el método de Herón, resueltas con la ecuación de la recurrencia: Práctica del tema (U2T2L4).</li>
+<li>Las sumas con que se aproxima un área, tratadas como sucesiones: Unidad 4.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<p>La distancia se llama \(d\), como en la L4 del Tema 1; "cada" se usa solo para \(d\), y "todos", para los términos.</p>
+<ol type="1">
+<li><strong>Activación.</strong> Las frases y los cuatro comportamientos de la L2; la estrategia de la L6 del Tema 1 con \(\frac{3x^2+1}{x^2+2}\); la propiedad de la potencia de una función, con su exponente entero positivo fijo; la definición de la L4 del Tema 1 con su franja.</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre sucesiones y funciones (decisión 2 del plan).</li>
+<li><strong>Construcción, de \(f(x)\) a \(f(n)\).</strong> \(\frac{3x^2+1}{x^2+2}\) y la sucesión \(\frac{3n^2+1}{n^2+2}\), en dos recursos. El estudiante calcula el límite de la sucesión con la misma estrategia y conjetura la relación en una pregunta abierta. Una cápsula la enuncia con su razón. Dos cocientes para aplicarla.</li>
+<li><strong>Construcción, la recíproca.</strong> El columpio a ritmo constante, mirado una vez por período: el estudiante calcula los primeros términos (todos 1.5) y decide si la sucesión tiene límite y si \(p(t)\) lo tiene. Después, \(0.8^n + 1\) con tres funciones que la extienden, y \(\frac{(-1)^n}{n}\), que no tiene una extensión natural. Una cápsula cierra la relación en un solo sentido.</li>
+<li><strong>Construcción, obstáculo: el exponente que crece.</strong> Se vuelve al depósito de la L1. Pregunta: calcula \(\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n\) con las propiedades del Tema 1. La respuesta esperable es 1. Un diálogo la contrapone con la tabla de montos de la L1, que ya pasaba de 2.7. El estudiante calcula la sucesión en \(n = 10\), 100 y 1000 y decide cuál de las dos respuestas sostiene. Cierre: la propiedad de la potencia pide un exponente fijo. La recta \(y = e\) sobre el gráfico de \(\left(1 + \frac{1}{x}\right)^x\) muestra el límite, y se nombra el número \(e\).</li>
+<li><strong>Construcción, recurrencias.</strong> \(a_{n+1} = \frac{a_n}{2} + 1\): tabla, gráfico y la ecuación \(L = \frac{L}{2} + 1\). Después \(a_{n+1} = 2a_n\): la ecuación da 0, y la tabla diverge a infinito. Una cápsula dice que la ecuación da el candidato y que la tabla muestra si la sucesión converge.</li>
+<li><strong>Construcción, la definición.</strong> Con el recurso de la franja, con \(d\) en lugar de \(E\): el término desde el cual \(\frac{n^2+5n+4}{n^2-3n+7}\) queda dentro, con \(d = 0.5\) y \(d = 0.1\); qué significa que un punto esté en la franja, en las tres formas (\(L - d &lt; a_n &lt; L + d\), \(\lvert a_n - L \rvert &lt; d\) y con palabras); \(\frac{(-1)^n}{n}\) con \(d = 0.1\). Cada respuesta acepta cualquier término desde el umbral. Una cápsula escribe la definición con la tabla de sus partes de la L4 del Tema 1 y la unicidad del límite.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la relación entre \(f(x)\) y \(f(n)\) y su recíproca, la condición de la propiedad de la potencia, la ecuación de la recurrencia y la definición.</li>
+<li><strong>Práctica.</strong> \(\frac{n^2}{2^n}\) con su gráfico (tiende a 0); \(\frac{\log(8^n+7^n)}{\log(2^n+1)}\) con su gráfico (tiende a 3); \(a_{n+1} = \frac{a_n}{3} + 4\), con candidato 6 y tabla; una sucesión con su franja.</li>
+<li><strong>Ticket.</strong> \(\frac{5n^2+3n}{n^2+1}\), que tiende a 5; las seis afirmaciones de verdadero o falso, reescritas con el léxico del curso; la alternativa que describe la definición.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase relaciona \(f(n)\) con \(f(x)\), muestra con gráficos que la recíproca no vale, conjetura límites con GeoGebra y llega a la definición con la franja. Le faltan el obstáculo de la potencia y las recurrencias. El Recordemos depende de la L3, que sale, y dos claves de la franja son erróneas.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Límites de tres funciones en GeoGebra; V/F sobre convergencia, crecientes y acotadas</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1)</td>
+<td>\(\frac{3x^2+1}{x^2+2}\) y su sucesión; dividir por \(x^2\); dos cocientes; relación entre \(f(n)\) y \(f(x)\); cápsula</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2)</td>
+<td>\(\frac{(-1)^n}{n}\) sin extensión natural; \(\frac{n^2+1}{n^2-\frac{9}{25}}\); \(0.8^n + 1\) y sus extensiones; la recíproca; cápsula</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Extender y conjeturar con el gráfico: \(\frac{n^2}{2^n}\), \(\left(1+\frac{1}{n}\right)^n\), \(\frac{\log(8^n+7^n)}{\log(2^n+1)}\)</td>
+<td>6</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Explorando con GeoGebra</td>
+<td>Franja de ancho \(E\): umbrales con \(E = 0.5\) y \(0.1\); qué es estar en la franja; dos umbrales más</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Definición con \(E\) y \(N\); unicidad; los gráficos no demuestran</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases sobre \(f(n)\) y \(f(x)\) y sobre la definición</td>
+<td>7 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>\(\frac{5n^2+3n}{n^2+1}\); seis V/F; qué basta para afirmar un límite</td>
+<td>3</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> \(\left(1 + \frac{1}{n}\right)^n\) aparece en la Práctica solo para leer en el gráfico que el límite "está entre 2 y 3". Es el lugar donde el estudiante usaría la propiedad de la potencia y obtendría 1, y la clase no lo pone en juego.</li>
+<li><strong>No hay recurrencias.</strong> La L2 las define y la Práctica del tema las usa; la técnica de la ecuación vive hoy en la L5 del curso implementado, dentro del método de Herón.</li>
+<li><strong>El Recordemos supone la L3, que sale.</strong> Dos de sus afirmaciones son sobre sucesiones crecientes y acotadas.</li>
+<li><strong>La razón de la relación está mal dicha.</strong> La retroalimentación dice que vale "ya que los valores \(a_n\) son un subconjunto de los valores \(f(x)\)". Eso no basta: lo que importa es que los naturales mayores que un número están entre los \(x\) mayores que ese número.</li>
+<li><strong>La recíproca se muestra con tres gráficos sin nombre</strong>, cuando el curso tiene un caso conocido: el columpio de la L3 del Tema 1, cuya posición no tiene límite y que, mirado una vez por período, da una sucesión constante.</li>
+<li><strong>La definición usa \(E\) y \(N\)</strong>, y la L4 del Tema 1 usa \(d\) y "un número". Dice "para cualquier valor arbitrario de \(E\)", sin \(E &gt; 0\).</li>
+<li><strong>Léxico.</strong> "Si el límite de \(f(x)\) diverge a infinito"; y "si la sucesión diverge, entonces podemos afirmar que el límite de \(f(x)\) no existe", en la Sistematización y en el Ticket. Con el sentido de la Actividad 3 (diverger como no converger) la afirmación es cierta si "no existe" quiere decir "no es un número". Con la notación del curso, que escribe \(\lim f(x) = \infty\), es ambigua.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Clave de la pregunta 5a de Explorando con GeoGebra.</strong> Moodle acepta solo 10 y el guion "cualquier entero mayor o igual a 10". En \(n = 10\), \(\left\lvert \frac{(-1)^{10}}{10} \right\rvert = 0.1\), que no es menor que 0.1. El umbral es 11.</li>
+<li><strong>Clave de la pregunta 5b.</strong> Moodle acepta solo 19. El umbral es 18: en \(n = 18\) la distancia es 0.0296, menor que 0.03. Cualquier \(n\) desde 18 es correcto.</li>
+<li><strong>Las mismas dos preguntas</strong> escriben \(\lvert a_n - L \rvert\) para la sucesión \(b_n\) y \(\lvert b_n - L \rvert\) para \(c_n\).</li>
+<li><strong>"Constante de Euler."</strong> La retroalimentación de \(\left(1 + \frac{1}{n}\right)^n\) llama así a \(e\). La constante de Euler es otra, \(\gamma \approx 0.577\); \(e\) es el número de Euler, como dice la L1.</li>
+<li><strong>Guion y Moodle.</strong> En el guion, la clave del límite de \(\frac{\log(8^n+7^n)}{\log(2^n+1)}\) es 0; Moodle lo corrigió a 3. En Moodle, el segundo hueco de la pregunta 5 del segundo componente muestra "necesariamente / no necesariamente"; la clave es "no necesariamente", como dice el guion. Hay que verificarlo en la plataforma.</li>
+<li><strong>Retroalimentación del segundo componente.</strong> "Para comprobar tus respuestas a las preguntas 5 y 6": son la 3 y la 4.</li>
+<li><strong>Redacción y notación.</strong> <code>\dfrac{2}{^2}</code>; <code>\lim\limits{n\to\infty}</code>, sin guion bajo, en la Toma nota y la Sistematización; "el límites"; "límite de de"; "límites funciones exponenciales"; "se también se puede"; en el guion, "Mostar" y \((x^2+2)\) dentro de la expresión de \(a_n\).</li>
+<li>Se verificaron y están correctas las demás claves: los límites 3, 1, 2 y 5; las extensiones y conjeturas de la Práctica (0, entre 2 y 3, y 3); los umbrales 19 y 83 de la franja; las equivalencias de la franja; y los V/F del Ticket, leyendo el último en el sentido de la Actividad 3.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>dzky8reb</code> (Recordemos), <code>sbtcwpzm</code> y <code>uq7dzqhg</code> (\(\frac{3x^2+1}{x^2+2}\) y su sucesión), <code>jzkpz89k</code> y <code>su7wdhd3</code> (\(\frac{n^2}{2^n}\)), <code>wf2kkaqh</code> y <code>erhnrpk2</code> (\(\left(1+\frac{1}{x}\right)^x\)), <code>t6kkdrhh</code> y <code>bzgbrqtr</code> (el cociente de logaritmos) y <code>fwyybyd2</code> (la franja, con \(E\) renombrado \(d\)). Se reutilizan. De la L3 del Tema 1, <code>ghxjft8t</code> (el columpio a ritmo constante), con los puntos de un período marcados. De la L1 del tema, <code>ysr9jj4h</code> (los montos y la recta \(y = e\)).</li>
+<li><strong>Imágenes:</strong> \(\frac{n^2+1}{n^2-\frac{9}{25}}\) con su sucesión; \(0.8^n + 1\) y sus tres extensiones; la unicidad del límite. Se reutilizan, redibujadas en la paleta MatCon. La franja de la Toma nota de la L2 del curso implementado pasa a esta clase.</li>
+<li>No hay videos ni personajes. El diálogo del obstáculo pide dos personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> \(\frac{3x^2+1}{x^2+2}\) y su sucesión, con los dos cocientes; la relación entre \(f(n)\) y \(f(x)\), con la razón corregida; \(\frac{(-1)^n}{n}\) y \(0.8^n + 1\) con sus extensiones; \(\frac{n^2}{2^n}\) y el cociente de logaritmos en la Práctica; el recurso de la franja con sus dos primeras preguntas y \(\frac{(-1)^n}{n}\); la Toma nota, con \(d\) y la unicidad; el Ticket, con el léxico del curso.</li>
+<li><strong>Sale:</strong> las dos afirmaciones del Recordemos sobre sucesiones crecientes y acotadas; \(\frac{n^2+1}{n^2-\frac{9}{25}}\), que no agrega nada a la relación; el umbral del cociente de logaritmos con 0.03; "constante de Euler"; \(E\) y \(N\).</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>La negociación de la L2 en la cápsula de recurrencias.</strong> Con \(c_n = \frac{c_{n-1} + c_{n-2}}{2}\), la ecuación da \(L = \frac{L + L}{2}\), que cumple cualquier número: la ecuación no da candidato, y el límite depende de las dos primeras ofertas. Es un buen ejemplo del alcance del método, y alarga una clase ya cargada.</li>
+<li><strong>Largo.</strong> Con el obstáculo y las recurrencias, la Construcción tiene unas 20 preguntas. Si hay que acortar, \(0.8^n + 1\) y sus extensiones pueden salir: el columpio basta para la recíproca.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

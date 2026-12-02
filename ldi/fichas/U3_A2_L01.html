@@ -1,0 +1,298 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A2 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A2 L1 · Funciones derivadas básicas</h1>
+<p class="lead">Lección 1 de la Actividad 2 de la Unidad 3 del curso implementado, base de U3T2L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-funciones-derivadas-básicas"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T2L1"><i></i>Propuesta nueva · U3T2L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A2_Lección1_Funciones derivadas básicas</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Determinar las derivadas de funciones sencillas y usarlas para resolver problemas.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Obtener las derivadas de las funciones constantes, afines y potencias, con el gráfico y la definición en los primeros casos y con la regla \((x^n)' = n x^{n-1}\) después, reescribiendo raíces y fracciones como potencias, y usarlas para escribir rectas tangentes.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo. La clase cambia el límite de la definición por una tabla de derivadas básicas. Corresponde a U3T2L1 de la ruta nueva.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li>Da la derivada de una constante (0) y de \(mx + n\) (\(m\)) leyendo el gráfico: la tangente a una recta es la misma recta.</li>
+<li>Sabe que, con la definición, la derivada de \(x^2\) es \(2x\) y la de \(x^3\) es \(3x^2\), y que de ese patrón se conjetura \((x^n)' = n x^{n-1}\) para \(n\) natural.</li>
+<li>Reescribe raíces y fracciones como potencias antes de derivar: \(\frac{1}{x} = x^{-1}\), \(\sqrt{x} = x^{1/2}\), \(\frac{1}{x^2} = x^{-2}\), \(\sqrt[3]{x} = x^{1/3}\). Obtiene \(\left(\frac{1}{x}\right)' = -\frac{1}{x^2}\) para \(x \neq 0\) y \((\sqrt{x})' = \frac{1}{2\sqrt{x}}\) para \(x &gt; 0\).</li>
+<li>Ya no deriva \(\frac{1}{x^2}\) como \(\frac{1}{2x}\). Sabe detectar el error con el signo: para \(x &gt; 0\), \(\frac{1}{2x}\) es positiva, y \(\frac{1}{x^2}\) decrece, así que su derivada tiene que ser negativa.</li>
+<li>Escribe la recta tangente en un punto con la tabla de derivadas, en la forma \(y = f(a) + f'(a)(x - a)\) del Tema 1.</li>
+</ul>
+<p>Sabe también qué está probado y qué no: la regla para \(n\) natural es una conjetura que la L2 justifica, y para exponentes no naturales se usa como regla hasta la L5.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<p>Lecciones de la ruta nueva:</p>
+<ul>
+<li>Por qué la regla vale para todo \(n\) natural, con la regla del producto: U3T2L2 (A2 L2).</li>
+<li>Por qué vale para cualquier exponente real con \(x &gt; 0\): U3T2L5 (A4 L2).</li>
+<li>Derivar sumas, productos y cocientes: U3T2L2. Composiciones: U3T2L3.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El Recordemos actual: el signo de \(f'\) en cinco puntos de un gráfico y la elección del gráfico de \(f'\) entre tres (de la L3 del Tema 1). La retroalimentación dice que en \(x = 3\) el gráfico de \(f'\) toca el eje sin cruzarlo.</li>
+<li><strong>Sin Contexto.</strong> El punto de partida es matemático (decisión 2 del plan): calcular el límite en cada caso es largo, y se buscan reglas.</li>
+<li><strong>Construcción, constante y afín.</strong> Del gráfico se lee que la derivada de \(c\) es 0 y la de \(mx + n\) es \(m\). Se comprueba con la definición en los recursos <code>kjmtfmc3</code> y <code>haddyeeq</code>, completando el procedimiento en pantalla, sin subir capturas. El caso \(f(x) = x\) sale como afín con \(m = 1\).</li>
+<li><strong>Construcción, \(x^2\).</strong> Con <code>mssfzhw3</code>, la pendiente de la tangente en \(x = -3, \ldots, 3\) da \(-6, -4, \ldots, 6\): sube de 2 en 2. Como en la L1 de la Unidad 1, cambiar lo mismo en cada paso delata una función afín, y como vale 0 en \(x = 0\) es \(2x\). La definición lo confirma (<code>grdrc45n</code>), y el cálculo de \(x^3\) se muestra resuelto.</li>
+<li><strong>Construcción, el patrón.</strong> La tabla \(x \to 1\), \(x^2 \to 2x\), \(x^3 \to 3x^2\) se reescribe como \(1x^0\), \(2x^1\), \(3x^2\), y el estudiante anticipa la de \(x^4\). Se nombra como conjetura para \(n\) natural, con el anuncio de que la L2 la justifica.</li>
+<li><strong>Construcción, raíces y fracciones.</strong> \(\frac{1}{x}\) se escribe \(x^{-1}\) y se deriva con la regla (<code>wbtvq6mm</code>); el cálculo con la definición, que se muestra, da lo mismo. \(\sqrt{x}\) se deriva con la regla (<code>yg7fqges</code>). Una línea recuerda que \(\sqrt{x}\) no tiene derivada en 0, donde su tangente es vertical, como \(\sqrt[3]{x}\) en la L2 del Tema 1.</li>
+<li><strong>Construcción, obstáculo.</strong> Un estudiante deriva \(\frac{1}{x^2}\) como \(\frac{1}{2x}\), "derivando el denominador". En \(x = 1\) y \(x = 4\), \(\frac{1}{2x}\) vale 0.5 y 0.125, positiva, mientras \(\frac{1}{x^2}\) baja de 1 a 0.0625: una función que decrece no puede tener derivada positiva (L3 del Tema 1). Reescrita como \(x^{-2}\), su derivada es \(-2x^{-3} = -\frac{2}{x^3}\).</li>
+<li><strong>Construcción, cápsula.</strong> Tabla de derivadas básicas: constante, afín, \(x^n\), con la nota de dominio de \(\frac{1}{x}\) y \(\sqrt{x}\). La raíz cuadrada aparece como caso de la potencia, no como fila aparte.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la tabla, la reescritura como potencia y el error de \(\frac{1}{2x}\).</li>
+<li><strong>Práctica.</strong> El arrastre actual (\(x^6\), \(\frac{1}{x^2}\), \(\sqrt[3]{x}\)), cuyo distractor \(\frac{1}{2x}\) ya es el del obstáculo, y la recta tangente a \(\frac{1}{\sqrt[4]{x}}\) en \((1, 1)\): \(f'(1) = -\frac{1}{4}\) e \(y = 1 - \frac{1}{4}(x - 1)\). El gráfico con la tangente se muestra después de responder.</li>
+<li><strong>Ticket.</strong> La derivada de \(\sqrt{x^3}\), que es \(\frac{3}{2}\sqrt{x}\), y una segunda pregunta con \(\frac{1}{x^3}\), con el distractor \(\frac{1}{3x^2}\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase recorre las ideas de la ruta en orden y sus claves están bien. Le faltan el obstáculo, que solo aparece como distractor del arrastre de la Práctica, y decir qué parte de la regla está justificada: afirma que la regla "se puede demostrar" para todo real sin anunciar dónde. Tres preguntas piden subir capturas.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Signo de \(f'\) en cinco puntos de un gráfico; elegir el gráfico de \(f'\) entre tres, con el recurso del punto rojo</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Abordando un problema (1.2)</td>
+<td>Derivada de la constante y de la afín, con el gráfico y la definición; caso \(x\)</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Abordando un problema (1.3)</td>
+<td>Tabla de pendientes de tangentes de \(x^2\); tipo de función de su derivada; definición para \(x^2\); \(x^3\) resuelto; patrón y \(x^4\); \(\frac{1}{x}\) y \(\sqrt{x}\) como potencias</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: Fórmulas de derivadas</td>
+<td>Tabla con constante, afín, potencia y raíz cuadrada; ejemplo \(\frac{1}{\sqrt{x}}\)</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Arrastre de tres derivadas; recta tangente a \(\frac{1}{\sqrt[4]{x}}\) en \((1, 1)\) en cuatro pasos</td>
+<td>5</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Lista de derivadas y dos frases con desplegables</td>
+<td>2 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Derivada de \(\sqrt{x^3}\)</td>
+<td>1</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo en la Construcción.</strong> El error de derivar \(\frac{1}{x^2}\) como \(\frac{1}{2x}\) vive solo como etiqueta del arrastre (el guion trae \(\frac{1}{2x}\) y \(\frac{1}{3\sqrt[3]{x}}\) como distractores), sin retroalimentación que lo aborde.</li>
+<li><strong>La regla se da por demostrada.</strong> "Se puede demostrar" para \(n\) natural y "es válido para cualquier valor real de \(n\)" se afirman sin anunciar que la L2 justifica lo primero con el producto y que lo segundo llega con el logaritmo. El estudiante no sabe qué está probado.</li>
+<li><strong>La tabla de \(x^2\) se copia del recurso.</strong> El estudiante ingresa \(x\) y anota lo que muestra <code>mssfzhw3</code>: no calcula nada, y el patrón llega servido.</li>
+<li><strong>"Función lineal" choca con la Unidad 1 nueva</strong>, que nombra afín a toda \(mx + n\) y reconoce la afín porque cambia lo mismo en cada paso. Ese es justo el argumento de la tabla de \(x^2\), y la clase no lo conecta.</li>
+<li><strong>El dominio no se dice.</strong> \(\left(\frac{1}{x}\right)' = -\frac{1}{x^2}\) vale para \(x \neq 0\) y \((\sqrt{x})' = \frac{1}{2\sqrt{x}}\) para \(x &gt; 0\). La L2 del Tema 1 trabaja la tangente vertical de \(\sqrt[3]{x}\) en 0, y esta clase no la retoma.</li>
+<li><strong>La raíz cuadrada aparece como fila aparte</strong> en la Toma nota, como si no fuera una potencia, mientras la frase siguiente dice que la potencia la cubre.</li>
+<li><strong>La recta tangente se escribe como \(y - y_0 = m(x - x_0)\)</strong>; la L2 del Tema 1 usa \(y = f(a) + f'(a)(x - a)\).</li>
+<li><strong>La Práctica muestra la respuesta antes de pedirla.</strong> El gráfico de la tangente se ve antes de las cuatro preguntas, y la recta corta el eje \(x\) en 5: se lee la pendiente \(-\frac{1}{4}\) sin derivar.</li>
+<li><strong>Entregas manuscritas.</strong> Las preguntas 3 y 4 de 1.2 y la 3 de 1.3 piden "completar el procedimiento y adjuntar una captura" (decisión 17).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Recordemos, retroalimentación.</strong> Dice que en \(x = 3\) "el gráfico de \(f'(x)\) corta al eje \(x\)". En la alternativa correcta lo toca sin cruzarlo: \(f'\) es positiva a los dos lados. Es justo el caso que el Tema 3 necesita (derivada 0 sin extremo). En Moodle, además, el LaTeX de la última fila está roto (<code>\\(f'(x)\&lt;0\\</code>).</li>
+<li><strong>Tabla de \(x^2\).</strong> Llama \(\Delta y\) al cambio sobre la recta tangente, no al cambio de \(f\): para \(x = -3\), \(f(-2) - f(-3) = -5\), y la tabla dice \(-6\). Con la notación de secantes del Tema 1 se lee como una razón media, y la razón media entre \(x\) y \(x + 1\) es \(2x + 1\).</li>
+<li><strong>Exploremos de la pregunta 2 de 1.3.</strong> "Varía de manera constante, lo que corresponde a una función lineal": cambiar lo mismo en cada paso da una afín; que sea \(2x\) lo dice el valor 0 en \(x = 0\).</li>
+<li><strong>Guion y Moodle.</strong> Moodle no tiene la pregunta 6 del guion (derivar \(\frac{1}{x}\) con la regla, <code>wbtvq6mm</code>) ni la frase "Comparemos el procedimiento anterior…": pasa de escribir \(x^{-1}\) al cálculo con la definición, y la numeración salta de 5 a 7. El guion trae errores que Moodle corrigió: <code>x^{\frac{1/4}}</code> en las alternativas, "en el punto \(1,1\)" sin paréntesis, "\(f(x) = d\frac{1}{x}\)" y "\(x)\)" en el Recordemos.</li>
+<li><strong>Practica, en Moodle.</strong> El LaTeX del enunciado está roto ("\(\frac{1}{\sqrt[4]{x}}\] en el punto \((1,1).\)").</li>
+<li><strong>Redacción y notación.</strong> "definición definición"; la tercera alternativa de la pregunta 5 de 1.2 dice \(f(x) = x\) sin prima; "la función de la función raíz cuadrada"; la pregunta 5 de 1.3 tiene solo dos alternativas (\(-x\) y \(x^{-1}\)).</li>
+<li>Se verificaron y están correctas las claves del Recordemos, de las preguntas de 1.2 y 1.3, del arrastre, de la recta tangente (\(f'(1) = -\frac{1}{4}\)) y del Ticket (\(\frac{3}{2}\sqrt{x}\)).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>syyfgkb5</code> (punto rojo que relaciona la pendiente de la tangente con el gráfico de \(f'\), en el Recordemos); <code>kjmtfmc3</code> y <code>haddyeeq</code> (completar la definición para \(c\) y \(mx + n\)); <code>mssfzhw3</code> (tangentes a \(x^2\)); <code>z5be32tt</code> (gráfico de la derivada de \(x^2\)); <code>grdrc45n</code> (definición para \(x^2\)); <code>wbtvq6mm</code> (\(\frac{1}{x}\) con la regla, ausente en Moodle); <code>yg7fqges</code> (\(\sqrt{x}\) con la regla). Todos se reutilizan; <code>mssfzhw3</code> con el rótulo de la tabla corregido.</li>
+<li><strong>Imágenes:</strong> el gráfico de \(f\) del Recordemos y las tres alternativas de \(f'\); los gráficos de la constante y la afín; la tangente a \(\frac{1}{\sqrt[4]{x}}\). Se redibujan en la paleta MatCon.</li>
+<li><strong>Arrastre</strong> de la Práctica, con sus cinco etiquetas.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos, con la retroalimentación corregida; la constante y la afín con gráfico y definición; la tabla de \(x^2\) con su rótulo corregido; el cálculo resuelto de \(x^3\); el patrón y la pregunta de \(x^4\); \(\frac{1}{x}\) con la regla y con la definición; \(\sqrt{x}\) con la regla; la Toma nota, con la raíz como potencia y el dominio; la Práctica completa, con el gráfico después de responder; el Ticket.</li>
+<li><strong>Sale:</strong> las capturas que se suben; "se puede demostrar" y "válido para cualquier \(n\) real" sin dónde; el cálculo de \(\sqrt{x}\) con la definición, que pasa a la L5 como contraste; "función lineal" como respuesta; la forma \(y - y_0 = m(x - x_0)\).</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<p>Sin decisiones pendientes.</p>
+
+</main>
+</div>
+</body>
+</html>

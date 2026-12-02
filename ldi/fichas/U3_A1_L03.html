@@ -1,0 +1,326 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A1 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A1 L3 · Función derivada</h1>
+<p class="lead">Lección 3 de la Actividad 1 de la Unidad 3 del curso implementado, base de U3T1L3 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-función-derivada"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T1L3"><i></i>Propuesta nueva · U3T1L3</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A1_Lección3_FunciónDerivada</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Comprender la relación que existe entre una función \(f\) y su correspondiente función derivada \(f'\) e identificar propiedades de crecimiento y decrecimiento de la función \(f\) a partir del signo de \(f'\).</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Dibujar el gráfico de la función derivada a partir del gráfico de una función, leyendo la pendiente de la tangente en cada punto, y relacionar el signo de \(f'\) con los intervalos en que \(f\) crece o decrece.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. Es la lección U3T1L3 de la ruta nueva: pasa de la derivada en un punto, de la L2, a la derivada como función.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe que la <strong>función derivada</strong> \(f'\) asigna a cada \(x\) la pendiente de la tangente al gráfico de \(f\) en \((x, f(x))\), donde esa pendiente existe. Su dominio puede ser más chico que el de \(f\): le faltan los puntos sin derivada de la L2.</p>
+<p>Interpreta \(f'\) en un contexto, con unidades. El <strong>costo marginal</strong> \(C'(x)\) es la razón de cambio instantánea del costo; se mide en dólares por MWh, y \(C(x + 1) - C(x)\), el costo de generar un MWh más, es aproximadamente \(C'(x)\).</p>
+<p>Dibuja a mano un gráfico posible de \(f'\) desde el de \(f\), leyendo la inclinación y no la altura:</p>
+<ul>
+<li>Donde la tangente es horizontal, \(f'\) vale 0, aunque \(f\) esté en lo más alto.</li>
+<li>Donde \(f\) es una recta, \(f'\) es constante e igual a su pendiente.</li>
+<li>Donde el gráfico de \(f\) tiene una punta, \(f'\) no está definida y su gráfico salta.</li>
+</ul>
+<p>Reconoce pares \(f\), \(f'\) en gráficos.</p>
+<p>Relaciona el signo con el crecimiento, en un solo sentido:</p>
+<ul>
+<li>Si \(f' &gt; 0\) en un intervalo, \(f\) crece en ese intervalo; si \(f' &lt; 0\), decrece.</li>
+<li>La recíproca no vale: \(x^3\) crece en todos los reales y su derivada vale 0 en 0.</li>
+<li>Donde una función con derivada pasa de crecer a decrecer, o de decrecer a crecer, su derivada vale 0.</li>
+</ul>
+<p>Ya no dibuja \(f'\) copiando la forma de \(f\).</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Máximos y mínimos locales con su definición, números críticos, extremos donde la derivada no existe y el caso de \(x^3\) como obstáculo: A3 L1 (U3T3L1).</li>
+<li>La tangente horizontal que no es extremo, con su nombre (punto de inflexión): A3 L3 (U3T3L3).</li>
+<li>Calcular \(f'(x)\) con reglas: Actividad 2 (U3T2L1 en adelante).</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se conserva la pregunta del Recordemos que lee \(f'(1) = -2\) en una tangente; sale la de "conceptos equivalentes". Entran las siete tangentes del componente 2.7 de la L2: el signo de \(f'\) en cada punto. Una diapositiva recuerda la derivada en un punto y sus unidades.</li>
+<li><strong>Contexto.</strong> El costo de generar energía eléctrica crece con la cantidad generada, y se usan generadores cada vez más caros. Las tarifas dependen del costo marginal: lo que cuesta generar un MWh más. El texto del video pasa a esta diapositiva (decisión 5 del plan).</li>
+<li><strong>Construcción, el costo marginal.</strong> Con el recurso, el estudiante completa la tabla de \(C(x)\), \(C(x + 1)\), su diferencia y \(C'(x)\) en cinco valores de \(x\), y conjetura que \(C(x + 1) - C(x)\) es aproximadamente \(C'(x)\). Una cápsula lo justifica: \(C'(x)\) es el límite de la razón media, y la razón media con \(h = 1\) es esa diferencia.</li>
+<li><strong>Construcción, \(C'\) como función.</strong> Como interesa \(C'(x)\) para cada \(x\), se define la función derivada. El estudiante lee el gráfico de \(C'\): constante e igual a 20 US<span class="math inline">/<em>M</em><em>W</em><em>h</em><em>h</em><em>a</em><em>s</em><em>t</em><em>a</em>2500<em>M</em><em>W</em><em>h</em>, <em>s</em><em>a</em><em>l</em><em>t</em><em>a</em><em>a</em>30, <em>c</em><em>r</em><em>e</em><em>c</em><em>e</em>, <em>b</em><em>a</em><em>j</em><em>a</em><em>a</em><em>u</em><em>n</em><em>o</em><em>s</em>44.5<em>e</em><em>n</em>4500<em>M</em><em>W</em><em>h</em><em>y</em><em>d</em><em>e</em><em>s</em><em>p</em><em>u</em><em>é</em><em>s</em><em>c</em><em>r</em><em>e</em><em>c</em><em>e</em><em>c</em><em>a</em><em>d</em><em>a</em><em>v</em><em>e</em><em>z</em><em>m</em><em>á</em><em>s</em><em>r</em><em>á</em><em>p</em><em>i</em><em>d</em><em>o</em>.<em>I</em><em>n</em><em>t</em><em>e</em><em>r</em><em>p</em><em>r</em><em>e</em><em>t</em><em>a</em><em>e</em><em>l</em><em>s</em><em>a</em><em>l</em><em>t</em><em>o</em> : <em>e</em><em>n</em><em>t</em><em>r</em><em>a</em><em>a</em><em>f</em><em>u</em><em>n</em><em>c</em><em>i</em><em>o</em><em>n</em><em>a</em><em>r</em><em>u</em><em>n</em><em>g</em><em>e</em><em>n</em><em>e</em><em>r</em><em>a</em><em>d</em><em>o</em><em>r</em><em>d</em><em>e</em><em>o</em><em>t</em><em>r</em><em>o</em><em>c</em><em>o</em><em>s</em><em>t</em><em>o</em>.<em>L</em><em>e</em><em>e</em><em>c</em><em>o</em><em>n</em><em>u</em><em>n</em><em>n</em><em>ú</em><em>m</em><em>e</em><em>r</em><em>o</em><em>e</em><em>l</em><em>e</em><em>g</em><em>i</em><em>d</em><em>o</em><em>h</em><em>a</em><em>s</em><em>t</em><em>a</em><em>c</em><em>u</em><em>á</em><em>n</em><em>t</em><em>o</em><em>s</em><em>e</em><em>p</em><em>u</em><em>e</em><em>d</em><em>e</em><em>g</em><em>e</em><em>n</em><em>e</em><em>r</em><em>a</em><em>r</em><em>c</em><em>o</em><em>n</em><em>c</em><em>o</em><em>s</em><em>t</em><em>o</em><em>m</em><em>a</em><em>r</em><em>g</em><em>i</em><em>n</em><em>a</em><em>l</em><em>b</em><em>a</em><em>j</em><em>o</em>250<em>U</em><em>S</em></span>/MWh (unos 7664 MWh).</li>
+<li><strong>Construcción, obstáculo.</strong> Con \(f(x) = x^5 - x^4 - 4x^3 + 3x^2 + 3x + 3\) y el recurso que traza \(f'\), un diálogo: un personaje dibuja \(f'\) alto donde \(f\) es alto. El otro compara dos puntos de casi la misma altura: en \(x = -1.5\), \(f\) vale 6.09 y \(f'\) vale 5.81; en \(x_1 \approx -1.37\), en lo más alto de la cima, \(f\) vale 6.46 y \(f'\) vale 0. \(f'\) depende de la inclinación, no de la altura. Entre los dos gráficos de la pregunta de elección, uno es el propio \(f\) redibujado.</li>
+<li><strong>Construcción, signo y crecimiento.</strong> La tabla de arrastre del componente 3.6: en los cinco intervalos que separan \(x_1\), \(x_2\), \(x_3\) y \(x_4\), \(f\) crece donde \(f' &gt; 0\) y decrece donde \(f' &lt; 0\). En los cuatro puntos, \(f\) pasa de crecer a decrecer o al revés, y \(f'\) vale 0. Una cápsula enuncia la implicación en un sentido y muestra \(x^3\), que crece con \(f'(0) = 0\).</li>
+<li><strong>Sistematización.</strong> La función derivada y su dominio, el costo marginal, cómo se dibuja \(f'\) desde \(f\), el signo y el crecimiento en un sentido.</li>
+<li><strong>Práctica.</strong> Las preguntas 1 a 6 actuales (la función constante hasta 2 y luego de pendiente 1, y la recta \(g\)); la \(h\) en zigzag, cambiando "dibuja y sube una foto" por elegir entre gráficos; el arrastre de los cuatro pares \(f\), \(f'\); y la pregunta 5 del costo marginal (qué significa que sea creciente).</li>
+<li><strong>Ticket.</strong> El actual: con \(f' &gt; 0\) en \(]1, 2[\), \(f' &lt; 0\) en \(]3, 4[\) y un máximo local en 2, elegir el gráfico posible de \(f\). Se cambia "máximo local" por "\(f\) pasa de crecer a decrecer en \(x = 2\)".</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase define la función derivada desde el costo marginal y llega a la relación entre signo y crecimiento con un buen recurso. Afirma dos cosas falsas (un "si y solo si" y el nombre "punto silla"), mete la definición de máximo y mínimo local con épsilon, que es de otra lección, y no tiene obstáculo.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Derivada en un punto; "conceptos equivalentes"; \(f'(1)\) en una tangente; anuncia la función derivada</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación</td>
+<td>El costo de la energía eléctrica (video en el guion); costo marginal</td>
+<td>1</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Abordando una situación</td>
+<td>\(C(2000)\) y \(C(2001)\); tabla de cinco filas; \(C(x + 1) - C(x) \approx C'(x)\); cápsula; \(C'\) constante y luego creciente</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Función derivada, notación, derivable en un intervalo, dominio de \(f'\), unidades</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Gráfico de \(C'\): V/F, horario punta, saltos en 2500 y 4500, costo marginal creciente</td>
+<td>5</td>
+<td>Construcción y Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Signo de \(f'\) y crecimiento en una quíntica; elegir el gráfico de \(f'\); \(f' = 0\) en cuatro puntos; máximo y mínimo local con épsilon</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>"Si y solo si"; \(f'(a) = 0\) en un extremo; "puntos silla"; extremos sin derivada</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Función por tramos con punta en 2; recta \(g\); dibujar \(h'\) del zigzag; cuatro pares \(f\), \(f'\)</td>
+<td>8</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Definición, dominio, derivable, signo, extremo</td>
+<td>5 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Elegir el gráfico de \(f\) con tres condiciones</td>
+<td>1</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> La pregunta que elige el gráfico de \(f'\) tiene como distractor \(-f'\), que se descarta mirando un solo signo. Ninguna pregunta pone a prueba el error real: dibujar \(f'\) con la forma de \(f\).</li>
+<li><strong>La clase hace dos lecciones.</strong> La segunda mitad del componente 3.6 y la segunda Toma nota tratan máximos y mínimos locales, su definición con "existe algún \(\varepsilon &gt; 0\)" y los extremos donde la derivada no existe. Es el contenido de U3T3L1, y la definición con épsilon choca con la decisión de que la única lección de precisión con distancias es la del límite al infinito.</li>
+<li><strong>El costo tiene puntas que la clase no ve.</strong> \(C\) es continua y su gráfico tiene puntas en 2500 y 4500 MWh, donde \(C'\) no está definida. La retroalimentación escribe "\(x \leq 2500\)" para \(C' = 20\). Es el mejor ejemplo de la clase para "el dominio de \(f'\) puede ser más chico", y queda sin usar.</li>
+<li><strong>El costo marginal "variable y creciente".</strong> La pregunta 4 del componente 3.3 dice que sobre 2500 MWh el costo marginal es creciente, y en la Práctica la afirmación "para \(x\) mayores que 2500 es siempre creciente" es falsa, porque baja en 4500. Las dos preguntas se contradicen.</li>
+<li><strong>Notación del costo marginal.</strong> \(C'(x) = \frac{\Delta \$}{\Delta x}\) iguala la derivada con un cociente de incrementos. Lo correcto es \(C'(x) \approx \frac{\Delta C}{\Delta x}\).</li>
+<li><strong>Léxico.</strong> "Extremos" se usa para las puntas de un gráfico ("la derivada en los extremos se acerca a cero", retroalimentación de la pregunta 8), cuando la unidad lo reserva para máximos y mínimos. "Horario peak" y "horario punta" conviven; en Chile se dice horario punta.</li>
+<li><strong>El contexto está desactualizado.</strong> El "Sistema Interconectado de la zona Sur" no corresponde: desde 2017 el país tiene un Sistema Eléctrico Nacional. El modelo es simplificado y basta con decirlo.</li>
+<li><strong>Trabajo manuscrito.</strong> Dibujar \(h'\) y subir una foto depende de la decisión 17.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>"Si y solo si".</strong> La Toma nota y la Sistematización dicen que \(f\) es estrictamente creciente en un intervalo si y solo si \(f' &gt; 0\) en él. Es falso: \(x^3\) es estrictamente creciente y \(f'(0) = 0\). Vale solo "si \(f' &gt; 0\), entonces \(f\) crece".</li>
+<li><strong>"Puntos silla".</strong> En una variable no se usa ese nombre para un punto con tangente horizontal que no es extremo. Ese punto se trabaja en U3T3L3.</li>
+<li><strong>Fila 5250 de la tabla.</strong> Los valores de la fila son los de \(x = 5000\): \(C(5000) = 150\,677.106\). Para 5250, \(C = 165\,211.136\), \(C(5251) = 165\,272.772\), la diferencia es 61.637 y \(C'(5250) = 61.622\). El modelo del recurso <code>dceq7qzx</code> es \(C(x) = 20x\) hasta 2500, \(C(x) = \frac{x^2}{250} + 10x\) entre 2500 y 4500, y \(C(x) = \frac{x}{5}(2.051\,e^{0.0006x} + 109.48)\) desde 4500.</li>
+<li><strong>Fila 3500.</strong> El enunciado pide tres decimales. \(C(3501) = 84\,038.004\) y la diferencia es 38.004; Moodle acepta solo 84038 y 38. En las filas de 5000 y 8400, la diferencia sin redondear es 54.865 y 404.746, y Moodle acepta solo 54.866 y 404.747, que son la resta de los valores ya redondeados.</li>
+<li><strong>Retroalimentación de \(h'\).</strong> Dice \(h'(x) = 1\) en \(]2, 4[\); es \(]2, 6[\), porque los vértices son \((-6, -2)\), \((-2, 2)\), \((2, -2)\) y \((6, 2)\). Dice que \(h'\) no está definida en \(-10\) y en 10, que no son vértices: el gráfico sigue más allá. El gráfico de la respuesta pone puntos vacíos en \(-10\) y 10 sin que el enunciado declare el dominio.</li>
+<li><strong>Pregunta 6 de la Práctica.</strong> La retroalimentación escribe \(f'(x) = \frac{-r}{s}\) para la función \(g\).</li>
+<li><strong>"Según lo que has visto en el video".</strong> El video no está en Moodle; hay texto.</li>
+<li><strong>Guion y Moodle.</strong> En el guion, las dos imágenes de la Toma nota del crecimiento y la respuesta de \(h'\) tienen el mismo enlace, y tres tarjetas del arrastre también. Moodle tiene imágenes distintas.</li>
+<li><strong>Redacción y notación.</strong> "Algo que tienen es común" (es "en común"); "su derivada \((f'\)" sin abrir el paréntesis; "\(f\) prima de \((a\)" con LaTeX roto; "U$" y "US$" mezclados; "Una caso"; decimales con coma (1,5 US$).</li>
+<li>Se verificaron y están correctas: \(f'(1) = -2\); \(C(2000) = 40\,000\), \(C(2001) = 40\,020\) y \(C'(2000) = 20\); \(C'(3500) = 38\); las filas de 7000 y 8400; el salto de 20 a 30 en 2500 y la baja de 46 a 44.48 en 4500; las cuatro V/F; los 7664 MWh (el costo marginal llega a 250 en 7663.98); los ceros de \(f'\) de la quíntica (−1.3655, −0.3229, 0.8113 y 1.6772) y su tabla de signos; las claves de la Práctica y el Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>dceq7qzx</code> (costo con la tangente y el valor de \(C'\)); <code>n5rwqhjf</code> (gráfico de \(C'\)); <code>xxfxkvka</code> (la quíntica con la tangente en \(P\)); <code>w5qzgkfn</code> (traza \(f'\) al mover \(P\)), que es el recurso del obstáculo. De la L2, <code>nmu35sdw</code> y la imagen de las siete tangentes (<code>c55399da0022</code>).</li>
+<li><strong>Imágenes:</strong> la tangente del Recordemos (<code>49ba1b0a998c</code>), la función derivada (<code>09b59bf18f18</code>), los dos gráficos de \(f'\) (<code>d4a19c8c397f</code>, <code>fa9915e78533</code>), la función por tramos y sus alternativas (<code>2a21fd277a75</code> y siguientes), la recta \(g\) (<code>e3c2df3fa53e</code>), el zigzag y su derivada (<code>041adbc1c521</code>, <code>563b1e3db3a7</code>), los cuatro pares del arrastre y el Ticket (<code>678f8ce3669e</code> y sus alternativas). Se reutilizan, redibujados en la paleta MatCon. Hace falta un distractor con la forma de \(f\) para la pregunta de elección. Las imágenes de extremos y del "punto silla" (<code>48970ed57247</code>, <code>e33b0348ea9d</code>, <code>a9f29b60755c</code>, <code>5039fedfb9dc</code>, <code>d2a1d3058f31</code>) pasan a U3T3L1 y U3T3L3.</li>
+<li><strong>Video:</strong> el del costo de la energía eléctrica (IPV 1) contaba cómo la demanda cambia en el día (7:00 frente a 2:00), que hay generadores de distinto costo (eólico, solar, hidráulico) y que el horario punta es más caro porque funcionan más generadores. No se reutiliza (decisión 5 del plan): pasa al Contexto como texto con imágenes. Los íconos del video (IPD 1 a 8) sirven para esas imágenes.</li>
+<li>No hay personajes. El diálogo del obstáculo es nuevo.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la pregunta de \(f'(1)\); el contexto del costo eléctrico; la tabla del costo marginal, corregida; la cápsula \(C'(N) \approx C(N + 1) - C(N)\); la primera Toma nota (función derivada, dominio, unidades); las preguntas sobre el gráfico de \(C'\), sin la contradicción; la quíntica con la tabla de signos y las preguntas sobre \(x_1\) a \(x_4\); la Práctica, sin subir fotos; el Ticket.</li>
+<li><strong>Sale:</strong> "conceptos equivalentes"; la definición de máximo y mínimo local con épsilon y la pregunta que la aplica; la segunda Toma nota, salvo la implicación en un sentido y el ejemplo de \(x^3\); "puntos silla"; "si y solo si"; la referencia al video; "Sistema Interconectado de la zona Sur".</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si "pasa de crecer a decrecer, la derivada vale 0" se nombra como máximo local aquí.</strong> La ruta lo dice sin nombrar el máximo, y el Ticket actual nombra "máximo local". La ficha lo deja sin nombre hasta U3T3L1.</li>
+<li><strong>Si las puntas del costo entran en la ruta.</strong> La idea 6 de la ruta habla de qué significa un salto en el costo marginal. Agregar que en esos puntos \(C\) tiene una punta y \(C'\) no está definida une la clase con la L2.</li>
+<li><strong>Si la quíntica se mantiene.</strong> Sus cuatro ceros de \(f'\) no son números redondos. Sirve para leer en GeoGebra; para dibujar a mano conviene una cúbica con ceros enteros, como \(\frac{x^3}{3} - \frac{5x^2}{2} + 4x\), que la L2 ya usaba.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

@@ -139,14 +139,18 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
 <header class="top"><div class="in">
 <p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
-<h1>U2 A1 L5 · Propiedades de los límites</h1>
+<h1>U2T1L5 · Propiedades de los límites</h1>
 <p class="lead">Lección 5 de la Actividad 1 de la Unidad 2 del curso implementado, base de U2T1L5 en el curso nuevo.</p>
 </div></header>
 <div class="layout">
-<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#storyboard-base">Storyboard base</a></li><li><a href="#lo-que-hay-hoy">Lo que hay hoy</a></li><li class="sub"><a href="#recursos">Recursos</a></li><li><a href="#adicionales">Adicionales</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
 <main>
 <div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-5-propiedades-de-los-límites"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T1L5"><i></i>Propuesta nueva · U2T1L5</a></div><div class="tablewrap"><table>
 <tbody>
+<tr>
+<td>Viene de</td>
+<td>Unidad 2, Actividad 1, Lección 5 del curso implementado (U2 A1 L5)</td>
+</tr>
 <tr>
 <td>Guion de Drive</td>
 <td><code>LDI_U2_A1_Clase 5</code></td>
@@ -157,7 +161,7 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tr>
 <tr>
 <td>Objetivo propuesto</td>
-<td>Calcular límites al infinito de sumas, restas, productos y cocientes de funciones cuyos límites se conocen, y reconocer cuándo esas propiedades no se pueden usar.</td>
+<td>Calcular límites al infinito de sumas, restas, productos y cocientes de funciones cuyos límites se conocen, usando las propiedades de los límites; argumentar con números por qué vale la propiedad de la suma; y reconocer cuándo esas propiedades no se pueden usar.</td>
 </tr>
 <tr>
 <td>Veredicto</td>
@@ -166,51 +170,119 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tbody>
 </table></div>
 <h2 id="qué-logra-la-clase">Qué logra la clase</h2>
-<p>Nivel de aplicación. Usa los límites de las funciones conocidas de la L2 y, para argumentar la propiedad de la suma, la definición de la L4 con números.</p>
+<p>Nivel de cálculo. U2T1L5 y U2T1L6 calculan límites al infinito con propiedades. Esta clase usa los límites de las funciones conocidas de U2T1L2 y, para argumentar la propiedad de la suma, la distancia de U2T1L4 con números.</p>
 <h3 id="logro">Logro</h3>
-<p>Al terminar, el estudiante calcula límites al infinito de expresiones armadas con funciones cuyos límites conoce: las constantes; \(\frac{1}{x^n}\), con \(n\) entero positivo, en las dos direcciones; \(a^x\), con \(0 &lt; a &lt; 1\) cuando \(x \to \infty\) y con \(a &gt; 1\) cuando \(x \to -\infty\).</p>
-<p>El límite de una función constante \(a\) es \(a\). Si \(\lim_{x \to \infty} f(x) = F\) y \(\lim_{x \to \infty} g(x) = G\), con \(F\) y \(G\) números, entonces:</p>
+<p>Al terminar, el estudiante:</p>
 <ul>
-<li><strong>Propiedad de la suma:</strong> \(\lim_{x \to \infty} \left( f(x) + g(x) \right) = F + G\).</li>
-<li><strong>Propiedad de la resta:</strong> \(\lim_{x \to \infty} \left( f(x) - g(x) \right) = F - G\).</li>
-<li><strong>Propiedad del producto:</strong> \(\lim_{x \to \infty} \left( f(x) \cdot g(x) \right) = F \cdot G\). En particular, \(\lim_{x \to \infty} \left( a \cdot g(x) \right) = a \cdot G\).</li>
-<li><strong>Propiedad del cociente:</strong> \(\lim_{x \to \infty} \dfrac{f(x)}{g(x)} = \dfrac{F}{G}\), si \(G \neq 0\).</li>
-</ul>
-<p>Las cuatro propiedades valen también cuando \(x \to -\infty\).</p>
-<p>Sabe que las propiedades piden dos condiciones: que el límite de cada función sea un número y, en el cociente, que \(G \neq 0\). Cuando una condición no se cumple, el límite puede existir o no, y se estudia de otra forma:</p>
-<ul>
-<li><strong>Si el límite de alguna función no es un número</strong>, porque diverge a infinito o a menos infinito, o porque oscila sin acercarse a un número (L3). Ante \(x^2 - x\) se puede escribir "\(\infty - \infty = 0\)", pero \(\infty\) no es un número. Con tablas: \(x^2 - x\) diverge a infinito (vale 90 en \(x = 10\) y 9900 en \(x = 100\)), \((x + 3) - x\) tiende a 3 y \(x - x\) vale 0, aunque en los tres casos las dos funciones divergen a infinito.</li>
-<li><strong>Si \(G = 0\) en un cociente.</strong> Con \(F = G = 0\), tres cocientes dan límites distintos: \(\dfrac{\frac{1}{x}}{\frac{1}{x^2}} = x\) diverge a infinito, \(\dfrac{\frac{1}{x^2}}{\frac{1}{x}} = \frac{1}{x}\) tiende a 0 y \(\dfrac{\frac{2}{x}}{\frac{1}{x}} = 2\).</li>
+<li>Calcula límites al infinito de sumas, restas, productos y cocientes de funciones cuyos límites conoce, con las propiedades de la suma, de la resta, del producto y del cociente, cuando \(x \to \infty\) y cuando \(x \to -\infty\).</li>
+<li>Usa como funciones conocidas las constantes, \(\frac{1}{x^n}\) con \(n\) entero positivo, y \(a^x\) en la dirección en que tiende a 0.</li>
+<li>Nombra cada propiedad por su operación y escribe los límites de sumas y restas con paréntesis.</li>
+<li>Argumenta con números por qué vale la propiedad de la suma: reparte la distancia en dos mitades, una para cada función, y junta los dos desplazamientos en la recta numérica.</li>
+<li>Revisa las dos condiciones antes de usar una propiedad: que cada función tenga límite y, en el cociente, que el límite del denominador no sea 0.</li>
+<li>Calcula por separado el límite en cada dirección, aunque ya conozca el de la otra.</li>
+<li>Sabe que "\(\infty - \infty\)" y el cociente de dos funciones que tienden a 0 no tienen un valor fijo: si una condición no se cumple, la propiedad no dice qué hace la función, y la función se estudia de otra forma.</li>
+<li>Reconoce que la propiedad del cociente no sirve cuando el numerador y el denominador divergen a infinito o a menos infinito.</li>
 </ul>
 <h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
 <ul>
-<li>Los cocientes en que el numerador y el denominador divergen, como los de polinomios, y la estrategia de dividir por la potencia mayor: L6 de la Actividad 1 del curso implementado. La resta de dos funciones que divergen se cierra en esta clase, porque ninguna lección la retoma.</li>
-<li>Las mismas propiedades para el límite en un punto: Actividad 2, L6.</li>
+<li>La potencia de una función, los cocientes en que el numerador y el denominador divergen a infinito o a menos infinito, como los de dos polinomios, y la estrategia de dividirlos por \(x^n\), con \(n\) el grado del denominador: U2T1L6. La resta de dos funciones que divergen a infinito no se retoma: se cierra en esta clase.</li>
+<li>Calcular el límite al infinito de modelos de situaciones e interpretarlo en el contexto: U2T1L7.</li>
+<li>Las mismas propiedades para el límite en un punto: U2T3L5.</li>
 </ul>
-<h3 id="cómo-lo-logra">Cómo lo logra</h3>
-<p>Las propiedades se nombran siempre "propiedad de la suma", "de la resta", "del producto" y "del cociente", y los límites de sumas y restas se escriben con paréntesis.</p>
-<ol type="1">
-<li><strong>Activación.</strong> Un resumen de los límites de \(\frac{1}{x^n}\) y \(a^x\) en las dos direcciones, con las frases de la L2. Se vuelve a mostrar con un botón "Ver tabla" en las preguntas que lo necesitan.</li>
-<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre funciones (decisión 2 del plan).</li>
-<li><strong>Construcción, suma y resta.</strong> \(2 + \frac{1}{x^2}\): una tabla con los valores correctos y el gráfico, que es el de \(\frac{1}{x^2}\) desplazado 2 unidades hacia arriba. Conjetura: el límite de la suma es la suma de los límites. Un segundo ejemplo, \(a(x) = 6 + 0.11^x\) y \(b(x) = 3 - \frac{1}{x^2}\), pone a prueba la suma y la resta en una sola pregunta.</li>
-<li><strong>Construcción, la otra dirección.</strong> ¿Cuál es el límite de \(a(x) + b(x)\) cuando \(x \to -\infty\)? Lo esperable es que el estudiante copie 9. Una tabla lo refuta: \(a(-1) \approx 15.09\), \(a(-2) \approx 88.64\), \(a(-5) \approx 62\,098\), mientras \(b\) se acerca a 3. Como \(a\) diverge, la propiedad de la suma no se puede usar. Es el primer caso en que una condición no se cumple.</li>
-<li><strong>Construcción, por qué vale la suma.</strong> Un argumento con números, sin demostración formal (decisión del docente, 2026-11-18), sobre \(a(x)\), \(b(x)\) y \(d = 0.1\). Para todos los \(x\) mayores que 2, la distancia entre \(0.11^x\) y 0 es menor que 0.05, y para todos los \(x\) mayores que 5, la distancia entre \(\frac{1}{x^2}\) y 0 también. Para todos los \(x\) mayores que 5 se cumplen las dos cosas, así que la distancia entre \(a(x) + b(x)\) y 9 es menor que 0.1: en la recta numérica, dos desplazamientos de menos de 0.05 dan uno de menos de 0.1. La cápsula dice que lo mismo pasa con cualquier distancia, repartida en dos mitades, una para cada función.</li>
-<li><strong>Construcción, producto y cociente.</strong> Estrella conjetura que las propiedades valen también para el producto y el cociente, sin condiciones. El estudiante pone a prueba la conjetura con la tabla y GeoGebra, y en parejas escribe una sola respuesta para los dos: el límite del producto es el producto de los límites, y el del cociente, el cociente de los límites.</li>
-<li><strong>Construcción, obstáculo: cuándo no se pueden usar.</strong> Estrella aplica la propiedad de la resta a \(x^2 - x\) y escribe \(\infty - \infty = 0\). La tabla muestra que \(x^2 - x\) diverge a infinito, y \((x + 3) - x\) y \(x - x\) muestran que \(\infty - \infty\) no tiene un valor fijo. Después, los tres cocientes con \(F = G = 0\), resueltos con una tabla en \(x\) = 10, 100 y 1000, muestran por qué la propiedad del cociente pide \(G \neq 0\). La respuesta esperable es "0 dividido por 0 no se puede, así que no tiene límite"; el segundo y el tercer cociente la refutan. Cierre: si una condición no se cumple, la propiedad no dice cuál es el límite; el límite puede existir o no.</li>
-<li><strong>Sistematización.</strong> Diapositivas con el límite de una constante, las cuatro propiedades, sus condiciones y la versión para \(x \to -\infty\), con una línea que recuerda el columpio de la L3 como función sin límite que no diverge.</li>
-<li><strong>Práctica.</strong> Seis preguntas: \(\lim_{x \to \infty} \left( f(x) - g(x) \right)\) de la primera Práctica actual; los ítems 3 y 5 de la segunda; el par \(\lim_{x \to -\infty} (3 + 2^x) = 3\) y \(3 + 0.5^x\), que diverge cuando \(x \to -\infty\) (vale 35 en \(x = -5\) y 1027 en \(x = -10\)); y el reconocimiento con \(h(x) = \frac{1-x^2}{x^2}\): ¿se puede usar la propiedad del cociente para calcular su límite cuando \(x \to \infty\)? No, porque el numerador y el denominador divergen. Su cálculo queda para la L6.</li>
-<li><strong>Ticket.</strong> Los ítems 1 y 3 de la pregunta 1 actual, la pregunta de \(t\) y \(s\), y una pregunta nueva: marca los límites que se pueden calcular con las propiedades: \(\lim_{x \to \infty} \left( (4 - 0.5^x) \cdot \frac{1}{x} \right)\); \(\lim_{x \to -\infty} (4 + 0.5^x)\); \(\lim_{x \to -\infty} \left( 2^x + \frac{1}{x} \right)\); \(\lim_{x \to \infty} \dfrac{\frac{3}{x}}{\frac{1}{x^2}}\). Clave: el primero y el tercero.</li>
-</ol>
-<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
-<p>La clase implementada funciona: conjetura con tablas y gráficos, formula y practica, y el Ticket mide lo que se enseña. Le faltan los casos en que las propiedades no se pueden usar, y tiene errores de datos y de claves.</p>
-<h3 id="secuencia">Secuencia</h3>
+<h3 id="storyboard-base">Storyboard base</h3>
+<p><strong>Obstáculo.</strong> El estudiante usa las propiedades sin revisar sus condiciones: copia en una dirección el límite que obtuvo en la otra y opera con \(\infty\) como si fuera un número.</p>
+<p><strong>Problemática real.</strong></p>
+<ul>
+<li>La clase trabaja directamente sobre funciones, sin contexto.</li>
+<li>Una estudiante y su compañero conocen los límites de las constantes, de \(\frac{1}{x^n}\) y de \(a^x\), y quieren calcular límites de expresiones armadas con ellas sin hacer una tabla para cada una.</li>
+<li>¿Basta conocer el límite de cada función para conocer el de su suma, su resta, su producto o su cociente?</li>
+<li>¿Cuándo deja de servir esa forma de calcular?</li>
+</ul>
+<p><strong>Datos.</strong></p>
+<ul>
+<li>\(2 + \frac{1}{x^2}\) vale 3, 2.04, 2.01, 2.0004, 2.0001 y 2.000004 en \(x\) = 1, 5, 10, 50, 100 y 500.</li>
+<li>\(a(x) = 6 + 0.11^x\) y \(b(x) = 3 - \frac{1}{x^2}\). Cuando \(x \to \infty\), \(a\) tiende a 6 y \(b\) a 3; la suma tiende a 9 y la resta a 3.</li>
+<li>Cuando \(x \to -\infty\): \(a(-1) \approx 15.09\), \(a(-2) \approx 88.64\) y \(a(-5) \approx 62\,098\), mientras \(b(-1) = 2\), \(b(-2) = 2.75\) y \(b(-5) = 2.96\).</li>
+<li>Con la distancia 0.1 repartida en dos mitades: para todos los \(x\) mayores que 2, \(0.11^x\) es menor que 0.05 (en \(x = 2\) vale 0.0121), y para todos los \(x\) mayores que 5, \(\frac{1}{x^2}\) es menor que 0.05 (en \(x = 5\) vale 0.04). Sirven también números menores: la primera desigualdad vale para todos los \(x\) mayores que 1.36, y la segunda, para todos los mayores que 4.48.</li>
+<li>\(f(x) = 5 + 0.25^x\) y \(g(x) = 2 - \frac{2}{1 + x^2}\). Cuando \(x \to \infty\), \(f \cdot g\) tiende a 10, \(\frac{f}{g}\) a 2.5 y \(\frac{g}{f}\) a 0.4.</li>
+<li>\(x^2 - x\) vale 90, 9900 y 999 000 en \(x\) = 10, 100 y 1000; \((x + 3) - x\) vale 3 y \(x - x\) vale 0.</li>
+<li>Para \(x \neq 0\), \(\dfrac{\frac{1}{x}}{\frac{1}{x^2}} = x\), \(\dfrac{\frac{1}{x^2}}{\frac{1}{x}} = \frac{1}{x}\) y \(\dfrac{\frac{2}{x}}{\frac{1}{x}} = 2\). En \(x\) = 10, 100 y 1000, el primero vale 10, 100 y 1000; el segundo, 0.1, 0.01 y 0.001; y el tercero, 2.</li>
+<li>\(3 + 0.5^x\) vale 35 en \(x = -5\) y 1027 en \(x = -10\).</li>
+</ul>
+<p><strong>Activación</strong></p>
+<ul>
+<li>Recordemos: la notación de U2T1L2, \(\lim_{x \to \infty} f(x) = L\), \(\lim f(x) = \infty\) y \(\lim f(x) = -\infty\), y que \(\infty\) no es un número.</li>
+<li>Recordemos: la distancia entre \(f(x)\) y \(L\), \(\lvert f(x) - L \rvert\), y la definición de U2T1L4 con una distancia elegida.</li>
+<li>Pregunta: con el GeoGebra de \(\frac{1}{x^n}\), completar su límite cuando \(x \to \infty\) y cuando \(x \to -\infty\), con \(n\) entero positivo.</li>
+<li>Pregunta: con el GeoGebra de \(a^x\), completar sus límites en las dos direcciones, con \(0 &lt; a &lt; 1\) y con \(a &gt; 1\). Con \(0 &lt; a &lt; 1\), \(a^x\) diverge a infinito cuando \(x \to -\infty\).</li>
+<li>Recordemos: la tabla con los límites de las dos preguntas, que se vuelve a mostrar con un botón "Ver tabla" en las preguntas que la necesitan.</li>
+</ul>
+<p><strong>Contexto</strong></p>
+<ul>
+<li>Relato: una estudiante y su compañero tienen a la vista los límites de las funciones conocidas y se proponen calcular límites de expresiones armadas con ellas, como \(2 + \frac{1}{x^2}\).</li>
+<li>Diálogo, dirige: el compañero pregunta si basta conocer el límite de cada término para conocer el de la suma.</li>
+</ul>
+<p><strong>Construcción · Suma y resta</strong></p>
+<ul>
+<li>Pregunta: con la tabla de \(2 + \frac{1}{x^2}\) y su gráfico, que es el de \(\frac{1}{x^2}\) desplazado 2 unidades hacia arriba, conjeturar su límite cuando \(x \to \infty\).</li>
+<li>Relato: el límite de la suma parece ser la suma de los límites, \(2 + 0\).</li>
+<li>Pregunta: con \(a(x)\), \(b(x)\) y el GeoGebra, calcular los límites de \(a\), de \(b\), de \(a(x) + b(x)\) y de \(a(x) - b(x)\) cuando \(x \to \infty\), en una sola pregunta.</li>
+</ul>
+<p><strong>Construcción · Otra dirección</strong></p>
+<ul>
+<li>Pregunta: predecir el límite de \(a(x) + b(x)\) cuando \(x \to -\infty\). Lo esperable es copiar el 9.</li>
+<li>Diálogo, contrapone: la estudiante responde 9, porque la propiedad ya funcionó hacia la derecha; su compañero duda, porque hacia la izquierda \(0.11^x\) crece.</li>
+<li>Pregunta: con la tabla de \(a\), \(b\) y \(a + b\) en \(x\) = −1, −2 y −5, decidir qué hace cada una cuando \(x \to -\infty\). \(a\) diverge a infinito, \(b\) se acerca a 3 y la suma diverge a infinito.</li>
+<li>Diálogo, cierra: sumar los límites sirve cuando el límite de cada función es un número, y hacia la izquierda el de \(a\) no lo es.</li>
+</ul>
+<p><strong>Construcción · Por qué vale la suma</strong></p>
+<ul>
+<li>Pregunta: con la distancia 0.1 repartida en dos mitades, encontrar un número desde el cual la distancia entre \(a(x)\) y 6 es menor que 0.05, y otro desde el cual la distancia entre \(b(x)\) y 3 es menor que 0.05. Sirven, por ejemplo, 2 y 5.</li>
+<li>Pregunta: decidir para qué \(x\) se cumplen las dos cosas a la vez: para todos los \(x\) mayores que 5, el mayor de los dos números.</li>
+<li>Relato: en la recta numérica, \(a(x)\) queda a menos de 0.05 de 6 y \(b(x)\) a menos de 0.05 de 3, así que \(a(x) + b(x)\) queda a menos de 0.1 de 9. Si los dos desplazamientos van en el mismo sentido, se suman; si van en sentidos opuestos, como aquí, se compensan.</li>
+<li>Cápsula: propiedad de la suma y propiedad de la resta, con su condición: el límite de cada función es un número. El argumento sirve con cualquier distancia, repartida en dos mitades, una para cada función, porque la distancia entre la suma y la suma de los límites es a lo más la suma de las dos distancias. Cuando \(x \to -\infty\) valen igual, con los \(x\) menores que el menor de los dos números.</li>
+</ul>
+<p><strong>Construcción · Producto y cociente</strong></p>
+<ul>
+<li>Relato: el compañero conjetura que el límite del producto es el producto de los límites, y el del cociente, el cociente de los límites, con \(f(x) = 5 + 0.25^x\) y \(g(x) = 2 - \frac{2}{1 + x^2}\).</li>
+<li>Pregunta: con la tabla y el GeoGebra, conjeturar los límites de \(f(x) \cdot g(x)\), de \(\frac{f(x)}{g(x)}\) y de \(\frac{g(x)}{f(x)}\) cuando \(x \to \infty\).</li>
+<li>Pregunta abierta: en parejas, escribir en una sola respuesta una propiedad para el producto y otra para el cociente.</li>
+<li>Cápsula: propiedad del producto, con el caso de una constante por una función, y propiedad del cociente, si el límite del denominador no es 0. Valen también cuando \(x \to -\infty\).</li>
+</ul>
+<p><strong>Construcción · Cuándo no se pueden usar</strong></p>
+<ul>
+<li>Diálogo, contrapone: la estudiante aplica la propiedad de la resta a \(x^2 - x\) y escribe "\(\infty - \infty = 0\)"; su compañero le recuerda que \(\infty\) no es un número.</li>
+<li>Pregunta: con una tabla en \(x\) = 10, 100 y 1000, decidir qué hacen \(x^2 - x\), \((x + 3) - x\) y \(x - x\) cuando \(x \to \infty\). En las tres, las dos funciones divergen a infinito; la primera resta diverge a infinito, la segunda vale 3 y la tercera vale 0.</li>
+<li>Relato: "\(\infty - \infty\)" no tiene un valor fijo. Saber que las dos funciones divergen a infinito no dice qué hace la resta.</li>
+<li>Pregunta: con una tabla en \(x\) = 10, 100 y 1000, decidir qué hacen los tres cocientes cuyo numerador y denominador tienden a 0. Lo esperable es "0 dividido por 0 no se puede, así que el cociente no tiene límite"; el segundo y el tercero lo refutan, porque tienden a un número.</li>
+<li>Cápsula: las propiedades piden dos condiciones, que cada función tenga límite, es decir, que sus valores se acerquen a un número, y, en el cociente, que el límite del denominador no sea 0. Si una condición no se cumple, la propiedad no dice qué hace la función: puede tener límite, diverger a infinito o a menos infinito, o no tener límite ni diverger, y se estudia de otra forma.</li>
+</ul>
+<p><strong>Sistematización</strong></p>
+<ul>
+<li>Diapositivas en términos generales: el límite de una constante, las cuatro propiedades con sus nombres, sus dos condiciones, la versión para \(x \to -\infty\) y lo que pasa cuando una condición no se cumple. Una línea recuerda que la condición la incumple tanto una función que diverge como el columpio a ritmo constante de U2T1L3, que no tiene límite ni diverge.</li>
+</ul>
+<p><strong>Práctica</strong></p>
+<ul>
+<li>Pregunta: calcular \(\lim_{x \to \infty} \left( f(x) - g(x) \right)\), con \(f(x) = 1 - 0.5^x\) y \(g(x) = 2 - \frac{1}{x^2}\). El límite es −1.</li>
+<li>Pregunta: calcular \(\lim_{x \to \infty} \left( \left( 5 - \frac{2}{x^2} \right) \cdot \left( \frac{7}{5} - 0.9^x \right) \right)\) y \(\lim_{x \to \infty} \dfrac{5 - \frac{1}{x^2}}{4 - 3 \cdot 0.3^x}\). Los límites son 7 y 1.25.</li>
+<li>Pregunta: calcular \(\lim_{x \to -\infty} \left( 3 + 2^x \right)\), que es 3, y decidir si la propiedad de la suma sirve para \(3 + 0.5^x\) cuando \(x \to -\infty\). No sirve: \(0.5^x\) diverge a infinito, y la suma también.</li>
+<li>Pregunta: decidir si la propiedad del cociente sirve para calcular el límite de \(h(x) = \frac{1 - x^2}{x^2}\) cuando \(x \to \infty\). No sirve, porque el numerador diverge a menos infinito y el denominador a infinito. Su cálculo queda para U2T1L6.</li>
+</ul>
+<p><strong>Ticket</strong></p>
+<ul>
+<li>Pregunta: calcular \(\lim_{x \to \infty} \dfrac{3 + 0.5^x}{4 - 3 \cdot 0.3^x}\) y \(\lim_{x \to \infty} \left( \left( \frac{2}{5} - 7 \cdot 0.91^x \right) \cdot \left( \frac{2}{x} + 3 \right) \right)\). Los límites son 0.75 y 1.2.</li>
+<li>Pregunta: con los gráficos de \(t\) y \(s\), sin sus expresiones, calcular los límites de \(t(x) + s(x)\) y de \(t(x) - s(x)\) cuando \(x \to \infty\). Como \(t\) tiende a 1 y \(s\) a −1, son 0 y 2.</li>
+<li>Pregunta: marcar los límites que se pueden calcular con las propiedades: \(\lim_{x \to \infty} \left( (4 - 0.5^x) \cdot \frac{1}{x} \right)\), \(\lim_{x \to -\infty} \left( 4 + 0.5^x \right)\), \(\lim_{x \to -\infty} \left( 2^x + \frac{1}{x} \right)\) y \(\lim_{x \to \infty} \dfrac{\frac{3}{x}}{\frac{1}{x^2}}\). Se pueden el primero y el tercero.</li>
+</ul>
+<h2 id="lo-que-hay-hoy">Lo que hay hoy</h2>
+<p>La clase implementada conjetura con tablas y gráficos, formula las cuatro propiedades y las practica, y su Ticket mide lo que enseña. Le faltan los casos en que las propiedades no se pueden usar y la dirección \(x \to -\infty\), y tiene errores de datos y de claves.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Componente</th>
 <th>Qué hace</th>
 <th>Preguntas</th>
-<th>En PyE</th>
+<th>Qué pasa con esto</th>
 </tr>
 </thead>
 <tbody>
@@ -218,96 +290,95 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <td>Recordemos</td>
 <td>Límites de \(x^n\), \(\frac{1}{x^n}\) y \(a^x\) con tres GeoGebra</td>
 <td>3</td>
-<td>Activación</td>
+<td>Cambia: sale la pregunta de \(x^n\); las de \(\frac{1}{x^n}\) y \(a^x\) pasan a la Activación con la clave corregida y la dirección en cada enunciado, y quedan en una tabla</td>
 </tr>
 <tr>
 <td>Aprendamos juntos (1)</td>
-<td>\(2 + \frac{1}{x^2}\): tabla, gráfico y conjetura; cápsula: el límite de la suma es la suma de los límites</td>
+<td>\(2 + \frac{1}{x^2}\): tabla, gráfico y conjetura; la retroalimentación dice que el límite de la suma es la suma de los límites</td>
 <td>1</td>
-<td>Construcción</td>
+<td>Se conserva en la Construcción, con la tabla corregida y el límite entre paréntesis</td>
 </tr>
 <tr>
 <td>Aprendamos juntos (2)</td>
-<td>\(a(x) = 6 + 0.11^x\) y \(b(x) = 3 - \frac{1}{x^2}\): sus límites, conjetura y comprobación de la suma y la resta</td>
+<td>\(a(x) = 6 + 0.11^x\) y \(b(x) = 3 - \frac{1}{x^2}\): sus límites, y conjetura y verificación en GeoGebra de la suma y de la resta</td>
 <td>6</td>
-<td>Construcción</td>
+<td>Cambia: queda en una sola pregunta, y \(a\) y \(b\) vuelven en el límite cuando \(x \to -\infty\) y en el argumento de la suma</td>
 </tr>
 <tr>
 <td>Toma nota: suma y resta</td>
-<td>La propiedad, con una justificación a partir de la definición</td>
+<td>Las dos propiedades, con una justificación desde la definición en palabras</td>
 <td>—</td>
-<td>Cápsula</td>
+<td>Cambia: pasa a una cápsula después del argumento con números, con su condición y la versión para \(x \to -\infty\)</td>
 </tr>
 <tr>
 <td>Practica lo aprendido (1)</td>
-<td>Justificar dos límites y calcular tres con suma y resta</td>
+<td>Justificar los límites de \(g\) y de \(h\); calcular tres límites con suma y resta</td>
 <td>2</td>
-<td>Práctica</td>
+<td>Cambia: se conserva \(\lim (f(x) - g(x))\) en la Práctica, y \(h\) pasa a una pregunta de reconocimiento, sin cálculo; salen las justificaciones, la pista de \(h\) y los dos cálculos que la usan</td>
 </tr>
 <tr>
 <td>Aprendamos juntos (3)</td>
-<td>Estrella conjetura el producto y el cociente; tabla y GeoGebra; formular las propiedades en parejas</td>
+<td>Estrella conjetura el producto y el cociente y dice que puede usar el cociente porque ningún límite es 0; tabla y GeoGebra; dos preguntas en parejas para formular las propiedades</td>
 <td>4</td>
-<td>Construcción</td>
+<td>Cambia: la conjetura y la tabla se conservan sin la frase sobre los límites distintos de 0, y las dos preguntas en parejas pasan a una</td>
 </tr>
 <tr>
 <td>Toma nota: propiedades</td>
-<td>Las cuatro propiedades, el caso de una constante y \(x \to -\infty\)</td>
+<td>Las cuatro propiedades, el caso de una constante y una línea sobre \(x \to -\infty\)</td>
 <td>—</td>
-<td>Cápsula</td>
+<td>Cambia: el producto y el cociente pasan a una cápsula de la Construcción, y las cuatro propiedades, a la Sistematización</td>
 </tr>
 <tr>
 <td>Practica lo aprendido (2)</td>
-<td>Cinco límites con las cuatro propiedades</td>
+<td>Cinco límites con las cuatro propiedades, después de dos ejemplos resueltos</td>
 <td>5 huecos</td>
-<td>Práctica</td>
+<td>Cambia: se conservan los ítems 3 y 5 en la Práctica; salen los demás y los ejemplos</td>
 </tr>
 <tr>
 <td>¿Qué aprendimos?</td>
 <td>Cuatro frases con desplegables</td>
 <td>4 huecos</td>
-<td>Sistematización</td>
+<td>Cambia: pasa a diapositivas en términos generales, con las condiciones y la versión para \(x \to -\infty\)</td>
 </tr>
 <tr>
 <td>Ticket de salida</td>
 <td>Tres límites con las propiedades; suma y resta de dos funciones dadas por su gráfico</td>
 <td>5 huecos</td>
-<td>Ticket</td>
+<td>Cambia: se conservan el primer límite, el tercero y la pregunta de \(t\) y \(s\); sale el segundo límite, y entra una pregunta sobre cuándo se pueden usar las propiedades</td>
 </tr>
 </tbody>
 </table></div>
+<h3 id="recursos">Recursos</h3>
+<ul>
+<li><strong>Se reutilizan:</strong>
+<ul>
+<li>GeoGebra <code>ne3mjjg3</code> (\(\frac{1}{x^n}\)) y <code>kedz3f8f</code> (\(a^x\)), en la Activación.</li>
+<li>GeoGebra <code>fk7d8hsw</code> (\(2 + \frac{1}{x^2}\)), <code>fcngdcpu</code> (\(a(x) \pm b(x)\)), rehecho con \(b(x) = 3 - \frac{1}{x^2}\), y <code>mgwg9u6e</code> (producto y cociente). Los tres definen sus funciones solo para \(x &gt; 0\), así que el caso \(x \to -\infty\) se trabaja con tablas.</li>
+<li>Imágenes: la igualdad de la justificación de la suma, rehecha con las distancias \(\lvert f(x) - F \rvert\) y \(\lvert g(x) - G \rvert\) en la recta numérica, y el gráfico de \(t\) y \(s\) del Ticket.</li>
+</ul></li>
+<li><strong>No se reutilizan:</strong> GeoGebra <code>wh42752x</code> (\(x^n\)), porque U2T1L2 ya trabajó las potencias.</li>
+</ul>
+<h2 id="adicionales">Adicionales</h2>
 <h3 id="hallazgos">Hallazgos</h3>
 <ul>
 <li><strong>No hay obstáculo ni casos en que las propiedades no se puedan usar.</strong> La condición \(G \neq 0\) se enuncia sin mostrar por qué, y la condición de que cada función tenga límite nunca se pone a prueba.</li>
-<li><strong>La justificación de la suma no usa la definición de la L4.</strong> Dice que la suma "se parezca" a \(F + G\). Le falta repartir la distancia \(d\) en dos mitades, tomar el mayor de los dos números y decir que la distancia de la suma es a lo más la suma de las distancias, el único paso que ninguna lección anterior entrega.</li>
+<li><strong>La justificación de la suma no usa la distancia de U2T1L4.</strong> Dice que la suma "se parece" a \(F + G\). Le falta repartir la distancia en dos mitades, tomar el mayor de los dos números y decir que la distancia de la suma es a lo más la suma de las distancias, el único paso que ninguna lección anterior entrega.</li>
 <li><strong>Estrella entrega la condición del cociente.</strong> Dice que "como ninguno de los límites es igual a cero" podría calcular el cociente, así que la pregunta en parejas se responde copiando esa frase.</li>
-<li><strong>\(x \to -\infty\) no se trabaja.</strong> Es una línea al final de la Toma nota. La Activación recupera el comportamiento de \(a^x\) con base entre 0 y 1, y después ninguna pregunta lo usa.</li>
-<li><strong>La primera Práctica usa la estrategia de la L6.</strong> \(h(x) = \frac{1-x^2}{x^2}\) es un cociente cuyo numerador y denominador divergen, y la pista ("separa en dos fracciones") anticipa la clase siguiente.</li>
-<li><strong>La suma se trabaja con dos ejemplos casi iguales</strong>, y la conjetura y la comprobación se repiten en las preguntas 3 a 6 del segundo cuestionario.</li>
-<li><strong>Léxico.</strong> Las retroalimentaciones dicen que los valores "se parecen mucho a 0" y hablan de "\(x\) muy grandes", en lugar de la frase del curso. También usan "hipótesis" por "conjetura", "comprobar" con una tabla, "obviamente", "nuestra definición de límite en palabras" y "álgebra de límites al infinito".</li>
+<li><strong>\(x \to -\infty\) no se trabaja.</strong> Es una línea al final de la Toma nota. La Activación recupera \(a^x\) con base entre 0 y 1 en las dos direcciones, y después ninguna pregunta lo usa.</li>
+<li><strong>La primera Práctica usa la estrategia de U2T1L6.</strong> En \(h(x) = \frac{1-x^2}{x^2}\), el numerador diverge a menos infinito y el denominador a infinito, y la pista ("separa en dos fracciones") anticipa la clase siguiente.</li>
+<li><strong>La suma se trabaja con dos ejemplos casi iguales</strong>, y las preguntas de conjetura y de verificación en GeoGebra se repiten para la suma y para la resta.</li>
 </ul>
 <h3 id="errores">Errores</h3>
 <ul>
 <li><strong>Recordemos, pregunta 3.</strong> En el guion y en Moodle, la clave para \(a^x\) con \(0 &lt; a &lt; 1\) cuando \(x \to -\infty\) es "diverge a menos infinito". La correcta es "diverge a infinito": \(a^x\) es siempre positiva y crece sin cota hacia la izquierda (\(0.5^{-50} = 2^{50}\)). El guion no ofrece esa opción; en Moodle es la opción 1. En Moodle, además, los cuatro enunciados perdieron "cuando \(x\) tiende a…".</li>
-<li><strong>Tabla de la suma.</strong> Dice \(g(x) = \frac{1}{x^2}\), pero sus valores son los de \(\frac{2}{1+x^2}\) (0.076923 es \(\frac{2}{26}\)). Además, la fila \(x = 1\) suma mal: dice 1 en Moodle y 2 en el guion, y vale 3. Con \(\frac{1}{x^2}\), en \(x\) = 1, 5, 10, 50, 100 y 500, la columna de \(g\) es 1, 0.04, 0.01, 0.0004, 0.0001 y 0.000004, y la de la suma, 3, 2.04, 2.01, 2.0004, 2.0001 y 2.000004.</li>
+<li><strong>Recordemos, opciones repetidas:</strong> "tiene límite igual a 0" aparece dos veces en Moodle, y \(\{-1, 0, -1\}\) en el guion.</li>
+<li><strong>Tabla de la suma.</strong> Dice \(g(x) = \frac{1}{x^2}\), pero sus valores son los de \(\frac{2}{1+x^2}\) (0.076923 es \(\frac{2}{26}\)). Además, la fila \(x = 1\) suma mal: dice 1 en Moodle y 2 en el guion, y vale 3. Los valores correctos están en Datos.</li>
 <li><strong><code>fcngdcpu</code> define otra \(b\):</strong> \(3 - \frac{4}{1+x^2}\), con el mismo límite pero otros valores (\(b(1)\) vale 2 en la lección y 1 en el recurso).</li>
-<li><strong>Recordemos.</strong> Opciones repetidas ("tiene límite igual a 0" dos veces en Moodle; \(\{-1, 0, -1\}\) en el guion). En "\(n \geq 0\) impar" sobra el 0: debe decir \(n &gt; 0\), como en las preguntas de \(n\) par.</li>
-<li><strong>Montaje en Moodle.</strong> En la pregunta 4 del segundo cuestionario, la alternativa correcta aparece escrita tres veces. En la Sistematización, el desplegable de la resta no se convirtió y se ve el texto "{&lt; - &gt;, +}". Hay que verificarlo en la plataforma.</li>
-<li><strong>Estrella.</strong> Escribe \(\lim f(x) = 2\) donde va \(g\), y "\(G\) es el límite de \(f(x)\)" donde va \(g(x)\), con un paréntesis de más en "= 5)" y "= 2)". Dice que la tabla no distingue "entre 5 y 4,999992", pero \(f(x) = 5 + 0.25^x\) es siempre mayor que 5 (\(f(10) = 5.00000095\)).</li>
-<li><strong>Límites sin paréntesis</strong> en la Construcción, las dos Prácticas y el Ticket, por ejemplo \(\lim_{x \to \infty} \frac{2}{x} + 3\). Al pie de la letra, el límite toma solo el primer término. Se escribe \(\lim_{x \to \infty} \left( \frac{2}{x} + 3 \right)\).</li>
-<li><strong>Redacción y notación.</strong> "los valores de la función \(\frac{1}{x^2} = 0\) se parecen…"; \(\lim_{\to \infty}\), sin la variable; "Los que se puede conjeturar"; "medida que \(x\) tiende" (falta "a"); "las hipótesis planteada"; "cada una de las funciones … tienen límite"; "se da cuenta que"; "hacer click"; "lado lado izquierdo"; "los siguiente límites"; "se conocen cómo"; "Al respecto, complete" (trata de usted); decimales con coma (0,11; 0,5; 0,9).</li>
+<li><strong>Estrella.</strong> Escribe \(\lim f(x) = 2\) donde va \(g\), y "\(G\) es el límite de \(f(x)\)" donde va \(g(x)\), con un paréntesis de más en "= 5)" y "= 2)". Dice que la tabla no distingue "entre 5 y 4,999992", pero \(f(x) = 5 + 0.25^x\) es siempre mayor que 5 (\(f(10) \approx 5.00000095\)).</li>
+<li><strong>Nombres y paréntesis.</strong> Las propiedades se nombran siempre "propiedad de la suma", "de la resta", "del producto" y "del cociente". Los límites de sumas y restas van con paréntesis: la clase escribe \(\lim_{x \to \infty} 2 + \frac{1}{x^2}\), que al pie de la letra toma el límite solo del primer término, y se escribe \(\lim_{x \to \infty} \left( 2 + \frac{1}{x^2} \right)\).</li>
+<li><strong>Léxico.</strong> Las retroalimentaciones dicen que los valores "se parecen mucho a 0" y hablan de "\(x\) muy grandes"; va la frase del curso. También usan "hipótesis" por "conjetura", "comprobar" con una tabla, "obviamente", "nuestra definición de límite en palabras" y "álgebra de límites al infinito", que se dice "propiedades de los límites".</li>
+<li><strong>Redacción y notación:</strong> "los valores de la función \(\frac{1}{x^2} = 0\) se parecen…"; \(\lim_{\to \infty}\), sin la variable; "Los que se puede conjeturar"; "medida que \(x\) tiende" (falta "a"); "las hipótesis planteada"; "cada una de las funciones … tienen límite"; "se da cuenta que"; "hacer click"; "Al respecto, complete" (trata de usted); decimales con coma (0,11; 0,5; 0,9).</li>
 <li>Se verificaron y están correctas las claves de las dos Prácticas, la tabla y los límites de Estrella (truncados a 5 decimales) y el Ticket (en su gráfico, \(t \to 1\) y \(s \to -1\)).</li>
-</ul>
-<h2 id="recursos">Recursos</h2>
-<ul>
-<li><strong>GeoGebra:</strong> <code>wh42752x</code> (\(x^n\)), <code>ne3mjjg3</code> (\(\frac{1}{x^n}\)), <code>kedz3f8f</code> (\(a^x\)), <code>fk7d8hsw</code> (\(2 + \frac{1}{x^2}\)), <code>fcngdcpu</code> (\(a(x) \pm b(x)\), con otra \(b\)) y <code>mgwg9u6e</code> (producto y cociente de Estrella). Los tres de la Construcción definen sus funciones solo para \(x &gt; 0\), así que no sirven para \(x \to -\infty\). <code>wh42752x</code> sale, porque la L2 ya trabajó \(x^n\).</li>
-<li><strong>Imágenes:</strong> la igualdad de la justificación de la suma, que hay que rehacer con la distancia \(\lvert f(x) - F \rvert\), y el gráfico de \(t\) y \(s\) del Ticket.</li>
-<li><strong>Personaje:</strong> Estrella, que aparece también en la Práctica de la L1.</li>
-</ul>
-<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
-<ul>
-<li><strong>Se conserva:</strong> el resumen de \(\frac{1}{x^n}\) y \(a^x\), corregido; el ejemplo de \(2 + \frac{1}{x^2}\), con la tabla corregida; \(a(x)\) y \(b(x)\), en una sola pregunta; la conjetura de Estrella con su tabla; la Toma nota de las cuatro propiedades, con sus condiciones; seis preguntas de las Prácticas; parte del Ticket. Todo con los límites entre paréntesis.</li>
-<li><strong>Sale:</strong> la pregunta de \(x^n\) en la Activación; las preguntas repetidas de conjetura y comprobación; la frase de Estrella sobre los límites distintos de cero; la pista de \(h(x)\) y los dos ítems que la usan; "se parecen mucho", "hipótesis", "obviamente" y "álgebra de límites al infinito".</li>
 </ul>
 <h2 id="para-decidir">Para decidir</h2>
 <p>Sin decisiones pendientes.</p>

@@ -1,0 +1,338 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U1 A1 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U1 A1 L2 · Modelos cuadráticos</h1>
+<p class="lead">Lección 2 de la Actividad 1 de la Unidad 1 del curso implementado, base de U1T1L2 y U1T1L5 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-modelos-cuadráticos"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U1.html#U1T1L2"><i></i>Propuesta nueva · U1T1L2</a><a style="--c:#423475" href="../ruta_U1.html#U1T1L5"><i></i>Propuesta nueva · U1T1L5</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U1_A1_Clase 2:Funciones cuadraticas</code>. La copia ajustada, <code>Copia de LDI_U1_A1_Clase 2:Funciones cuadraticas</code>, es la que se montó</td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Aplicar las funciones cuadráticas para modelar ciertas situaciones en contexto, reconocer características del gráfico de las funciones cuadráticas y relacionar un gráfico con la descripción de una situación en contexto.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular la razón de cambio media de una cantidad en distintos intervalos, reconocer en una tabla con pasos iguales que sus diferencias aumentan siempre en la misma cantidad y modelarla con una función cuadrática, y reconocer en una potencia \(a x^n\) que al duplicar \(x\) el valor se multiplica por \(2^n\).</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong> (pasa a U1T1L2, "Un cambio que cambia")</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de reelaboración: el estudiante conoce la función cuadrática desde 2° medio, y la clase la reconoce por cómo cambia, como la L1 hizo con la afín.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li><strong>Separa la distancia de detención</strong> en la distancia de reacción y la distancia de frenado.</li>
+<li><strong>Reconoce la distancia de reacción como un cambio constante.</strong> Con un tiempo de reacción de 1 segundo, a 50 km/h el auto recorre unos 13.9 m antes de frenar, y la distancia de reacción es \(\frac{v}{3.6}\) m, unos 0.28 m por cada km/h. Es la razón de cambio de la L1.</li>
+<li><strong>Sabe que duplicar la velocidad no duplica la distancia de frenado.</strong> A 50 km/h el auto frena en 16 m y a 100 km/h, en 64 m: se cuadruplica.</li>
+<li><strong>Calcula la razón de cambio media</strong> \(\frac{\Delta d}{\Delta v}\) y ve que depende del intervalo: 0.32 m por km/h entre 0 y 50 km/h, y 0.96 m por km/h entre 50 y 100 km/h.</li>
+<li><strong>Lee las diferencias de una tabla con pasos iguales.</strong> Para 0, 10, 20, 30, 40 y 50 km/h, la distancia de frenado es 0, 0.64, 2.56, 5.76, 10.24 y 16 m. Las diferencias entre valores consecutivos (0.64, 1.92, 3.2, 4.48 y 5.76) aumentan siempre 1.28 m.</li>
+<li><strong>Reconoce la función cuadrática por sus diferencias.</strong> Diferencias que cambian siempre en la misma cantidad, distinta de 0, en pasos iguales son la marca de \(f(x) = ax^2 + bx + c\): aumentan si \(a &gt; 0\) y disminuyen si \(a &lt; 0\). Su gráfico es una parábola que abre hacia arriba si \(a &gt; 0\) y hacia abajo si \(a &lt; 0\).</li>
+<li><strong>Reconoce la potencia por lo que pasa al duplicar.</strong> En \(a x^n\), al duplicar \(x\) el valor se multiplica por \(2^n\): la distancia de frenado, \(0.0064\,v^2\), se multiplica por 4. La distancia de detención, \(0.0064\,v^2 + \frac{v}{3.6}\), es cuadrática y no es potencia: de 50 a 100 km/h pasa de 29.9 m a 91.8 m, unas 3.1 veces.</li>
+<li><strong>Sabe que las familias se traslapan:</strong> \(a x^2\) es cuadrática y potencia, y \(mx\) es afín y potencia con \(n = 1\).</li>
+<li><strong>Declara las condiciones del modelo:</strong> vale para un auto compacto en pavimento seco, que son las condiciones del dato de 16 m.</li>
+</ul>
+<p>Ya no supone que duplicar la variable duplica el valor, ni trata la razón de cambio de una cuadrática como un número fijo.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>El cambio multiplicativo y la comparación de \(x^3\) con \(2^x\): U1T1L3.</li>
+<li>Los parámetros de la parábola y su vértice, con deslizadores: U1T1L4.</li>
+<li>Los gráficos que cuentan una historia y el área de una pizza según su diámetro: U1T1L5.</li>
+<li>El ingreso máximo del Ticket: es un problema de derivadas, Unidad 3.</li>
+<li>La razón de cambio en un instante: la derivada, Unidad 3.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> La L1 en una diapositiva (razón de cambio constante y función afín) y la pregunta actual de marcar las variables con razón de cambio constante: el área de un cuadrado según su lado no la tiene, y la distancia recorrida a velocidad constante sí.</li>
+<li><strong>Contexto.</strong> Un grupo prepara una campaña sobre la velocidad: cuántos metros recorre un auto desde que el conductor ve un peligro hasta que se detiene. Los diagramas actuales separan la distancia de reacción y la de frenado. Se conservan dos preguntas: el verdadero o falso "siempre la distancia de reacción es menor que la distancia de frenado" (falso: a 30 km/h la reacción es 8.3 m y el frenado 5.8 m) y la comparación de Josefina y José.</li>
+<li><strong>Construcción, la reacción.</strong> La distancia de reacción a 50 y a 100 km/h, con el cambio de unidades del Exploremos actual, y su fórmula, \(\frac{v}{3.6}\). Es afín: cambio constante, como en la L1.</li>
+<li><strong>Construcción, obstáculo.</strong> El diálogo de Karina y Benjamín, con datos en vez de la autoridad del tío: un registro de ensayos da 16 m a 50 km/h y 64 m a 100 km/h. Benjamín había anticipado 32 m con un modelo afín. Se compara la anticipación con el dato.</li>
+<li><strong>Construcción, la razón de cambio media.</strong> El cociente \(\frac{\Delta d}{\Delta v}\) entre 0 y 50 km/h vale 0.32, y entre 50 y 100 km/h, 0.96. Una cápsula lo nombra razón de cambio media y la contrasta con la L1, donde el cociente era el mismo en cualquier intervalo.</li>
+<li><strong>Construcción, las diferencias.</strong> La tabla de frenado con pasos de 10 km/h, de 0 a 50. El estudiante calcula las diferencias y las diferencias de las diferencias. El recurso <code>cuadratica_2.ggb</code>, adaptado para mostrar las diferencias en pasos iguales, lo comprueba en otras parábolas.</li>
+<li><strong>Construcción, el modelo.</strong> Una cápsula reúne la marca de la cuadrática, el signo de \(a\) y la parábola. El estudiante obtiene \(a\) con el dato de 50 km/h, \(a = \frac{16}{50^2} = 0.0064\) (pregunta actual), y escribe la distancia de detención, \(d(v) = 0.0064\,v^2 + \frac{v}{3.6}\).</li>
+<li><strong>Construcción, la potencia.</strong> En \(0.0064\,v^2\), duplicar la velocidad multiplica por \(2^2 = 4\). Una pregunta compara con la distancia de detención, que no cumple esa regla. Una cápsula nombra la potencia \(a x^n\) y el traslape de las familias.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la razón de cambio media, las diferencias de la cuadrática, la potencia y la regla de duplicar, y las condiciones en que vale el modelo.</li>
+<li><strong>Práctica.</strong> Los afiches actuales: un peatón cruza a 30 m de un auto a 40, 50, 55 y 60 km/h, con un conductor atento (1 segundo) y uno distraído (2 segundos), y la pregunta de en qué casos el auto se detiene antes del peatón. Una tabla de otra situación, como el área de un cuadrado según su lado, en que el estudiante decide si es afín o cuadrática.</li>
+<li><strong>Ticket.</strong> Una tabla con pasos iguales para clasificar como afín o cuadrática, y una pregunta de duplicar en una potencia.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega al modelo cuadrático de la distancia de frenado, pero el dato que lo obliga viene de una autoridad, el tío mecánico, y la forma \(Av^2 + Bv + C\) se elige sin que nada en los datos la sugiera. La razón de cambio que no es constante se afirma tres veces y no se calcula nunca. La segunda mitad, con los gráficos que cuentan historias y el ingreso del Ticket, no usa la cuadrática.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Razón de cambio constante y función afín; marcar las variables con razón de cambio constante</td>
+<td>1</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación</td>
+<td>Distancia de frenado, tiempo de reacción y distancia de detención, con la vaca en el camino (video en el guion; texto e imágenes en Moodle)</td>
+<td>—</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Abordando el problema</td>
+<td>Dos verdadero o falso; Josefina y José; reacción a 50 y 100 km/h; fórmula de la reacción; "es lineal"; reacción con tiempo \(t\); cápsula de los supuestos</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Analizando el problema</td>
+<td>La campaña; diálogo de Karina y Benjamín; ¿es razonable un modelo lineal?; \(C = 0\); \(B = 0\) usando que duplicar cuadruplica; \(A = 0.0064\); fórmula de la detención</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: ¿cómo elegir un modelo?</td>
+<td>Reglas que el modelo debe cumplir, datos, condiciones de validez</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Afiches con un peatón a 30 m, a cuatro velocidades, con 1 y 2 segundos de reacción</td>
+<td>2 (8 huecos)</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Toma nota: funciones cuadráticas</td>
+<td>\(Ax^2 + Bx + C\); la pelota lanzada hacia arriba; el signo de \(A\); la razón de cambio no es constante; dos recursos</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Deslizadores de \(A\), \(B\) y \(C\); cuatro frases; ¿qué pasa si \(A = 0\)?</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: gráficos y modelamiento</td>
+<td>Tres gráficos que cuentan una historia: viaje a 80 km/h, ida y vuelta, pelota</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Relatar tres paseos en bicicleta de Valentina</td>
+<td>3</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Forma de la cuadrática, razón de cambio, signo de \(A\)</td>
+<td>2 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Precio \(50 - \frac{x}{1000}\); ingreso \(R(x)\); elegir su gráfico; explicar</td>
+<td>3</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El obstáculo existe y se resuelve por autoridad.</strong> El diálogo de Karina y Benjamín es el mejor momento de la clase: Benjamín propone un modelo lineal y el dato lo refuta. Pero el dato que lo refuta es "mi tío que es mecánico me dijo", y la clase lo acepta como regla general para toda velocidad.</li>
+<li><strong>La forma del modelo se elige sin motivo.</strong> "Benjamín se convence, y le plantea a Karina que busquen un modelo cuadrático": nada en los datos apunta a la cuadrática antes de elegirla. Después, \(C = 0\) sale del reposo y \(B = 0\) de la regla de duplicar. La tabla de diferencias es lo que hoy falta para que la cuadrática se reconozca en los datos.</li>
+<li><strong>La razón de cambio no constante se afirma y no se calcula.</strong> Lo dicen la Toma nota, un recurso de GeoGebra y la Sistematización; ninguna pregunta calcula una razón de cambio en dos intervalos.</li>
+<li><strong>No hay potencia.</strong> La regla "si la velocidad se duplica, la distancia se cuadruplica" es justo la marca de la potencia \(a x^2\), y la clase no la nombra.</li>
+<li><strong>Tres cápsulas sobre modelar en general</strong> (los supuestos, cómo elegir un modelo, gráficos y modelamiento). El ciclo de modelamiento no es de esta unidad; basta decir en qué condiciones vale el modelo.</li>
+<li><strong>La segunda mitad no usa la cuadrática.</strong> Los gráficos que cuentan una historia y los paseos de Valentina son segmentos de recta y dos curvas sin fórmula; van a U1T1L5. El Ticket pide el ingreso \(R(x) = \left(50 - \frac{x}{1000}\right)x\), otra situación, cuyo interés es el máximo, un problema de derivadas.</li>
+<li><strong>Muchas respuestas abiertas</strong> sin pauta: cinco de las trece preguntas de la Construcción son de texto libre.</li>
+<li><strong>La Práctica de \(A\), \(B\) y \(C\)</strong> es de parámetros y pasa a U1T1L4.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Clave errónea en Moodle.</strong> El verdadero o falso dice "siempre la distancia de reacción es menor que la distancia de <strong>detención</strong>" y la clave es Falso. Para toda velocidad mayor que 0 es verdadero, porque la detención es la reacción más el frenado. El guion, en las dos versiones, decía "menor que la distancia de <strong>frenado</strong>", con clave Falso, que es correcta: con 1 segundo de reacción, la reacción supera al frenado bajo unos 43 km/h (\(\frac{v}{3.6} &gt; 0.0064\,v^2\) para \(v &lt; 43.4\)). Hay que volver a la frase del guion.</li>
+<li><strong>"El tiempo de reacción depende linealmente del tiempo de reacción del conductor"</strong> (pregunta 7 de Abordando el problema): es la distancia de reacción.</li>
+<li><strong>"Velocidad de reacción de 1 s"</strong> en la Práctica: es tiempo de reacción.</li>
+<li><strong>Claves de los afiches con 2 segundos.</strong> Moodle acepta 33, 44, 50 y 57, que salen de redondear antes \(\frac{2v}{3.6}\) a \(0.56\,v\). Sin redondear, las distancias son 32.46, 43.78, 49.92 y 56.37 m: 32 y 56 en vez de 33 y 57. Hay que fijar una de las dos cuentas y aceptar las dos respuestas, o dar \(0.56\) en el enunciado. Las claves con 1 segundo (21, 30, 35 y 40) dan lo mismo por las dos vías.</li>
+<li><strong>"Si \(C = B = 0\) la parábola es simétrica con respecto al eje vertical":</strong> basta \(B = 0\), y el eje es el eje \(y\).</li>
+<li><strong>Ticket:</strong> el eje vertical de los tres gráficos dice "Ingreso" sin unidad y llega a 625; el máximo es \(R(25\,000) = 625\,000\) pesos, así que el eje está en miles de pesos.</li>
+<li><strong>Pregunta de \(C\) en Moodle:</strong> los huecos están numerados [[1]], [[5]] y [[6]] y las opciones se repiten; hay que revisar en la plataforma que las tres listas sean las del guion.</li>
+<li><strong>Redacción y notación.</strong> "Bejamín" (dos veces); "cuadriplica" junto a "cuadruplica"; decimales con coma (0,0064; 0,28; \(13,\overline{8}\)); "50.000" con punto de miles; en el guion, LaTeX roto (<code>\frac{\{rm km}</code>, <code>\left( 50)^2</code>).</li>
+<li>Se verificaron y están correctas las demás claves: el Recordemos (b y d), 14 m, \(A = 0.0064\), la fórmula de la detención, los afiches con 1 segundo y el gráfico c) del Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el auto frenando (<code>55d87c1ac270</code>), el auto con la vaca, las distancias de reacción y de frenado (<code>b47bf270fa96</code>), el diagrama con el peatón (<code>ffb795f5ead1</code>), la hoja de cuaderno con los datos (<code>20284ec4cbae</code>), los ocho afiches de velocidades, la pelota (<code>4dcb71f6f674</code>), los tres gráficos de historias, los tres paseos de Valentina y los tres gráficos del Ticket. Se reutilizan, redibujados en la paleta MatCon, salvo la hoja de cuaderno. Los gráficos de historias y los paseos pasan a U1T1L5. Hace falta una tabla de frenado con pasos de 10 km/h.</li>
+<li><strong>GeoGebra:</strong> <code>cuadratica_2.ggb</code> (la razón de cambio no constante) se adapta para mostrar las diferencias; <code>cuadrática.ggb</code> (el signo de \(A\)) y <code>cuadratica_3.ggb</code> (deslizadores de \(A\), \(B\) y \(C\)) pasan a U1T1L4.</li>
+<li><strong>Video.</strong> El guion pedía un video animado de la situación: la distancia de frenado como lo que recorre el auto desde que empieza a frenar, la que depende del vehículo, los frenos, la carga y la ruta; el tiempo de reacción, de 1 segundo para un conductor atento; y la vaca en el camino, que separa la reacción del frenado. Moodle ya lo trae como texto e imágenes, y así queda en el Contexto.</li>
+<li><strong>Personajes:</strong> Karina y Benjamín, con sus avatares (<code>5ac0dd683d82</code>, <code>5d1480774dd5</code>).</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la campaña sobre la velocidad y los diagramas de las distancias; el verdadero o falso en la versión del guion y la pregunta de Josefina y José; la distancia de reacción con su Exploremos; el diálogo de Karina y Benjamín, con los datos de un registro en vez del tío; el cálculo de \(A\); la fórmula de la distancia de detención; los afiches; la pregunta del Recordemos.</li>
+<li><strong>Sale:</strong> la propuesta de \(Av^2 + Bv + C\) sin motivo y la deducción de \(C\) y \(B\); las preguntas de la reacción con tiempo \(t\) y de "linealmente"; las Toma nota de los supuestos y de cómo elegir un modelo, que quedan en una línea; los gráficos que cuentan historias y los paseos de Valentina, que pasan a U1T1L5; la Práctica de \(A\), \(B\) y \(C\), que pasa a U1T1L4; el Ticket del ingreso.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>La deducción de \(B = 0\).</strong> Muestra con álgebra que la regla de duplicar obliga a que no haya término en \(v\). Puede quedar como Exploremos del paso de la potencia o salir.</li>
+<li><strong>La cuenta de los afiches con 2 segundos:</strong> con \(\frac{2v}{3.6}\) o con \(0.56\,v\), y aceptar 32 y 33, y 56 y 57.</li>
+<li><strong>El Ticket del ingreso:</strong> a la ejercitación de la unidad (U1T3L5), como reconocer la parábola de \(R(x)\), o a la Unidad 3, como problema de máximo.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

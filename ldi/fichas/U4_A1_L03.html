@@ -1,0 +1,311 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U4 A1 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U4 A1 L3 · La integral definida</h1>
+<p class="lead">Lección 3 de la Actividad 1 de la Unidad 4 del curso implementado, base de U4T1L3 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-la-integral-definida"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U4.html#U4T1L3"><i></i>Propuesta nueva · U4T1L3</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U4_A1_Clase3_ IntegralDefinida</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Comprender la definición de la integral definida calculando el límite de la suma de Riemann como un proceso de aproximación del área bajo una curva.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Escribir con sumatoria la suma inferior y la superior del área bajo \(x^2\) entre 0 y 3 con \(n\) rectángulos, calcular el límite de esas dos sucesiones, y leer una integral definida como el límite de las sumas de Riemann y, si la función no toma valores negativos, como un área en un gráfico.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de precisión: la clase calcula el número que la L2 conjeturó, y lo hace tratando las sumas como sucesiones (Unidad 2, Tema 2). U4T2L1 rehace este cálculo con un borde derecho variable.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante escribe una suma de muchos términos con la notación de sumatoria y la lee: \(\sum_{k=1}^{15} k^3\) es la suma de los cubos de los 15 primeros números naturales.</p>
+<p>Escribe la suma inferior del área bajo \(x^2\) entre 0 y 3 con \(n\) rectángulos. La base mide \(\Delta x = \frac{3}{n}\), los bordes de los subintervalos son \(x_k = k\,\Delta x\), y la altura del rectángulo \(k\) es el valor en su borde izquierdo, \(f(x_{k-1})\):</p>
+<p>[ I_n = \sum_{k=1}^{n} f(x_{k-1}),\Delta x = \frac{27}{n^3}\left(0^2 + 1^2 + \cdots + (n-1)^2\right) = \frac{9(n-1)(2n-1)}{2n^2}. ]</p>
+<p>Con la suma de los cuadrados que se le entrega, \(1^2 + \cdots + m^2 = \frac{m(m+1)(2m+1)}{6}\), obtiene esa expresión y la de la suma superior, \(S_n = \frac{9(n+1)(2n+1)}{2n^2}\). Las comprueba con la L2: con \(n = 3\) dan 5 y 14.</p>
+<p>Sabe que \(I_n\) y \(S_n\) son sucesiones y calcula su límite como en la Unidad 2: son cocientes de polinomios de igual grado, así que los dos tienden a \(\frac{9 \cdot 2}{2} = 9\). Lo lee con la frase del curso: desde cierto \(n\), todos los valores de \(S_n\) quedan tan cerca de 9 como queramos; por ejemplo, desde \(n = 136\) quedan a menos de 0.1. Concluye que el área bajo \(x^2\) entre 0 y 3 es 9.</p>
+<p>Ya no concluye que la suma tiende a 0 porque la base de cada rectángulo tiende a 0: la cantidad de rectángulos crece al mismo tiempo, y la suma se acerca a 9.</p>
+<p>Sabe qué es una suma de Riemann: la altura de cada rectángulo es el valor de la función en un punto cualquiera \(x_k^*\) del subintervalo. Para una función continua en \([a, b]\), las sumas de Riemann se acercan a un mismo número, cualquiera sea el punto elegido en cada subintervalo; ese número es la integral definida,</p>
+<p>[ \int_a^b f(x),dx = \lim_{n \to \infty} \sum_{k=1}^{n} f(x_k^*),\Delta x, ]</p>
+<p>que se lee "integral de \(a\) a \(b\) de \(f(x)\)". \(a\) es el borde izquierdo, \(b\) el borde derecho, y \(dx\) recuerda la base de los rectángulos. Cuando \(f\) no toma valores negativos, la integral es el área bajo la curva entre \(a\) y \(b\). Lee una integral en un gráfico como un área, la parte en tramos (\(\int_2^4 x^2\,dx = \int_2^3 x^2\,dx + \int_3^4 x^2\,dx\)) y reconoce la integral que corresponde a una suma de Riemann.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Calcular integrales con antiderivadas, sin sumas: U4T2L3, que recalcula este 9 en una línea.</li>
+<li>Integrales de funciones que toman valores negativos, y el área de una región que cruza el eje: U4T2L4.</li>
+<li>La función área \(\int_a^x f(t)\,dt\): U4T2L1.</li>
+<li>Por qué las sumas de Riemann de una función continua tienen límite: el curso lo afirma, sin demostrarlo.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El Recordemos actual: las sumas de \(x^3\) (creciente) y de \(-x^2 + 4\) (decreciente) entre 0.6 y 1.6 con 5 rectángulos, para recuperar el borde que da cada suma. Se recuperan además dos cosas de la Unidad 2: si \(\lim_{x \to \infty} f(x) = L\), la sucesión \(f(n)\) tiende a \(L\) (U2T2L3), y un cociente de polinomios de igual grado tiende al cociente de sus coeficientes principales (U2T1L6). La suma \(1 + 2 + \cdots + n = \frac{n(n+1)}{2}\) se recupera de los números triangulares (U2T2L2).</li>
+<li><strong>Sin Contexto.</strong> La clase retoma el área bajo \(x^2\) de la L2 (decisión 2 del plan): la conjetura de que vale 9 es la pregunta.</li>
+<li><strong>Construcción, sumatoria.</strong> La notación se presenta solo para escribir sumas largas, con dos preguntas: la suma de los cubos de los 15 primeros naturales y la de los 20 primeros pares.</li>
+<li><strong>Construcción, la suma inferior con \(n\) rectángulos.</strong> El estudiante completa la tabla de los bordes \(x_k = k\,\Delta x\), escribe las alturas \(f(x_{k-1}) = (k-1)^2 (\Delta x)^2\) y la suma \(I_n = \frac{27}{n^3}\left(0^2 + 1^2 + \cdots + (n-1)^2\right)\). Ve en la tabla que la última altura es \((n-1)^2\), así que la suma de cuadrados llega hasta \(m = n - 1\).</li>
+<li><strong>Construcción, la suma de los cuadrados.</strong> Se entrega \(1^2 + \cdots + m^2 = \frac{m(m+1)(2m+1)}{6}\) y el estudiante la comprueba con \(m = 2\) y \(m = 3\) (5 y 14). Con ella obtiene \(I_n\) y la comprueba con \(n = 3\) y \(n = 6\) (5 y 6.875, como en la L2). Con el borde derecho, \(S_n\) suma los cuadrados hasta \(n\).</li>
+<li><strong>Construcción, obstáculo.</strong> Un diálogo: un personaje dice que, como la base \(\frac{3}{n}\) tiende a 0, cada rectángulo se hace cada vez más delgado y la suma tiende a 0. El otro le muestra la tabla de \(I_n\) para \(n\) = 10, 100 y 1000 (7.695, 8.865 y 8.987) y le recuerda que la cantidad de rectángulos crece al mismo tiempo. Se cierra con la Unidad 2: \(I_n\) y \(S_n\) son cocientes de polinomios de igual grado y tienden a 9. Una pregunta lee la cercanía con un número elegido: desde qué \(n\) la suma superior queda a menos de 0.1 de 9.</li>
+<li><strong>Construcción, el área.</strong> Como el área queda entre \(I_n\) y \(S_n\) para todo \(n\) (L2) y las dos sucesiones tienden a 9, el área es 9.</li>
+<li><strong>Construcción, sumas de Riemann e integral.</strong> Una cápsula presenta la suma de Riemann con un punto cualquiera de cada subintervalo, afirma que para una función continua todas se acercan al mismo número, y define la integral con su notación, su lectura y el área cuando la función no toma valores negativos. Dos preguntas cierran: leer una integral en un gráfico como un área, y asociar tres sumas de Riemann con su integral.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la sumatoria, \(I_n\) y \(S_n\) y su límite, la suma de Riemann y la integral definida.</li>
+<li><strong>Práctica.</strong> El área bajo \(x^2\) entre 2 y 5: \(\Delta x = \frac{3}{n}\), \(x_k = 2 + k\,\Delta x\), el borde de la suma inferior, la suma escrita con sumatoria, las expresiones \(I_n = \frac{78n^2 - 63n + 9}{2n^2}\) y \(S_n = \frac{78n^2 + 63n + 9}{2n^2}\) entregadas, y sus límites: 39. Después, la pregunta 1 de la Práctica 3.7 (qué integrales representan el área bajo una curva entre −1 y 2.5), con las opciones que dependen de la decisión sobre las propiedades.</li>
+<li><strong>Ticket.</strong> El V/F actual sobre \(x^2\) entre 2 y 4, más una afirmación que asocie una suma con su integral: "\(\lim_{n \to \infty} \sum_{k=1}^{n} \left(2 + \frac{2k}{n}\right)^2 \cdot \frac{2}{n} = \int_2^4 x^2\,dx\)" (verdadera).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega a la integral definida y la conecta con las sumas, pero el tramo central, el que calcula 9, lo hace el guion: el estudiante elige entre dos alternativas en cada paso y la expresión de \(I_n\) llega con "se puede demostrar". No hay obstáculo. La segunda Toma nota adelanta funciones con valores negativos, valor absoluto y propiedades de la integral que la ruta deja para el Tema 2, y la Práctica 3.7 depende de ellas. En Moodle, la Práctica 3.5 perdió las casillas de los límites y muestra la solución de la demostración bajo el enunciado.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Sumas de \(x^3\) y de \(-x^2 + 4\) entre 0.6 y 1.6 con 5 rectángulos</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.2)</td>
+<td>Sumatoria; dos expresiones; sumas de naturales y de cuadrados; propiedades; comprobar \(\sum_{k=1}^{15} (5k + k^2) = 1840\)</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.3)</td>
+<td>Bordes \(x_k\); alturas \(h_k\); \(I_n\) con sumatoria en cuatro pasos; \(I_n\) y \(S_n\) entregadas; límites; área 9</td>
+<td>11</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: suma de Riemann</td>
+<td>Punto \(x_k^*\); sumas inferior, superior y de punto medio; particiones de distinto largo</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (3.5)</td>
+<td>\(x^2\) entre 2 y 5: base, bordes, alturas, \(I_n\), límites, área 39</td>
+<td>7</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Toma nota: la integral definida</td>
+<td>Definición; variable de integración; área; valores negativos y valor absoluto; propiedades</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (3.7)</td>
+<td>Integrales que representan un área; integrales con áreas sobre y bajo el eje; asociar sumas con integrales</td>
+<td>3</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>5 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>V/F sobre el área bajo \(x^2\) entre 2 y 4</td>
+<td>4</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El cálculo central lo hace el guion.</strong> En el componente 3.3, las preguntas 2 a 8 tienen dos o tres alternativas y una sola plausible (\(x_k = k\,\Delta x\) frente a \(2k\,\Delta x\); \(\sum_{k=1}^{n}\) frente a \(\sum_{k=1}^{n+1}\)). El paso que usa la suma de los cuadrados, y que exige ver que llega hasta \(n - 1\), se salta con "usando propiedades de la sumatoria, se puede demostrar que". El estudiante nunca obtiene \(I_n\).</li>
+<li><strong>No hay obstáculo.</strong> El límite de \(I_n\) se calcula en la retroalimentación sin que nadie haya dudado de él. El error esperable es pensar que, si la base tiende a 0, la suma también.</li>
+<li><strong>Las sumas no se tratan como sucesiones.</strong> El límite se calcula reescribiendo \(I_n = \frac{9}{2}\left(1 - \frac{1}{n}\right)\left(2 - \frac{1}{n}\right)\), sin nombrar la Unidad 2 ni leer la cercanía. La decisión estructural de conservar las sucesiones se justificó por esta lección.</li>
+<li><strong>La sumatoria pesa más de lo que se usa.</strong> Las propiedades y la comprobación de \(\sum_{k=1}^{15}(5k + k^2) = 1840\) no se vuelven a usar: \(I_n\) solo necesita sacar el factor común \(\frac{27}{n^3}\).</li>
+<li><strong>La primera Toma nota confunde el punto con el valor.</strong> Dice que la suma es inferior cuando "el valor de \(x_k^*\) corresponda al mínimo valor que toma \(f(x)\) al interior del intervalo". \(x_k^*\) es el punto donde \(f\) toma su menor valor, y ese punto puede ser un borde, como en \(x^2\): "al interior" lo excluye. La misma frase está en el ¿Qué aprendimos?. Además presenta la suma de punto medio y las particiones de distinto largo, que la clase no usa.</li>
+<li><strong>La segunda Toma nota adelanta el Tema 2.</strong> Incluye integrales de funciones con valores negativos, \(\int_a^c |f(x)|\,dx\) y las propiedades de linealidad. La ruta deja los valores negativos para U4T2L4, y la Práctica 3.7 los pregunta (\(\int_a^b f(x)\,dx = -1.25\)) sin que ninguna pregunta los haya construido.</li>
+<li><strong>"Solo toma valores positivos".</strong> Debe decir "no toma valores negativos": \(x^2\) vale 0 en 0.</li>
+<li><strong>El Ticket mide solo la aditividad.</strong> Sus cuatro afirmaciones se responden mirando el gráfico partido en dos; ninguna toca la suma ni el límite.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Moodle, Práctica 3.5.</strong> La pregunta de los límites quedó sin casillas ("\(\lim I_n =\) ."), y la demostración de \(I_n\) perdió su tipo: la solución aparece bajo el enunciado. La numeración se corrió ("Pregunta 5 · 7"). En el guion las dos preguntas están completas, con claves 39 y 39.</li>
+<li><strong>Moodle, Recordemos.</strong> El intervalo aparece dos veces como "\([06, 16]\)"; en el guion es \([0.6, 1.6]\).</li>
+<li><strong>Suma de los cuadrados.</strong> En el guion y en Moodle dice "\(1^2 + 2^2 + 3^2 + 4^3 + \cdots\)"; es \(4^2\).</li>
+<li><strong>Guion, Práctica 3.7.</strong> En \(\int_a^c |f(x)|\,dx\) marca 2 y 4.5 como correctas; la clave es 4.5, como en Moodle.</li>
+<li><strong>Guion y Moodle.</strong> El guion clasifica el componente 3.3 como contenido y las dos Toma nota como cuestionario; Moodle montó el 3.3 como cuestionario y las Toma nota como páginas.</li>
+<li><strong>Redacción y notación.</strong> "Rieman"; "Integrales Definidas" con mayúsculas; "la suma de los \(n\) primeros número naturales"; "una análisis"; "las región"; "\(A_{Total}\)" sin texto; en el guion, LaTeX roto (<code>n\cdotC</code>, <code>x=a)</code>, <code>Delta x</code> sin barra, <code>\(R_n)</code>, <code>f\(x_k^*)</code>); decimales con coma (2,5; 1,25; 3,25).</li>
+<li>Se verificaron y están correctas las demás claves: el Recordemos (5 subintervalos de igual largo, base 0.2, suma inferior con el borde izquierdo para \(x^3\), superior con el mayor valor para \(-x^2 + 4\)); las dos expresiones con sumatoria; 1275, 1240 y 1840; \(I_n = \frac{9(n-1)(2n-1)}{2n^2}\) y \(S_n = \frac{9(n+1)(2n+1)}{2n^2}\), con límite 9; la Práctica 3.5 (\(\frac{3}{n}\), \(2 + k\,\Delta x\), las dos expresiones, que coinciden con la suma directa para \(n\) = 1, 2, 5 y 10, y el área 39); la Práctica 3.7 (\(f(x) = \frac{1}{3}x^3 + x + 3\) es positiva entre −1 y 2.5, así que las cuatro claves son correctas; 2, 4.5, 3.25, 3.25, 12 y 14.5; las tres sumas con \(e^x\) en \([0, 3]\), \(e^{3x}\) en \([0, 1]\) y \(e^{3x}\) en \([0, 3]\)); el ¿Qué aprendimos?; el Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> las sumas de \(x^3\) y de \(-x^2 + 4\) del Recordemos; la parábola entre 0 y 3 y sus rectángulos con \(x_k\) y \(h_k\) rotulados; la suma de Riemann con \(n = 8\) y las tres variantes; la ilustración de la integral; las de valores negativos y valor absoluto (pasan a U4T2L4); la de la aditividad; los gráficos de la Práctica 3.7 y del Ticket. Se reutilizan, redibujados en la paleta MatCon, salvo las de punto medio y particiones de distinto largo.</li>
+<li><strong>Tarjetas arrastrables:</strong> \(\Delta x\) a \(12\,\Delta x\) para la tabla de bordes, que se conservan como casillas; las tres integrales con exponenciales para asociar sumas.</li>
+<li>No hay GeoGebra, videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos, con el intervalo corregido; las dos preguntas de sumatoria; la suma de los naturales y la de los cuadrados, entregadas; la tabla de bordes; la cadena \(x_k\), \(h_k\), \(I_n\), ahora escrita por el estudiante; \(I_n\), \(S_n\) y sus límites; la definición de la integral, con "no toma valores negativos"; la Práctica 3.5, con sus casillas repuestas; la pregunta 1 y la 3 de la Práctica 3.7; el Ticket, con una afirmación más.</li>
+<li><strong>Sale:</strong> las propiedades de la sumatoria y la comprobación de 1840; las preguntas de dos alternativas del componente 3.3; la reescritura de \(I_n\) en factores como única vía al límite; la suma de punto medio y las particiones de distinto largo; los valores negativos, el valor absoluto y la pregunta 2 de la Práctica 3.7, que pasan a U4T2L4.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Dónde van las propiedades de la integral.</strong> La segunda Toma nota enuncia la aditividad en intervalos (\(\int_a^c = \int_a^b + \int_b^c\)) y la linealidad. La ruta no las nombra en ningún tema. La aditividad está en la L1 (distancia por tramos) y en el Ticket, así que cabe aquí; la linealidad cabe en U4T2L2 o U4T2L3, junto a las propiedades de las antiderivadas. De esto depende si la pregunta 1 de la Práctica 3.7 conserva sus opciones d y e, que separan \(\frac{1}{3}x^3 + x + 3\) en tres integrales.</li>
+<li><strong>Las funciones de la pregunta que asocia sumas con integrales.</strong> Hoy usa \(e^x\) y \(e^{3x}\). Solo se leen, pero si la decisión 9 deja la exponencial fuera de lo que se integra, conviene cambiarlas por potencias, por ejemplo \(\sum_{k=1}^{n} \left(\frac{3k}{n}\right)^2 \cdot \frac{3}{n}\) para \(\int_0^3 x^2\,dx\).</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

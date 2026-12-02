@@ -1,0 +1,327 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U1 A1 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U1 A1 L1 · Modelos lineales</h1>
+<p class="lead">Lección 1 de la Actividad 1 de la Unidad 1 del curso implementado, base de U1T1L1 y U1T1L5 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-modelos-lineales"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U1.html#U1T1L1"><i></i>Propuesta nueva · U1T1L1</a><a style="--c:#423475" href="../ruta_U1.html#U1T1L5"><i></i>Propuesta nueva · U1T1L5</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U1_A1_Clase 1: Funciones lineales</code>. La copia ajustada, <code>Copia de LDI_U1_A1_Clase 1: Funciones lineales</code>, es la que se montó</td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Reconocer características propias de las funciones lineales y afines, junto con sus respectivos gráficos, y utilizar estas funciones para modelar situaciones en contexto.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Reconocer en una tabla que una cantidad que cambia lo mismo por cada unidad de la variable se modela con una función afín, calcular su razón de cambio como el cociente entre las variaciones, con su signo, aunque los pasos de la tabla sean desiguales, e interpretar la pendiente, el valor inicial y el intervalo en que vale el modelo.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong> (pasa a U1T1L1, "Cambio constante")</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de reelaboración: el estudiante conoce la función afín desde 1° medio, y la clase la relee con una pregunta nueva, cómo cambia la cantidad cuando la variable avanza.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li><strong>Reconoce el cambio constante en una tabla.</strong> Con pasos iguales del tiempo, las diferencias del volumen son iguales. Con pasos desiguales (0, 2, 5 y 10 minutos), las diferencias son distintas (−30, −45 y −75 litros) y el cociente entre la variación del volumen y la del tiempo vale −15 en los tres intervalos.</li>
+<li><strong>Calcula la razón de cambio con su signo.</strong> \(\Delta V = V_2 - V_1\) es la variación del volumen, final menos inicial. Si el tanque pierde 30 litros, \(\Delta V = -30\). La razón de cambio del tanque es \(\frac{\Delta V}{\Delta t} = -15\) litros por minuto en cualquier intervalo.</li>
+<li><strong>Escribe y lee el modelo.</strong> \(V(t) = 300 - 15t\): \(m = -15\) es la razón de cambio y \(n = 300\) es el valor inicial, el volumen en \(t = 0\). En el gráfico, \(m\) es la pendiente de la recta y \(n\), el punto donde corta al eje vertical. Una pendiente negativa indica que la cantidad baja; con \(m = 0\) la recta es horizontal.</li>
+<li><strong>Declara dónde vale el modelo.</strong> \(V(t) = 300 - 15t\) vale de 0 a 20 minutos. En \(t = 21\) la fórmula da −15 litros y el tanque tiene 0.</li>
+<li><strong>Distingue la cantidad del caudal.</strong> Con caudal constante, el volumen de agua en un jarrón que se ensancha hacia arriba tiene razón de cambio constante, y la altura no: la altura no se modela con una función afín.</li>
+</ul>
+<p>Ya no concluye que el tanque se vacía a distinto ritmo porque las diferencias de una tabla con pasos desiguales son distintas, ni escribe la razón de cambio sin signo.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La razón de cambio que depende del intervalo y la función cuadrática: U1T1L2.</li>
+<li>El cambio multiplicativo: U1T1L3.</li>
+<li>El efecto de \(m\) y \(n\) con deslizadores y el ajuste a otros datos: U1T1L4.</li>
+<li>Decidir qué modelo describe una tabla, un gráfico o una descripción, con los jarrones formados por cilindros: U1T1L5.</li>
+<li>Las cantidades descritas con una fórmula por tramo, como el tanque que empieza a vaciarse un minuto después: Unidad 2, Temas 3 y 4.</li>
+<li>La razón de cambio en un instante: la derivada, Unidad 3.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El gráfico de una función como el conjunto de puntos \((x, f(x))\), con la pregunta actual de leer valores en un gráfico (\(f(-2) = -2\), \(f(1) = 3\), \(f(2) = 0\), \(f(5) = -4\)), y una diapositiva con la función afín \(f(x) = mx + n\) y su gráfico, como se vio en 1° medio.</li>
+<li><strong>Contexto.</strong> Un tanque con 300 litros se vacía con una bomba a 15 litros por minuto. La pregunta abre la clase: qué significa "15 litros por minuto".</li>
+<li><strong>Construcción, pasos iguales.</strong> La tabla actual para \(t\) de 0 a 4 minutos (300, 285, 270, 255 y 240) y la de cuartos de minuto (300, 296.25, 292.5, 288.75 y 285). En las dos, el volumen baja lo mismo en cada paso. La pregunta de los minutos 20, 21 y 22 se conserva: el estudiante calcula \(V(21)\) con la fórmula y la contrasta con el tanque vacío.</li>
+<li><strong>Construcción, obstáculo.</strong> Una tabla con pasos desiguales: en 0, 2, 5 y 10 minutos el volumen es 300, 270, 225 y 150 litros. Un diálogo lo pone en juego: un personaje ve que el tanque pierde 30, después 45 y después 75 litros, y concluye que se vacía cada vez más rápido; el otro le pregunta cuántos minutos pasaron en cada tramo. Se resuelve dividiendo: −15 litros por minuto en los tres intervalos.</li>
+<li><strong>Construcción, la razón de cambio.</strong> Una cápsula nombra la variación \(\Delta t = t_2 - t_1\) y \(\Delta V = V_2 - V_1\), con su signo, y la razón de cambio \(\frac{\Delta V}{\Delta t}\). La tabla actual de intervalos (\([3, 5]\), \([2, 8]\) y \(\left[\frac{1}{2}, \frac{3}{2}\right]\)) se completa con −30, −90 y −15, y la pregunta general cierra con \(\Delta V = -15(t_2 - t_1)\) y \(\frac{\Delta V}{\Delta t} = -15\).</li>
+<li><strong>Construcción, el modelo.</strong> El estudiante escribe \(V(t) = 300 - 15t\) y elige su gráfico entre las cuatro alternativas actuales. La cápsula de la función afín muestra el cálculo \(\Delta y = m \Delta x\): \(m\) es la razón de cambio y \(n\) el valor inicial. El recurso <code>razón_de_cambio_constante.ggb</code>, con un deslizador para \(\Delta x\), muestra que el cociente no cambia.</li>
+<li><strong>Construcción, el contraste.</strong> Un jarrón que se ensancha hacia arriba se llena con caudal constante. El volumen cambia lo mismo cada minuto, y la altura sube cada vez menos. La pregunta de cómo modelar la altura queda abierta para la L2.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la razón de cambio con signo, la función afín con su pendiente y su valor inicial, y el intervalo en que vale el modelo.</li>
+<li><strong>Práctica.</strong> El segundo tanque (400 litros, 25 litros por minuto): su fórmula y el minuto en que se vacía, 16; la intersección de los dos gráficos, a los 10 minutos con 150 litros; y una tabla con pasos desiguales de otra situación, en que el estudiante decide si la razón de cambio es constante.</li>
+<li><strong>Ticket.</strong> Las dos preguntas actuales (la fórmula \(y = 0.5x + 1\) de una recta dada y el gráfico de \(y = 2x - 5\)), más una tabla con pasos desiguales en que el estudiante calcula la razón de cambio con su signo.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega a la razón de cambio constante y a la pendiente, pero la razón de cambio viene dada en el enunciado, así que nunca hace falta calcularla: las tablas tienen pasos iguales y nada obliga a dividir. Pierde además el signo, justo en la situación que lo necesita, y dedica dos de sus diez componentes a repasar el plano cartesiano y la pendiente como en 1° medio.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Plano cartesiano, pares ordenados, escala de los ejes, gráfico de una función; completar una tabla desde un gráfico</td>
+<td>1 (4 huecos)</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Abordando un problema</td>
+<td>El tanque: qué significa 15 litros por minuto; dos tablas; la expresión de \(V\); elegir el gráfico</td>
+<td>4</td>
+<td>Contexto y Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Supuesto de extracción continua; notación \(\Delta x\); tabla de variaciones en tres intervalos; \(\Delta V\) y \(\frac{\Delta V}{\Delta t}\); cápsula de razón de cambio constante</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: funciones lineales</td>
+<td>Lineal (\(n = 0\)) y afín (\(n \neq 0\)); \(\Delta y = m\Delta x\); pendiente; recurso con \(\Delta x\); cápsula sobre coma y punto decimal</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Deslizadores de \(m\) y \(n\); cuatro frases</td>
+<td>1</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: función lineal y pendiente</td>
+<td>\(m = \tan\theta\); corte con el eje \(y\); rectas paralelas; inclinación según el signo; casos \(m = 1\), \(-1\) y 0</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Segundo tanque: fórmula y tiempo de vaciado; interpretar la intersección</td>
+<td>2</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>El segundo tanque empieza un minuto después: \(V_2\) en tres tramos; cuándo tienen la misma cantidad</td>
+<td>2</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Cuatro jarrones formados por cilindros: arrastrar su gráfico de altura; explicar</td>
+<td>2</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Razón de cambio constante, forma de la función, pendiente y corte con el eje \(y\)</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Fórmula de una recta dada; gráfico de \(y = 2x - 5\)</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> El enunciado dice "a razón constante de 15 litros por minuto", y las tablas usan pasos de un minuto o de un cuarto de minuto, donde la constancia se ve sin dividir. El estudiante no se enfrenta nunca a diferencias desiguales que esconden un cambio constante, que es lo que justifica definir la razón de cambio como cociente.</li>
+<li><strong>La razón de cambio pierde el signo</strong> (ver Errores). La Toma nota escribe después \(V = 300 - 15t\) con \(m = -15\), así que la clase dice dos cosas distintas del mismo tanque.</li>
+<li><strong>Repasa lo que el programa pide reelaborar.</strong> El plano cartesiano, los pares ordenados, \(m = \tan\theta\), las rectas paralelas y los casos de 45° son de 1° y 2° medio, y ocupan el Recordemos y una Toma nota completa.</li>
+<li><strong>El intervalo de validez aparece y no se usa.</strong> La tabla llega a los minutos 21 y 22 con volumen 0, y ninguna pregunta contrasta ese 0 con lo que da la fórmula.</li>
+<li><strong>Los jarrones no sirven de contraste.</strong> Están formados por cilindros, así que en cada cilindro la altura sube a ritmo constante: el gráfico es afín por tramos. Muestran que la forma del recipiente cambia la pendiente, que es una idea de la L5. El contraste que pide la ruta, una altura que no es afín, necesita un jarrón de paredes curvas.</li>
+<li><strong>La Práctica construye funciones por tramos</strong> (el segundo tanque en tres tramos) antes de que el curso las defina, y la Unidad 1 nueva ya no las define.</li>
+<li><strong>El Ticket solo lee rectas.</strong> No pide calcular una razón de cambio, que es lo que la clase construye.</li>
+<li><strong>Lineal y afín.</strong> La copia ajustada separa los dos nombres; el guion original los juntaba. La ruta nueva usa "afín".</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>La variación del volumen tiene el signo equivocado.</strong> La tabla de Aprendamos juntos titula la columna "\(\Delta V\) (variación del volumen de agua en el intervalo)" y acepta 30, 90 y 15; la pregunta siguiente acepta \(\Delta V = 15(t_2 - t_1)\) y \(\frac{\Delta V}{\Delta t} = 15\), aunque −15 estaba entre las opciones. Lo correcto es −30, −90 y −15, \(\Delta V = -15(t_2 - t_1)\) y \(\frac{\Delta V}{\Delta t} = -15\). Si se quiere la cantidad extraída, positiva, la columna no puede llamarse \(\Delta V\).</li>
+<li><strong>Retroalimentación de la pregunta 4:</strong> dice "luego de 20 horas"; son minutos. Es un resto del guion original, escrito en horas.</li>
+<li><strong>Guion original y Moodle.</strong> En el guion original, la clave de la frase sobre \(n\) es "eje horizontal" (es el vertical) y el Exploremos de la pregunta 4 declara correcto el gráfico a) con clave c). La copia ajustada y Moodle lo corrigen. La copia ajustada además pasó de un agujero en horas a una bomba en minutos y quitó el criterio de la recta vertical del Recordemos.</li>
+<li><strong>Toma nota de la pendiente.</strong> "Se puede probar que \(m = \tan\theta\)" no se prueba. "\(m = -1\): la recta forma un ángulo de −45° con el eje \(x\)" usa ángulos negativos sin haberlos definido.</li>
+<li><strong>Cápsula de notación decimal.</strong> Dice que \((-1.5, -3)\) tiene primera coordenada "−1,5": mezcla la coma y el punto en la misma frase que pide usar el punto.</li>
+<li><strong>Redacción y notación.</strong> "en en plano"; "lo usual es que los escribíamos"; "\(V_2(t) = 0\\)" con un paréntesis de LaTeX suelto en el Exploremos; en el guion, <code>mx_1-+n</code> y <code>\\V_2</code>; decimales con coma (7,5; 3,75).</li>
+<li><strong>Imagen del Recordemos</strong> (<code>98fd7dd41ca4.png</code>): tiene fondo transparente y en algunos visores se ve negra.</li>
+<li>Se verificaron y están correctas las demás claves: la tabla del Recordemos, las dos tablas del tanque, \(V = 300 - 15t\), el gráfico c), 16 minutos, la intersección en (10, 150), el desfase (12.5 minutos y 112.5 litros), los jarrones y el Ticket (0.5 y 1; gráfico b).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el tanque con bomba (<code>6452d271fd8c</code>), los cuatro gráficos de la pregunta 4, los dos tanques, sus gráficos con la intersección (<code>55399363ff05</code>), los cuatro jarrones (<code>039dc4d674ac</code>) con sus gráficos arrastrables, y los gráficos del Ticket. Se reutilizan, redibujados en la paleta MatCon. Los jarrones pasan a U1T1L5. Hacen falta dos imágenes nuevas: la tabla con pasos desiguales y un jarrón de paredes curvas.</li>
+<li><strong>GeoGebra:</strong> <code>razón_de_cambio_constante.ggb</code> (deslizador de \(\Delta x\)) queda en la Construcción; <code>grafica_lineal_afin.ggb</code> (deslizadores de \(m\) y \(n\)) pasa a U1T1L4; <code>ángulo.ggb</code> y <code>pendiente.ggb</code> salen.</li>
+<li><strong>Videos:</strong> el guion pedía las dos Toma nota como video o presentación; Moodle las tiene como texto. No hay nada que traspasar.</li>
+<li>No hay personajes.</li>
+<li><strong>Evaluación de la Actividad 1</strong> (<code>U1_A1_Z_Evaluacion_de_la_actividad.md</code>): los dos autos entre Perasbuenas y Manzanares (preguntas 1 a 4), la parábola \(x^2 - 3x + 2\) (pregunta 5) y \(x^5 = 2x + \frac{1}{2}\), con tres soluciones (preguntas 6 y 7), sirven para la ejercitación de la unidad (U1T3L5). La retroalimentación de la pregunta 4 dice que el Auto 2 llega a los 240 km a las 2.4 horas; es \(\frac{240 - 50}{80} = 2.375\) horas.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el tanque con su bomba; las dos tablas y la pregunta de los minutos 20 a 22; la tabla de intervalos y la pregunta general, con el signo corregido; la cápsula de la variación y la de la razón de cambio constante; la cápsula de la función afín con \(\Delta y = m\Delta x\); la pregunta de elegir el gráfico; el recurso de \(\Delta x\); el segundo tanque y la intersección; el Ticket.</li>
+<li><strong>Sale:</strong> el plano cartesiano y los pares ordenados del Recordemos; la cápsula de coma y punto decimal; la Toma nota de \(\tan\theta\), las paralelas y los casos de 45°; el tanque desfasado, que construye una función por tramos; los jarrones, que pasan a U1T1L5.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El jarrón de la L5.</strong> La ruta de U1T1L5 dice que en el cuello del jarrón la altura "deja de ser afín". Si el cuello es cilíndrico, como en los jarrones de esta lección, la altura vuelve a subir a ritmo constante con otra razón de cambio: la función completa es afín por tramos. Conviene decir eso, o usar un cuello de paredes curvas.</li>
+<li><strong>El tanque desfasado.</strong> Si la ejercitación de la unidad (U1T3L5) lo conserva, introduce una función por tramos antes de la Unidad 2.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

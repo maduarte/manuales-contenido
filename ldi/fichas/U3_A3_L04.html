@@ -1,0 +1,295 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A3 L04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A3 L4 · Optimización</h1>
+<p class="lead">Lección 4 de la Actividad 3 de la Unidad 3 del curso implementado, base de U3T3L4 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-4-optimización"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T3L4"><i></i>Propuesta nueva · U3T3L4</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A3_Lección4_Optimización</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Resolver problemas de optimización en contextos geométricos usando derivadas.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Resolver problemas de optimización geométrica escribiendo la cantidad que se quiere optimizar como función de una sola variable con la restricción del problema, fijando su dominio con el contexto y encontrando su máximo o su mínimo con la derivada, comparando el número crítico con los bordes.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de aplicación. La L2 encontraba el máximo de una función dada; esta clase arma la función desde un enunciado.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante resuelve un problema de optimización geométrica siguiendo unas etapas:</p>
+<ol type="1">
+<li><strong>Variables.</strong> Las nombra con la ayuda de un dibujo.</li>
+<li><strong>Función objetivo.</strong> Escribe la cantidad que se quiere maximizar o minimizar, que queda con dos variables (el área \(A = xy\), el volumen \(V = \pi r^2 h\)).</li>
+<li><strong>Restricción.</strong> Escribe la condición que liga las variables (el perímetro \(2x + 2y = 100\), el costo \(3 \cdot 2\pi r^2 + 2 \cdot 2\pi rh = 18\pi\)) y la usa para dejar la función objetivo con una sola variable.</li>
+<li><strong>Dominio.</strong> Lo fija con el contexto y le agrega los bordes, donde la figura degenera (un rectángulo de ancho 0), para trabajar en un intervalo cerrado y usar la L2.</li>
+<li><strong>Máximo o mínimo.</strong> Evalúa en los números críticos y en los bordes, y compara.</li>
+<li><strong>Interpretación.</strong> Responde la pregunta del problema con unidades: las dimensiones del rectángulo o del tarro, no solo el valor de \(x\).</li>
+</ol>
+<p>Sabe que usar todo el hilo, o pagar todo el costo, es parte de la restricción: con menos hilo el rectángulo podría crecer.</p>
+<p>Ya no da por hecho que el número crítico es la respuesta: cuando se corta un alambre de 100 cm para formar un cuadrado y un círculo, el único número crítico da el área total mínima, y la máxima está en un borde, cuando todo el alambre forma el círculo.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Elegir las variables, comparar dos modelos del mismo problema y optimizar en contextos de negocio o con costos como parámetros: L5 (U3T3L5).</li>
+<li>Problemas en un intervalo abierto: la hoja con márgenes de la L5.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El Recordemos actual: \(f(x) = x^3 + 3x^2 - 24x + 5\) en \([-6, 3]\), con números críticos −4 y 2. Qué números se evalúan (−6, −4, 2 y 3) y cuáles son el máximo (85, en −4) y el mínimo (−23, en 2).</li>
+<li><strong>Contexto.</strong> El rectángulo de mayor área que se forma con un hilo de 100 cm. Pregunta que abre: ¿qué forma tiene ese rectángulo?</li>
+<li><strong>Construcción, el rectángulo.</strong> Variables \(x\) e \(y\); \(A = xy\); por qué conviene usar todo el hilo; \(2x + 2y = 100\), \(y = 50 - x\) y \(A(x) = x(50 - x)\); el dominio \([0, 50]\), con los bordes donde el rectángulo colapsa; el recurso que deforma el rectángulo; \(A(0) = A(50) = 0\) y \(A(25) = 625\): es un cuadrado de 25 cm. Se nombran función objetivo y restricción.</li>
+<li><strong>Construcción, el tarro.</strong> Un tarro cilíndrico cuya tapa y base cuestan $3 por cm² y cuyo manto cuesta $2 por cm², con un costo total de \(18\pi\) pesos. La restricción \(6\pi r^2 + 4\pi rh = 18\pi\) se despeja en \(h = \frac{9}{2r} - \frac{3r}{2}\), que es más simple que despejar \(r\). \(V(r) = \frac{9\pi r}{2} - \frac{3\pi r^3}{2}\); como \(h \ge 0\), \(r \le \sqrt{3}\), y el dominio es \([0, \sqrt{3}]\). El número crítico \(r = 1\) da \(V = 3\pi\) cm³ con \(h = 3\) cm; la segunda derivada de la L3 lo confirma (\(V''(1) = -9\pi\)).</li>
+<li><strong>Construcción, obstáculo.</strong> El alambre de 100 cm se corta para formar un cuadrado de lado \(x\) y un círculo de radio \(r\). Primero se pregunta cómo cortarlo para que el área total sea <strong>la mayor</strong>. Con \(4x + 2\pi r = 100\), \(A(r) = \left(25 - \frac{\pi r}{2}\right)^2 + \pi r^2\) en \([0, \frac{50}{\pi}]\). Un diálogo pone en juego el error: un personaje deriva, obtiene el único número crítico, \(r = \frac{50}{4 + \pi} \approx 7.00\), y lo da como respuesta; el otro evalúa también los bordes: \(A(0) = 625\), \(A(7.00) \approx 350.06\) y \(A(\frac{50}{\pi}) \approx 795.77\). El número crítico da el mínimo, y el máximo está en el borde, con todo el alambre en el círculo. La pregunta del mínimo se responde con el mismo cálculo: el trozo del círculo mide \(\frac{100\pi}{4 + \pi} \approx 43.99\) cm y el del cuadrado, \(\frac{400}{4 + \pi} \approx 56.01\) cm.</li>
+<li><strong>Construcción, cápsula.</strong> Las seis etapas del Logro.</li>
+<li><strong>Sistematización.</strong> Diapositivas con las etapas, el rectángulo como ejemplo y el alambre como advertencia.</li>
+<li><strong>Práctica.</strong> La pista techada de atletismo de 200 m de perímetro, con dos tramos rectos de largo \(x\) y dos semicircunferencias de diámetro \(y\): la restricción \(\pi y + 2x = 200\), la función \(A(y) = 100y - \frac{\pi y^2}{2}\) en \([0, \frac{200}{\pi}]\) y su máximo, \(y = \frac{100}{\pi}\) m y \(x = 50\) m, comparando con los bordes (hoy el enunciado dice que los bordes no maximizan).</li>
+<li><strong>Ticket.</strong> Una función objetivo con su dominio y sus valores en el número crítico y en los bordes, donde lo que se busca está en un borde: el estudiante elige la respuesta y la interpreta.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase enseña bien las etapas con dos problemas resueltos paso a paso, y el alambre trae el caso que la ruta quiere usar como obstáculo. Pero el alambre pregunta por el mínimo, que está en el número crítico, y el máximo en el borde solo se comenta en una retroalimentación. Los tres problemas y el Recordemos se resuelven en el número crítico.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Candidatos y extremos de \(x^3 + 3x^2 - 24x + 5\) en \([-6, 3]\)</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (4.2)</td>
+<td>El rectángulo de mayor área con 100 cm de hilo, paso a paso</td>
+<td>10</td>
+<td>Contexto y Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (4.3)</td>
+<td>El tarro de mayor volumen con costo \(18\pi\)</td>
+<td>11</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Seis etapas para resolver un problema de optimización</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>El alambre, cuadrado y círculo, área mínima, en parejas</td>
+<td>10</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Las etapas con desplegables</td>
+<td>4 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>La pista de atletismo: V/F, restricción, despeje y dimensiones</td>
+<td>4</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> En el rectángulo, el tarro y la pista el máximo está en el número crítico; en el alambre se pregunta por el mínimo, que también lo está. La retroalimentación final del alambre observa que el máximo está en \(r = \frac{50}{\pi}\), sin preguntarlo.</li>
+<li><strong>El rectángulo no necesita derivada.</strong> La retroalimentación lo reconoce: \(A(x)\) es una parábola y el máximo está en su vértice. Sirve como modelo de las etapas, no para mostrar qué agrega la derivada; el tarro es el primer caso donde hace falta.</li>
+<li><strong>El dominio del tarro se deduce de \(V(r) \ge 0\)</strong>, con una factorización de \(r(3 - r^2)\), cuando sale directo de \(h \ge 0\). El borde \(r = 0\) entra al intervalo sin comentario, aunque ahí \(h = \frac{9}{2r}\) no está definida.</li>
+<li><strong>La pista de la pregunta 9 del tarro</strong> dice que los números críticos son los del "interior del dominio", condición que la L1 no dio.</li>
+<li><strong>El costo de \(18\pi\)</strong> se justifica en una cápsula como "conveniente para los cálculos"; queda raro, pero es inocuo.</li>
+<li><strong>El Ticket entrega el dato</strong> de que los bordes no maximizan, con lo que no mide la comparación con los bordes.</li>
+<li><strong>Trabajo manuscrito.</strong> Nueve preguntas piden subir una foto o escribir en un recuadro, y la segunda mitad del alambre se trabaja en parejas (decisión 17).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Tarro, pregunta 10, hueco 3.</strong> La clave es "3 ℼ": el carácter es la pi de doble trazo (U+213C), no \(\pi\). Está en el guion (<code>&amp;#8508;</code>) y en Moodle; el estudiante no puede escribirlo ni reconocerlo.</li>
+<li><strong>Alambre, retroalimentación de la pregunta 8.</strong> Decimales con coma (350,062 y 795,774).</li>
+<li><strong>Guion.</strong> Los componentes se llaman "Lección 3.1" a "Lección 3.7" (Moodle los corrige a 4.x) y el Ticket está rotulado como 8º componente de 7; "PP:" por "IPP:" en dos claves.</li>
+<li><strong>Redacción.</strong> "tarro de cuyo volumen no es máximo"; "de de minimizar"; "función objetivos"; "analizar el signo tiene la segunda derivada"; "se obtienen lo siguiente"; en Moodle, "Sube una foto con tu desarrollo" repetido en la pregunta 6 del tarro; unidades escritas sin formato en el guion (<code>100\;cm</code>).</li>
+<li>Se verificaron y están correctas las claves: \(f(-6) = 41\), \(f(-4) = 85\), \(f(2) = -23\) y \(f(3) = -13\) en el Recordemos; \(A(25) = 625\); \(h = \frac{9}{2r} - \frac{3r}{2}\), \(V'(r) = \frac{9\pi}{2} - \frac{9\pi r^2}{2}\), \(r = 1\) y \(h = 3\); \(r = \frac{50}{4 + \pi}\), los tres valores de \(A(r)\) y los dos trozos de alambre; la restricción, el despeje y las dimensiones de la pista.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>hstxukft</code> (el rectángulo que cambia con \(x\)), <code>jphbgknk</code> (gráfico de \(A(x)\)), <code>bwzsdzqx</code> (gráfico de \(V(r)\)), <code>xdccj2ue</code> (gráfico de \(A(r)\) del alambre). Se reutilizan.</li>
+<li><strong>Imágenes</strong> dibujadas a mano alzada sobre cuaderno: el rectángulo (<code>f4841b321822</code>), el cilindro con tapas grises y manto magenta (<code>ef613c9aec6b</code>), el alambre cortado (<code>ed4b43624dbe</code>) y la pista (<code>370fe0d15af4</code>). Se reutilizan.</li>
+<li><strong>Tarjetas arrastrables</strong> de la restricción del tarro y de la pista. Se reutilizan.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; el rectángulo, completo; el tarro, con el dominio desde \(h \ge 0\); la Toma nota; el alambre, que pasa de la Práctica a la Construcción como obstáculo, preguntando primero el máximo; la pista, que pasa del Ticket a la Práctica, sin el dato de los bordes.</li>
+<li><strong>Sale:</strong> la deducción del dominio del tarro con \(V(r) \ge 0\); "al interior del dominio" en la pista de la pregunta 9; las respuestas subidas que repiten un cálculo mostrado después; el carácter ℼ.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El alambre en la Construcción o en la Práctica.</strong> La ruta lo pone como obstáculo de la Construcción, y la ficha lo sigue; entonces la Práctica queda con la pista y el Ticket necesita un caso nuevo. La otra opción es dejar el alambre en la Práctica, preguntando primero el máximo, y que la Construcción no tenga obstáculo propio.</li>
+<li><strong>Si el rectángulo se conserva entero.</strong> Se resuelve sin derivada. Puede quedar como ejemplo corto de las etapas y dejar al tarro el desarrollo completo.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

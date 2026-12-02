@@ -1,0 +1,332 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A4 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A4 L2 · Derivada de funciones logarítmicas</h1>
+<p class="lead">Lección 2 de la Actividad 4 de la Unidad 3 del curso implementado, base de U3T2L5 y U3T2L6 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-derivada-de-funciones-logarítmicas"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T2L5"><i></i>Propuesta nueva · U3T2L5</a><a style="--c:#423475" href="../ruta_U3.html#U3T2L6"><i></i>Propuesta nueva · U3T2L6</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A4_Lección2_DerivadaLogaritmos</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Conocer y aplicar la derivada de funciones logarítmicas.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Obtener que la derivada de \(\ln x\) es \(\frac{1}{x}\), con el reflejo del gráfico de \(e^x\) y derivando \(e^{\ln x} = x\) con la regla de la cadena; extenderla a \(\log_a x\) y a \(a^x\), reconociendo \(\ln a\) como la constante de la lección anterior; usarla para calcular con sus unidades la razón de cambio instantánea de un modelo logarítmico; y justificar que \((x^r)' = r x^{r-1}\) vale para cualquier \(r\) real cuando \(x &gt; 0\).</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo. Es U3T2L5 en la ruta nueva y cierra las reglas del Tema 2.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li>Sabe que \(\ln x\) es el logaritmo en base \(e\), la inversa de \(e^x\), con dominio los reales positivos, y usa \(e^{\ln x} = x\), \(a = e^{\ln a}\), \(a^x = e^{x \ln a}\) y \(\log_a x = \frac{\ln x}{\ln a}\).</li>
+<li>Explica con el reflejo respecto de \(y = x\) por qué \((\ln x)' = \frac{1}{x}\): el punto \((a, e^a)\) de \(e^x\) pasa al punto \((e^a, a)\) de \(\ln x\), y la pendiente se invierte, de \(e^a\) a \(\frac{1}{e^a} = \frac{1}{x}\). Obtiene lo mismo derivando los dos lados de \(e^{\ln x} = x\).</li>
+<li>Deriva \(\log_a x\) como \(\frac{1}{x \ln a}\) y \(a^x\) como \(a^x \ln a\), y reconoce en \(\ln 2 \approx 0.693\) y \(\ln 3 \approx 1.099\) las constantes que U3T2L4 estimó con tablas.</li>
+<li>No deriva \(a^x\) como \(a^x\) ni \(\log_{10} x\) como \(\frac{1}{x}\): la base aparece en la derivada a través de \(\ln a\), que vale 1 solo cuando \(a = e\).</li>
+<li>Combina las derivadas de \(\ln\) y de \(a^x\) con las reglas del producto y la cadena: \(\left(\ln g(x)\right)' = \frac{g'(x)}{g(x)}\), con \(g(x) &gt; 0\).</li>
+<li>Calcula la razón de cambio de la estatura de un niño según \(h(t) = 22.7 \ln(1.7t + 9)\): \(h'(10) = \frac{38.59}{26} \approx 1.48\) cm por mes, y al nacer, \(h'(0) \approx 4.29\) cm por mes.</li>
+<li>Escribe \(x^r = e^{r \ln x}\) para \(x &gt; 0\) y obtiene con la regla de la cadena \((x^r)' = r x^{r-1}\) para cualquier \(r\) real, lo que justifica la derivada de \(\sqrt{x}\) que U3T2L1 usó.</li>
+</ul>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La avioneta con un modelo logarítmico, la catenaria y el tanque cónico: U3T2L6, la práctica del tema.</li>
+<li>La regla general de la derivada de la inversa, \(\left(f^{-1}\right)'(x) = \frac{1}{f'(f^{-1}(x))}\): no se enseña; queda como pregunta de la ejercitación, con \(\sqrt{x}\) como inversa de \(x^2\), si el docente lo decide.</li>
+<li>Ejercitar las reglas: U3T2L8.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se recupera el logaritmo como inversa de la exponencial (Unidad 1, Tema 3, L2), con su dominio y recorrido, y dos propiedades que la clase usa: el logaritmo de una potencia y el cambio de base. Se recupera de U3T2L4 que \((b^x)' = b^x \cdot k_b\), con \(k_2 \approx 0.693\) y \(k_3 \approx 1.099\), y que \((e^x)' = e^x\). Se nombra \(\ln x = \log_e x\).</li>
+<li><strong>Contexto.</strong> La tabla de la OMS con la mediana de la estatura de los niños hasta los 24 meses y el modelo \(h(t) = 22.7 \ln(1.7t + 9)\), con el gráfico. Una pregunta pide la estatura a los 10 meses: \(h(10) \approx 74.0\) cm. La pregunta que abre la clase: ¿a qué ritmo debería estar creciendo a los 10 meses, en centímetros por mes? Es una razón de cambio instantánea, y falta la derivada de \(\ln\).</li>
+<li><strong>Construcción, el reflejo.</strong> Con el gráfico de \(e^x\) y su tangente en \((a, e^a)\), de pendiente \(e^a\), se dibuja el triángulo de cateto horizontal 1 y vertical \(e^a\). Reflejado respecto de \(y = x\), queda la tangente a \(\ln x\) en \((e^a, a)\) con un triángulo de cateto horizontal \(e^a\) y vertical 1: pendiente \(\frac{1}{e^a}\). Como \(x = e^a\), la pendiente es \(\frac{1}{x}\). Se conservan las preguntas 1, 2 y 4 a 7 de la sección actual.</li>
+<li><strong>Construcción, el cálculo.</strong> Derivando los dos lados de \(e^{\ln x} = x\) con la regla de la cadena: \(e^{\ln x} \cdot (\ln x)' = 1\), así que \((\ln x)' = \frac{1}{x}\). El reflejo dice que \(\ln x\) tiene tangente en cada punto; el cálculo da la fórmula.</li>
+<li><strong>Construcción, vuelta al problema.</strong> Con la regla de la cadena, \(h'(t) = \frac{22.7 \cdot 1.7}{1.7t + 9} = \frac{38.59}{1.7t + 9}\). A los 10 meses, unos 1.48 cm por mes; al nacer, unos 4.29. El ritmo baja con la edad, como se ve en la tabla.</li>
+<li><strong>Construcción, otras bases.</strong> De \(\log_a x = \frac{1}{\ln a} \ln x\) sale \((\log_a x)' = \frac{1}{x \ln a}\). De \(a^x = e^{x \ln a}\) y la regla de la cadena sale \((a^x)' = a^x \ln a\). Las constantes de U3T2L4 eran \(\ln 2\) y \(\ln 3\).</li>
+<li><strong>Construcción, obstáculo.</strong> Un personaje deriva \(2^x\) como \(2^x\), "igual que \(e^x\)". La tabla de U3T2L4 da para la pendiente de \(2^x\) en \(x = 0\) un valor cercano a 0.693, no 1. Cierre: \(e^x\) es la única exponencial que es su propia derivada; las demás llevan el factor \(\ln a\). Lo mismo con \(\log_{10} x\): su pendiente en \(x = 10\) es 0.043, no 0.1.</li>
+<li><strong>Construcción, potencias.</strong> Con \(x^r = e^{r \ln x}\) para \(x &gt; 0\), la regla de la cadena da \(e^{r \ln x} \cdot \frac{r}{x} = r x^{r-1}\), para cualquier \(r\) real.</li>
+<li><strong>Sistematización.</strong> La tabla de derivadas de \(e^x\), \(a^x\), \(\ln x\) y \(\log_a x\), con su versión compuesta (la Toma nota actual), y la regla de las potencias para cualquier \(r\).</li>
+<li><strong>Práctica.</strong> El arrastre de cuatro derivadas (\(\ln(x^3)\), \(\ln(4x^2)\), \(\log(x^3)\), \(\log_2 \frac{1}{x}\)) y las preguntas 2 a 4 de la Práctica actual. El café que se enfría de U3T1L4, \(T(t) = 20 + 70 \cdot 0.9^t\): con \((0.9^t)' = 0.9^t \ln 0.9\), \(T'(10) \approx -2.57\) °C por minuto, que confirma la estimación de unos 2.6 °C por minuto de esa lección.</li>
+<li><strong>Ticket.</strong> El arrastre actual: derivadas de \(10^x \ln x\), \(\ln(3x + 3^x)\) y \(4^x \log(5x^2)\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase tiene las piezas correctas: el argumento algebraico, el argumento gráfico, las otras bases y las potencias. Las presenta en un orden que las desconecta (la deducción de \(x^r\) llega después de la Práctica), no retoma la constante de la lección anterior y no tiene obstáculo. La Práctica de la avioneta tiene tres claves erróneas.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Definición y cinco propiedades del logaritmo; siete V/F; dominio y recorrido</td>
+<td>3</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación: crecimiento de niños</td>
+<td>Tabla de la OMS; modelo \(h(t)\); estatura a los 10 meses; qué concepto responde la pregunta</td>
+<td>2</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Abordando la situación</td>
+<td>Derivar \(e^{f(x)} = x\); \((\ln x)' = \frac{1}{x}\); cápsula con \(\ln g(x)\); \(h'(t)\), \(h'(10)\) y \(h'(0)\)</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Argumento gráfico del reflejo; problema propuesto con \(\sqrt{x}\)</td>
+<td>8</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>\((\log_a x)'\) y tres derivadas</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>\((a^x)'\) con \(\ln f(x) = x \ln a\) y dos derivadas</td>
+<td>3</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Tablas de derivadas, simples y compuestas</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Arrastre de cuatro derivadas; tres derivadas con producto y cadena</td>
+<td>4</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Practica lo aprendido: avioneta</td>
+<td>\(h(t) = 615 \ln(t + 1)\): velocidad de ascenso, tiempo hasta 2000 m</td>
+<td>4</td>
+<td>Práctica (pasa a U3T2L6)</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>\((x^r)' = r x^{r-1}\) con \(\ln f(x) = r \ln x\)</td>
+<td>1</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con huecos</td>
+<td>5 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Arrastre de tres derivadas</td>
+<td>1</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El cálculo supone lo que quiere mostrar.</strong> Derivar \(e^{\ln x} = x\) con la regla de la cadena supone que \(\ln x\) es derivable. El reflejo lo respalda, pero llega después y se presenta como "otra" demostración. Lo mismo pasa con \((a^x)'\) y \((x^r)'\), deducidas derivando \(\ln f(x)\), que suponen \(f\) derivable. Escribir \(a^x = e^{x \ln a}\) y \(x^r = e^{r \ln x}\), como hace la ruta, evita el supuesto: son composiciones de funciones derivables.</li>
+<li><strong>No retoma la lección anterior.</strong> La lección anterior (A4 L1) dejó como problema propuesto \((a^x)' = k \cdot a^x\). El guion tenía tachado un párrafo que respondía "¿cuánto vale \(k\)?" con \(\ln a\); Moodle lo sacó. La respuesta es el cierre natural del par de lecciones.</li>
+<li><strong>No hay obstáculo.</strong> Los distractores \(2^x\) y \(2^x \ln x\) de las preguntas sobre \(a^x\) son el lugar natural para el error de tratar toda exponencial como \(e^x\), y no tienen retroalimentación.</li>
+<li><strong>Orden.</strong> La deducción de \(x^r\) (Lección 2.10) llega después de dos Prácticas, y la Toma nota no la incluye.</li>
+<li><strong>Recordemos largo.</strong> Siete V/F sobre cinco propiedades, de las que la clase usa dos (potencia y cambio de base).</li>
+<li><strong>Preguntas que no piden pensar.</strong> "¿Qué concepto permite responder: inversa o derivada?" y "¿A qué función conocida corresponde la curva morada?", justo después de decir que es el reflejo de \(e^x\).</li>
+<li><strong>Léxico.</strong> "Velocidad de crecimiento" de la estatura y "velocidad a la que crece" una función: la unidad nueva dice "razón de cambio instantánea" y reserva "velocidad" para el movimiento. "En particular definimos que" la derivada del logaritmo, cuando se dedujo.</li>
+<li><strong>El modelo de la avioneta no es realista.</strong> \(h'(0) = 615\) m/min; la velocidad de ascenso máxima de un Cessna 172 es del orden de 200 m/min. En la ruta nueva la avioneta viene de datos medidos en U3T1L4, así que el modelo debe calzar con esos datos.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Tres claves erróneas en la avioneta.</strong> Con \(h'(t) = \frac{615}{t + 1}\): \(h'(1) = 307.5\) m/min (Moodle acepta 325); \(h'(3) = 153.75\) m/min (Moodle acepta 162.5); y justo antes de llegar a 2000 m, en \(t \approx 24.84\), \(h'(t) = \frac{615}{25.84} \approx 23.80\) m/min (la retroalimentación da 24.76). Las dos primeras claves corresponden a 650 en el numerador.</li>
+<li><strong>Redondeo.</strong> \(h(10) = 73.96\) cm: Moodle marca 73.9 y ofrece 73.3; la clave es 74.0. \(h'(0) = 4.288\): Moodle marca 4.28; es 4.29. El guion daba 1.5 y 4.3, con una cifra decimal.</li>
+<li><strong>Retroalimentación de la pregunta 4 de la Práctica.</strong> Escribe \((5x^5 + 5)'\) donde va \((x^5 + 5)'\).</li>
+<li><strong>LaTeX que se ve como código en Moodle.</strong> Las retroalimentaciones de las preguntas 1, 3 y 4 de la avioneta muestran <code>\begin{aligned}</code> sin delimitadores, y la de la 3 tiene "\(615(\ln(t+1)\)" con un paréntesis de más. En el guion, <code>\log_5 5^10</code> se lee \(5^1 0\) (Moodle lo corrige con llaves).</li>
+<li><strong>Arrastres sin verificar.</strong> Las tarjetas de la Práctica y el Ticket son imágenes que el respaldo de Moodle no trae. Las derivadas esperadas son \(\frac{3}{x}\), \(\frac{2}{x}\), \(\frac{3}{x \ln 10}\) y \(-\frac{1}{x \ln 2}\) en la Práctica; \(10^x \ln 10 \ln x + \frac{10^x}{x}\), \(\frac{3 + 3^x \ln 3}{3x + 3^x}\) y \(4^x \ln 4 \log(5x^2) + \frac{2 \cdot 4^x}{x \ln 10}\) en el Ticket. Hay que revisarlas en la plataforma.</li>
+<li><strong>Redacción y notación.</strong> "Esto demostración"; "que que"; "Sube una foto con tu desarrollo escrito a mano"; "para cualquier número \(r \neq 0\)", cuando la regla vale también con \(r = 0\); decimales con coma.</li>
+<li>Se verificaron y están correctas: los siete V/F, el dominio y el recorrido, \(h'(t)\), \(h'(10) \approx 1.48\), las derivadas de \(\log_a x\) y \(a^x\) con sus alternativas, las preguntas 2 a 4 de la Práctica y el tiempo de ascenso (\(e^{2000/615} - 1 \approx 24.84\) min).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> los gráficos de \(a^x\) y \(\log_a x\) (<code>b5a19da2fe2e</code>, <code>51b00874b2cc</code>), el modelo de la estatura con los datos (<code>0854cf7fbd1f</code>), y la tangente a \(e^x\) con su triángulo y su reflejo (<code>5af6e3477642</code>, <code>f1e3e8e6dce9</code>). Se reutilizan, redibujados en la paleta MatCon.</li>
+<li><strong>Tarjetas:</strong> las ocho de la Práctica y las seis del Ticket, que están en Drive como imágenes.</li>
+<li><strong>GeoGebra:</strong> no hay recursos incrustados. Conviene uno que mueva el punto \((a, e^a)\) y muestre a la vez la tangente a \(\ln x\) en \((e^a, a)\).</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el contexto de la estatura con la tabla de la OMS; las preguntas 3 a 5 de "Abordando la situación", con las claves corregidas y "ritmo" en lugar de "velocidad"; el argumento gráfico, sin la pregunta de la curva morada; las derivadas de \(\log_a x\) y \(a^x\) con sus preguntas; la Toma nota, con la regla de las potencias agregada; la Práctica de las tarjetas y de las preguntas 2 a 4; el Ticket.</li>
+<li><strong>Sale:</strong> cinco de los siete V/F del Recordemos; la pregunta "¿inversa o derivada?"; las deducciones con \(\ln f(x)\), que se reemplazan por \(e^{x \ln a}\) y \(e^{r \ln x}\); el problema propuesto con \(\sqrt{x}\), que puede ir a la ejercitación; la avioneta, que pasa a U3T2L6.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Orden del reflejo y el cálculo.</strong> La ruta pone el cálculo (idea 2) antes del reflejo (idea 4). La ficha propone el reflejo primero, porque es lo que muestra que \(\ln x\) tiene tangente, y el cálculo después.</li>
+<li><strong>El obstáculo.</strong> La ruta no marca obstáculo en esta lección. La ficha propone el de tratar toda exponencial como \(e^x\) (paso 7), que retoma las constantes de U3T2L4.</li>
+<li><strong>El modelo de la avioneta en U3T2L6.</strong> Si se conserva \(h(t) = 615 \ln(t + 1)\), conviene ajustar los datos de U3T1L4 a ese modelo o cambiar el coeficiente para que la velocidad inicial sea realista.</li>
+<li><strong>Dónde se nombra \(\ln\).</strong> La ruta de la Unidad 1 trabaja \(\log_a\) en U1T3L2 sin nombrar el logaritmo natural, y la catenaria de U3T2L6 lo necesita. Esta clase lo nombra en la Activación.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

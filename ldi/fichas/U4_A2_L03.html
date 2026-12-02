@@ -1,0 +1,314 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U4 A2 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U4 A2 L3 · Teorema Fundamental del Cálculo</h1>
+<p class="lead">Lección 3 de la Actividad 2 de la Unidad 4 del curso implementado, base de U4T2L3 y U4T2L4 y U4T2L5 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-teorema-fundamental-del-cálculo"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U4.html#U4T2L3"><i></i>Propuesta nueva · U4T2L3</a><a style="--c:#423475" href="../ruta_U4.html#U4T2L4"><i></i>Propuesta nueva · U4T2L4</a><a style="--c:#423475" href="../ruta_U4.html#U4T2L5"><i></i>Propuesta nueva · U4T2L5</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U4_A2_Clase 3_TFC</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Establecer la relación entre antiderivada y la integral definida.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Argumentar que la función área \(G(x) = \int_a^x f(t)\,dt\) de una función continua tiene derivada \(f(x)\), y calcular integrales definidas con cualquier antiderivada \(F\) de \(f\) mediante \(\int_a^b f(x)\,dx = F(b) - F(a)\), evaluando en los dos bordes.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo.</strong> La clase se divide: el teorema y la regla quedan en la U4T2L3, las integrales con valores negativos y el área entre curvas pasan a la U4T2L4, y el túnel a la Práctica U4T2L5.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de precisión. Es la U4T2L3 de la ruta nueva: convierte en teorema lo que la L1 comprobó en tres casos, y de él saca la regla con que el curso calcula integrales en adelante.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante argumenta, para una función continua \(f\) que no toma valores negativos, que la función área \(G(x) = \int_a^x f(t)\,dt\) tiene derivada \(f(x)\):</p>
+<ul>
+<li>El área entre \(x\) y \(x + h\) es \(G(x + h) - G(x)\), porque el área hasta \(x + h\) es el área hasta \(x\) más la de ese trozo.</li>
+<li>Ese trozo queda entre dos rectángulos de base \(h\): uno con la altura del menor valor de \(f\) en \([x, x + h]\) y otro con la del mayor. Es la suma inferior y la superior del Tema 1, con un solo rectángulo.</li>
+<li>Al dividir por \(h\), el cociente \(\frac{G(x + h) - G(x)}{h}\) queda entre ese menor y ese mayor valor. Cuando \(h\) tiende a 0, los dos se acercan a \(f(x)\), porque \(f\) es continua. Por eso el cociente tiende a \(f(x)\): \(G'(x) = f(x)\).</li>
+</ul>
+<p>Enuncia el <strong>Teorema Fundamental del Cálculo</strong>: si \(f\) es continua en un intervalo, la función \(G(x) = \int_a^x f(t)\,dt\) es una antiderivada de \(f\). Lo lee como la reversibilidad que nombra el programa: integrar \(f\) desde \(a\) hasta \(x\) y después derivar devuelve \(f\). Sabe que toda función continua tiene, por lo tanto, una antiderivada.</p>
+<p>Deduce la regla de cálculo. Si \(F\) es cualquier antiderivada de \(f\), entonces \(G = F + C\) en el intervalo (L1). Como \(G(a) = 0\), la constante es \(C = -F(a)\), y</p>
+<p>[ \int_a^b f(x),dx = G(b) = F(b) - F(a) = F(x)\Big|_a^b. ]</p>
+<p>Sabe que da lo mismo qué antiderivada se use, porque la constante se cancela en la resta. Con la regla, el área bajo \(x^2\) entre 0 y 3, que en el Tema 1 pidió sumas con \(n\) rectángulos y un límite, sale en una línea: \(\frac{27}{3} - 0 = 9\).</p>
+<p>Evalúa la antiderivada en los dos bordes y en el orden correcto. No da \(\int_1^3 x^2\,dx = 9\), que es evaluar solo en el borde derecho: la integral vale \(9 - \frac{1}{3} = \frac{26}{3}\). Tampoco resta al revés: \(F(a) - F(b)\) da el valor con el signo cambiado.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Qué da la integral cuando \(f\) toma valores negativos, el área de una región que cruza el eje \(x\) y el área entre dos curvas: L4 (U4T2L4).</li>
+<li>El túnel de sección parabólica y otras áreas en construcción y diseño: L5 (U4T2L5).</li>
+<li>La integral de una razón de cambio como cambio neto: U4T3L1.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<p>En toda la clase la función área se llama \(G\) y una antiderivada cualquiera, \(F\). Las puntas de la integral se llaman "bordes" (lenguaje de la unidad).</p>
+<ol type="1">
+<li><strong>Activación.</strong> La antiderivada y su familia (L1), las propiedades (L2), con la pregunta actual de la familia de \(3x^2 - 4x + \sqrt{x}\), y la función área de la L1 con su imagen.</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre funciones (decisión 2 del plan).</li>
+<li><strong>Construcción, la pregunta.</strong> La L1 comprobó \(G' = f\) para \(t\), \(t^2\) y \(\sqrt{t}\). ¿Vale para cualquier función continua? No se puede calcular \(G\) para cada función, así que hay que argumentar sin calcularla.</li>
+<li><strong>Construcción, el trozo de área.</strong> El área entre \(x\) y \(x + h\) se escribe como \(G(x + h) - G(x)\) (pregunta 1 actual). Se acota entre el rectángulo de menor altura y el de mayor altura, con un recurso de GeoGebra que mueve \(h\). Se divide por \(h\) (pregunta 3 actual) y se lee qué pasa con las dos alturas cuando \(h\) tiende a 0. Se cierra con la definición de derivada (pregunta 4 actual).</li>
+<li><strong>Construcción, cápsula del teorema.</strong> El enunciado, el diagrama de integrar y derivar, y la consecuencia: toda función continua tiene antiderivada. El argumento se hizo con \(h\) positivo y \(f\) no negativa; la cápsula dice que el teorema vale para \(f\) continua, y que con valores negativos la integral deja de ser un área, como verá la L4.</li>
+<li><strong>Construcción, la regla.</strong> La secuencia actual de 3.4: \(G\) y \(F\) tienen la misma derivada, así que difieren en una constante; \(G(a) = 0\); por lo tanto \(\int_a^b f(x)\,dx = F(b) - F(a)\). Se recalcula \(\int_0^3 x^2\,dx = 9\) en una línea y se compara con las sumas del Tema 1.</li>
+<li><strong>Construcción, obstáculo.</strong> Casi todas las integrales vistas parten en 0, donde \(\frac{x^3}{3}\) vale 0, así que evaluar solo en el borde derecho ha dado la respuesta correcta. Dos preguntas lo ponen en juego. Primera: con la antiderivada \(F(x) = \frac{x^3}{3} + 5\), calcular \(\int_0^3 x^2\,dx\); quien evalúa solo en 3 obtiene 14, y la regla da \(14 - 5 = 9\). Segunda: \(\int_1^3 x^2\,dx\), con 9 entre las alternativas; la clave es \(\frac{26}{3}\), el mismo valor que la L1 obtuvo restando áreas.</li>
+<li><strong>Construcción, cápsula de la regla.</strong> La regla, la notación \(F(x)\Big|_a^b\) y que cualquier antiderivada sirve.</li>
+<li><strong>Sistematización.</strong> Diapositivas con el argumento del trozo de área, el teorema, la regla y el error de evaluar en un solo borde.</li>
+<li><strong>Práctica.</strong> Las preguntas 1 a 3 actuales (el verdadero o falso con \(\int_{1/3}^1 x^2\,dx = \frac{26}{81}\), \(\int_2^4 x^3\,dx = 60\) e \(\int_1^7 (x^2 - x)\,dx = 90\)), una con raíz que use la L2 (\(\int_1^4 \sqrt{x}\,dx = \frac{14}{3}\)), y el ítem 1 de la evaluación de la Actividad 2 (si \(F(x) = 4x^2 - 5x\) y \(f = F'\), \(\int_1^4 f(x)\,dx = 45\)), agregando 44, que es \(F(4)\), entre las alternativas.</li>
+<li><strong>Ticket.</strong> Nuevo, porque el actual es de área entre curvas. Por ejemplo, \(\int_1^2 3x^2\,dx\) con alternativas 7 (la clave), 8 (evaluar solo en el borde derecho) y −7 (restar al revés), y un verdadero o falso: "con la antiderivada \(x^3 + 10\) se obtiene otro valor".</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase reúne tres lecciones: el teorema y su regla, un problema de modelamiento (el túnel) y el área entre curvas. El argumento del teorema se detiene en una aproximación y afirma el límite con "se puede demostrar". La regla se deduce bien. No hay obstáculo, y el Ticket mide el área entre curvas y no el teorema.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Antiderivada, familia y propiedades; familia de \(3x^2 - 4x + \sqrt{x}\); la función área</td>
+<td>1</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.2)</td>
+<td>Área en \([x, x + h]\) como \(F(x + h) - F(x)\); se aproxima por \(h \cdot f(x)\); cociente; el límite se entrega; \(F' = f\)</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: TFC</td>
+<td>Enunciado y diagrama de integrar y derivar</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.4)</td>
+<td>\(\varphi = F + C\); \(\varphi(a) = 0\); \(\int_a^b f = F(b) - F(a)\); notación</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: Segundo TFC</td>
+<td>La regla, la notación, que es más simple que las sumas, y que vale con valores negativos</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Verdadero o falso; \(\int_2^4 x^3\,dx\); \(\int_1^7 (x^2 - x)\,dx\); el túnel: volumen como área por largo, parábola con <code>AjustePolinómico</code>, antiderivada, integral, área \(\frac{128}{3}\) y volumen 15 360 m³</td>
+<td>9</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.7)</td>
+<td>Área entre curvas como resta; \(x^2\) y \(x^3\) en \([0, 1]\) y en \([\frac{1}{3}, \frac{2}{3}]\); \(-x^2 + x\) y \(x^2\) en \([0, \frac{1}{2}]\)</td>
+<td>6</td>
+<td>Construcción (pasa a la L4)</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>2 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Verdadero o falso sobre el área entre \(-3x^2 + 4x\) y \(x\)</td>
+<td>4</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El paso central no se argumenta.</strong> La pregunta 2 de 3.2 deja \(G(x + h) - G(x) \approx h f(x)\), y una cápsula afirma que "se puede demostrar" que el cociente tiende a \(f(x)\). El salto de "se parece" a "tiende" es el teorema. Acotar entre el menor y el mayor valor de \(f\) lo argumenta sin demostración formal (decisión 12) y usa las sumas inferior y superior del Tema 1.</li>
+<li><strong>Las extensiones se afirman sin decir qué cambia.</strong> Dos cápsulas dicen que el resultado vale con \(h\) negativo y para cualquier \(f\) continua, no solo positiva. La segunda es la que la L4 nueva necesita, y queda escrita sin ejemplo.</li>
+<li><strong>Se usan propiedades de la integral que nadie estableció:</strong> \(\int_x^{x + h} = \int_a^{x + h} - \int_a^x\) e \(\int_a^a = 0\). Como áreas son evidentes, y conviene decirlas así.</li>
+<li><strong>La misma función tiene tres nombres.</strong> La función área es \(F\) en 3.1 y 3.2, \(\varphi\) en 3.4, y \(F\) vuelve a nombrar a la antiderivada cualquiera en la misma página.</li>
+<li><strong>No hay obstáculo.</strong> Casi todas las integrales de la Actividad parten en 0, donde la antiderivada vale 0, y nada pone en juego evaluar solo en el borde derecho. En esta clase, el primer caso con borde izquierdo distinto de 0 aparece en la Práctica.</li>
+<li><strong>"Segundo Teorema Fundamental del Cálculo"</strong> se presenta como un teorema aparte, cuando la clase lo obtiene en cuatro preguntas como consecuencia del primero.</li>
+<li><strong>La Práctica mezcla el teorema con un problema de modelamiento</strong> que pide ajustar una parábola en GeoGebra, y el Ticket evalúa solo el área entre curvas.</li>
+<li><strong>El distractor "Teorema Fascinante del Cálculo"</strong> de ¿Qué aprendimos? no es plausible.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Recordemos.</strong> Dice "con \(n \neq 1\)" en la regla de la potencia; es \(n \neq -1\). Está en el guion y en Moodle.</li>
+<li><strong>Numeración.</strong> En el túnel hay dos preguntas 5 (el área y el volumen), en el guion y en Moodle; en 3.7, la sexta pregunta lleva el número 7. Las preguntas 2 y 3 de 3.7 tienen el mismo enunciado, aunque la 3 pide el valor.</li>
+<li><strong>LaTeX roto.</strong> "\(f(t\)" sin cerrar en el Recordemos (guion y Moodle) y "\(f(x\)" en las dos Toma nota del guion. En la retroalimentación de la pregunta 4 de 3.4, Moodle guarda <code>\begin{aligned}</code> con las barras duplicadas; hay que revisar en la plataforma si se ve.</li>
+<li>Se verificaron y están correctas todas las claves: \(\frac{26}{81}\), 60, 90, la parábola \(-\frac{1}{2}x^2 + 4x\) (pasa por \((4, 8)\)), el área \(\frac{128}{3}\), el volumen 15 360 m³, \(\frac{1}{12}\), \(\frac{13}{324}\) con sus dos valores auxiliares, \(\frac{1}{24}\) y el Ticket (las curvas se intersectan en 0 y 1, y el área es \(\frac{1}{2}\)).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> la función área (<code>6edff2e61413</code>, <code>8baba483ccf9</code>), el trozo de área entre \(x\) y \(x + h\) (<code>12ef19460638</code>) y su rectángulo de altura \(f(x)\) (<code>cf6704843ba5</code>), y el diagrama de integrar y derivar (<code>f7b6e0a684e1</code>). Se reutilizan, redibujadas en la paleta MatCon; la del rectángulo se rehace con los dos rectángulos, el de menor y el de mayor altura.</li>
+<li><strong>GeoGebra:</strong> el estudiante arma un archivo con <code>AjustePolinómico</code> para el túnel. Hace falta uno nuevo para el paso 4: un deslizador para \(h\) que muestre los dos rectángulos y el trozo de área entre ellos.</li>
+<li><strong>Para la L4:</strong> las imágenes del área entre curvas (<code>b93d90803e45</code>, <code>9055fdee3a92</code>, <code>80fbea9dbbe6</code>, <code>e63a55faaa75</code>) y la del Ticket (<code>6ee0195def37</code>).</li>
+<li><strong>Para la L5:</strong> el túnel (<code>960a63564c16</code>) y su región parabólica (<code>75789b616bb5</code>).</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la pregunta del Recordemos; las preguntas 1, 3 y 4 de 3.2, con el acotamiento en lugar de la aproximación; la Toma nota del teorema con su diagrama; la secuencia de 3.4; la Toma nota de la regla, sin la frase de los valores negativos; las preguntas 1 a 3 de la Práctica.</li>
+<li><strong>Pasa a la L4:</strong> el componente 3.7 completo, con su cápsula y sus tres pares de curvas; el Ticket actual; la frase de que la regla vale con valores negativos, ahora con un ejemplo.</li>
+<li><strong>Pasa a la L5:</strong> el túnel (preguntas 4 a 9 de la Práctica). La parábola se puede obtener de sus ceros, \(f(x) = k\,x(8 - x)\) con \(f(4) = 8\), en lugar de <code>AjustePolinómico</code>.</li>
+<li><strong>Sale:</strong> la aproximación \(A \approx h f(x)\) como cierre del argumento; el nombre \(\varphi\); el distractor "Teorema Fascinante del Cálculo"; el Ticket como medida de esta clase.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El nombre "Segundo Teorema Fundamental del Cálculo".</strong> La ruta nueva presenta la regla como consecuencia del teorema, sin nombre propio. Se puede conservar el nombre, llamarla "regla de cálculo de integrales" o tratar el teorema como una sola pieza con dos partes.</li>
+<li><strong>Cuánto del argumento entra.</strong> El acotamiento entre el menor y el mayor valor alarga la Construcción unas dos preguntas respecto de la versión implementada. La alternativa es dejar la aproximación y decir en una cápsula que el límite se justifica con la continuidad.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

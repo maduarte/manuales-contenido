@@ -1,0 +1,342 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U1 A3 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U1 A3 L2 · ¿Cuántos años tiene la momia? Una pregunta radiactiva</h1>
+<p class="lead">Lección 2 de la Actividad 3 de la Unidad 1 del curso implementado, base de U1T3L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-cuántos-años-tiene-la-momia-una-pregunta-radiactiva"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U1.html#U1T3L2"><i></i>Propuesta nueva · U1T3L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U1_A3_Clase 2: Inversa Carbono 14</code>; copia ajustada <code>Copia de LDI_U1_A3_Clase 2: Inversa Carbono 14</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Al finalizar esta clase, habrás aplicado la noción de función inversa en un problema contextual que involucra una función exponencial. Además podrás determinar la inversa de algunas funciones que involucran la función exponencial y logaritmo.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Estimar la antigüedad de una muestra a partir de su carbono 14 resolviendo el problema inverso de un modelo exponencial, primero en el gráfico y después con logaritmos; reconocer el logaritmo como la función inversa de la exponencial; y escribir la definición general de función inversa.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. Corresponde a U1T3L2 de la ruta nueva, "Logaritmo, la inversa de la exponencial". Lleva el problema inverso de la L1 a una función que no es afín, donde despejar exige una herramienta nueva.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li>Escribe el modelo del carbono 14 de una muestra, \(C(t) = 42\,340 \cdot \left(\frac{1}{2}\right)^{t/5730}\), con \(t\) en años desde la muerte. Lo justifica con lo que ya sabe: la cantidad se multiplica por \(\frac{1}{2}\) cada 5730 años (cambio multiplicativo, U1T1L3), y el exponente \(\frac{t}{5730}\) estira en horizontal el gráfico de \(\left(\frac{1}{2}\right)^t\) (U1T2L3).</li>
+<li>Reconoce la datación como un problema inverso: se conoce la cantidad medida, 20 000 átomos, y se busca el tiempo. Lo resuelve leyendo el gráfico desde el eje vertical (unos 6200 años) y despejando con logaritmos: \(t = -5730 \cdot \log_2\left(\frac{20\,000}{42\,340}\right) \approx 6200\).</li>
+<li>Sabe que entre dos filas de la tabla no se puede estimar con una recta: la cantidad no cambia lo mismo en cada año.</li>
+<li>Sabe que \(\log_a x\) es la inversa de \(a^x\), con \(a &gt; 0\) y \(a \neq 1\): \(\log_a(a^x) = x\) para todo \(x\) real y \(a^{\log_a x} = x\) para todo \(x &gt; 0\). El dominio del logaritmo, los reales positivos, es el recorrido de la exponencial, y su recorrido, todos los reales, es el dominio de la exponencial.</li>
+<li>Escribe la inversa del modelo, \(C^{-1}(y) = -5730 \cdot \log_2\left(\frac{y}{42\,340}\right)\), como la máquina que recibe una cantidad de átomos y entrega la antigüedad, y la usa para datar otras muestras.</li>
+<li>Escribe la definición general: si cada valor \(y\) del recorrido de \(f\) viene de un solo \(x\), \(f^{-1}(y) = x\) cuando \(y = f(x)\). Reconoce en el gráfico de \(C^{-1}\) el reflejo del de \(C\) respecto de \(y = x\), como en la L1.</li>
+</ul>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Qué pasa cuando un valor del recorrido viene de dos valores del dominio, y cómo restringir el dominio: L3 del Tema 3.</li>
+<li>Problemas inversos con interés compuesto y otros modelos: L4 del Tema 3. Inversas de funciones con logaritmos y exponenciales más elaboradas: L5 del Tema 3.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> La inversa de \(f(x) = \frac{1}{4}x - 3\), que es \(f^{-1}(x) = 4(x + 3)\), y qué significa \(x = f^{-1}(y)\), con los distractores actuales, que confunden \(f^{-1}\) con \(\frac{1}{f}\). Una pregunta recupera el cambio multiplicativo de U1T1L3: en una tabla con pasos iguales, ¿qué tienen en común los cocientes?</li>
+<li><strong>Contexto.</strong> Texto e imagen con lo que contaba el video: el carbono 14 se forma en la atmósfera, pasa a las plantas y a los animales, y desde la muerte decae sin reponerse. Medir cuánto queda y deducir cuánto tiempo pasó es un problema inverso. La muestra es de una momia; la cultura Chinchorro, de Arica, tiene momias de esa antigüedad. Pregunta que abre: si la muestra tiene 20 000 átomos de carbono 14, ¿hace cuántos años murió?</li>
+<li><strong>Construcción, el modelo.</strong> La tabla de la muestra (0, 5730 y 11 460 años; 42 340, 21 172 y 10 580 átomos). El estudiante calcula los cocientes, cercanos a \(\frac{1}{2}\), y nombra el periodo de semidesintegración, 5730 años. Con la L3 del Tema 1 escribe \(C(t) = 42\,340 \cdot \left(\frac{1}{2}\right)^{t/5730}\), lo compara con la tabla en GeoGebra y estima cuánto quedará a los 30 000 años (unos 1124 átomos).</li>
+<li><strong>Construcción, obstáculo.</strong> Un personaje usa la tabla: 20 000 está entre 21 172 y 10 580, así que interpola con una recta entre los 5730 y los 11 460 años y obtiene unos 6364 años. El otro marca \(y = 20\,000\) en el gráfico de \(C\) y lee unos 6200. Cierre: la curva no es una recta entre las dos filas, porque en cada año la cantidad se multiplica por lo mismo y no baja lo mismo; la recta da 164 años de más.</li>
+<li><strong>Construcción, despejar.</strong> Para despejar \(t\) de \(42\,340 \cdot 2^{-t/5730} = 20\,000\), el estudiante divide por 42 340 y aplica \(\log_2\), porque la incógnita está en el exponente: \(t \approx 6200\). En GeoGebra, el logaritmo en base 2 se escribe <code>log(2, x)</code>.</li>
+<li><strong>Construcción, el logaritmo es la inversa.</strong> Una cápsula: \(y = a^x\) equivale a \(x = \log_a y\), así que \(\log_a\) deshace a \(a^x\) y \(a^x\) deshace a \(\log_a\), con los dominios y los recorridos intercambiados.</li>
+<li><strong>Construcción, la inversa del modelo.</strong> El estudiante identifica la entrada y la salida de la máquina \(C^{-1}\), ordena los pasos del despeje y obtiene \(C^{-1}(y) = -5730 \cdot \log_2\left(\frac{y}{42\,340}\right)\). Con un punto \((C(a), a)\) que se mueve, ve que recorre el gráfico de \(C^{-1}\), el reflejo del de \(C\).</li>
+<li><strong>Construcción, la definición general.</strong> Una cápsula escribe \(f^{-1}(y) = x\) cuando \(y = f(x)\), con un diagrama sagital, y la condición: cada valor del recorrido viene de un solo valor del dominio. Esa condición es la de la L3.</li>
+<li><strong>Sistematización.</strong> Diapositivas con el modelo, el problema inverso resuelto de dos formas, el logaritmo como inversa y la definición general.</li>
+<li><strong>Práctica.</strong> Datar tres muestras con \(C^{-1}\) (con las cantidades corregidas, ver Errores); las inversas de \(3^{x/2}\) y \(\pi \cdot 2^x\), que son \(2\log_3 x\) y \(\log_2\left(\frac{x}{\pi}\right)\).</li>
+<li><strong>Ticket.</strong> Una colonia de bacterias que se duplica cada 20 minutos, desde 1000: completar la tabla (2000, 4000 y 8000) y escribir la inversa de \(N(t) = 1000 \cdot 2^{t/20}\) para \(t \ge 0\), \(N^{-1}(y) = 20 \cdot \log_2\left(\frac{y}{1000}\right)\), con dominio \([1000, \infty[\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega a todo lo que pide la ruta: el modelo, el problema inverso en el gráfico y con logaritmos, el logaritmo como inversa y la definición general. Le sobran extensión y errores: 29 preguntas en 14 componentes, una tabla de datación sin respuesta correcta, una fórmula de inversa mal despejada y ejercicios sin respuesta esperada. Construye la exponencial desde cero, porque el curso implementado no la había enseñado.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Inversa de \(\frac{1}{4}x - 3\); significado de \(x = f^{-1}(y)\)</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Toma nota: datación con carbono 14 (video en el guion)</td>
+<td>Radiactividad, carbono 14 en los seres vivos, datación como problema inverso, supuesto sobre el carbono 12</td>
+<td>—</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Analizando la situación (1)</td>
+<td>Frases sobre el carbono 14; siete huecos de lectura de la tabla; ¿\(C(t)\) es función?; \(C(t + P) = \frac{1}{2}C(t)\); cadena de igualdades para \(C(4P)\)</td>
+<td>11</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: modelo exponencial</td>
+<td>De \(C(nP) = \frac{C(0)}{2^n}\) a \(C(t) = C(0) \cdot 2^{-t/P}\)</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Analizando la situación (2)</td>
+<td>Graficar datos y modelo y subir el archivo; \(C(30\,000)\); antigüedad de la momia con un recurso</td>
+<td>3</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Abordando un problema</td>
+<td>Despejar \(t\) con logaritmos y subir el desarrollo</td>
+<td>1</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: inversa de la exponencial</td>
+<td>\(\log_a\) es la inversa de \(a^x\)</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (1)</td>
+<td>Inversas de tres exponenciales</td>
+<td>1</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Abordando un problema</td>
+<td>Máquina \(C^{-1}\); ordenar el despeje; datar tres fósiles; graficar \(C\), \(C^{-1}\) e \(y = x\); el punto \((C(a), a)\)</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: la función inversa (video en el guion)</td>
+<td>Definición general, diagrama sagital, propiedades</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (video en el guion)</td>
+<td>Inversa y recorrido de \(5 \log_3(2x - 3)\)</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (2)</td>
+<td>Dominio, recorrido e inversa de \(5 + \log_5 2x\) y de \(1 + \sqrt{3} \cdot 2^x\)</td>
+<td>3</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Dominio y recorrido de \(a^x\) y \(\log_a x\); definición general</td>
+<td>4 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Bacterias: tabla; dominio, recorrido e inversa de \(N(t)\)</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El modelo se construye desde cero.</strong> Once preguntas y una cápsula llevan de la tabla a \(C(t)\). En la ruta nueva la exponencial (U1T1L3) y el estiramiento horizontal (U1T2L3) ya están, y el tramo cabe en dos o tres preguntas.</li>
+<li><strong>La Toma nota 2.4 presenta el modelo como deducido.</strong> Pasa de los múltiplos de \(P\) a todo \(t\) y comprueba que \(C(t + P) = \frac{C(t)}{2}\). Esa propiedad no basta para deducir la fórmula, porque la cumplen otras funciones; el modelo se elige y se comprueba con los datos.</li>
+<li><strong>No hay obstáculo.</strong> El problema inverso en el gráfico se resuelve moviendo un punto, sin un camino previo que falle. La interpolación lineal del paso 4 sale de la propia tabla.</li>
+<li><strong>Aparecen \(e\) y \(\ln\) sin presentarlos.</strong> La Práctica 2.8 pide la inversa de \(2 \cdot e^{-x}\).</li>
+<li><strong>Las preguntas abiertas no tienen respuesta esperada.</strong> Las de la Práctica 2.8 y 2.12 y la segunda del Ticket no traen retroalimentación en Moodle.</li>
+<li><strong>La Práctica 2.12 repite una función con otro nombre.</strong> \(5 + \log_5 2x\) se llama \(h\) en la pregunta 1 y \(g\) en la 2, y en la 2 la letra \(h\) pasa a ser \(1 + \sqrt{3} \cdot 2^x\).</li>
+<li><strong>El Ticket es ambiguo.</strong> Pide el dominio de \(N(t)\) sin decir si \(t\) puede ser negativo: el recorrido es \([1000, \infty[\) con \(t \ge 0\) y \(]0, \infty[\) con todos los reales.</li>
+<li><strong>Decisión 17.</strong> Dos preguntas piden subir un archivo: el gráfico de GeoGebra y el despeje.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>La tabla de fósiles no tiene respuesta correcta.</strong> Con \(C^{-1}\), 10 085 átomos dan 11 860 años, 21 094 dan 5760 y 27 950 dan 3433. Moodle espera 12 500, 3300 y 1440, con un margen de 10 años. Esas edades corresponden a 9334, 28 404 y 35 571 átomos: corrigiendo las cantidades se conservan las edades, que son cercanas a las reales. El encabezado "Número de átomos de C-14 (en miles)" sobra: el modelo cuenta átomos, como la tabla de la momia. Error del guion, la copia ajustada y Moodle.</li>
+<li><strong>Inversa mal despejada en la Toma nota 2.11.</strong> De \(3^{y/5} + 3 = 2x\) se pasa a \(\frac{1}{2} \cdot 3^{y/5} = x\). Lo correcto es \(g^{-1}(y) = \frac{3^{y/5} + 3}{2}\). Error del guion, la copia ajustada y Moodle.</li>
+<li><strong>Antigüedad de la momia (pregunta 3 de 2.5).</strong> Moodle acepta de 6000 a 6200 años (6100 con margen de 100). El valor exacto es 6199.98, en el borde: una lectura de 6210 queda incorrecta. El intervalo debe centrarse en 6200.</li>
+<li><strong>Hueco G de 2.3.</strong> Acepta 5195, una errata que da por buena una respuesta equivocada. Lo correcto es 5292.5 (\(\frac{42\,340}{8}\)), o 5290 si se divide por 2 el dato de la tabla.</li>
+<li><strong>Recordemos.</strong> El guion original marca como correcta \(f^{-1}(x) = 4x + 3\); la copia ajustada y Moodle la corrigen a \(4(x + 3)\).</li>
+<li><strong>Copia ajustada.</strong> Marca como correcta \(C(t \cdot P) = \frac{1}{2}C(t)\) en la pregunta del periodo de semidesintegración; el guion original y Moodle marcan \(C(t + P) = \frac{1}{2}C(t)\), que es la correcta. En la Toma nota 2.4 mezcla \(a\) y \(q\); Moodle lo corrige.</li>
+<li><strong>Contexto.</strong> El texto abre con una momia "de hace aproximadamente 20 mil años", y la de la lección tiene unos 6200. Habla de "moléculas de C-14", que son átomos.</li>
+<li><strong>Redacción y notación.</strong> "Tutankamon" (es Tutankamón); \(\log_5 2x\) (es \(\log_5(2x)\)); decimales con coma (0,4723665564; 49,9); miles con punto en el guion (42.340); "Tiempo desde la muerte" repetido en los dos encabezados de la tabla del guion original.</li>
+<li>Se verificaron y están correctas: 42 340, 5730, 21 168, el 50 % aproximado, 10 592, 5730 y 5292 en la lectura de la tabla; \(C(4P) = \left(\frac{1}{2}\right)^4 C(0)\); \(C(30\,000) \approx 1124\) (Moodle acepta de 1115 a 1130); \(t \approx 6200\) en el despeje; el punto \((C(a), a)\) recorre \(C^{-1}\); los huecos de ¿Qué aprendimos?; la tabla del Ticket, 2000, 4000 y 8000.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Desmos en Moodle:</strong> <code>qbxuqkdeho</code>, el modelo con un punto que se mueve para leer la antigüedad, y <code>qtp4akupve</code>, el punto \((C(a), a)\). Hay que rehacerlos en GeoGebra, como pedía el guion.</li>
+<li><strong>Imágenes:</strong> el ciclo del carbono 14 (<code>9bbf5bff14c0</code>) y el diagrama sagital de la inversa (<code>c403c17006a9</code>). Se reutilizan, redibujados en la paleta MatCon. La máquina de \(C^{-1}\) es un arrastre sobre imagen (<code>ddimageortext</code>) cuya imagen no está en el respaldo.</li>
+<li><strong>Videos.</strong> El de la datación contaba la formación del carbono 14, su paso a los seres vivos y su decaimiento; el de la Toma nota 2.10, la definición general; el de 2.11, el despeje de \(5 \log_3(2x - 3)\). No se reutilizan (decisión 5 del plan); su texto ya está en Moodle.</li>
+<li>No hay personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; el texto del contexto, sin "20 mil años" y con átomos; la tabla de la momia; la antigüedad estimada en el gráfico y despejando; la Toma nota 2.7; la máquina de \(C^{-1}\), el ordenamiento del despeje y el punto \((C(a), a)\); la tabla de fósiles, con las cantidades corregidas; la Toma nota 2.10; las inversas de \(3^{x/2}\) y \(\pi \cdot 2^x\); la ¿Qué aprendimos?; el Ticket, con \(t \ge 0\).</li>
+<li><strong>Sale:</strong> los siete huecos de lectura de la tabla, que quedan en dos o tres preguntas; la cadena de \(C(4P)\); la Toma nota 2.4 como deducción; graficar y subir el archivo; la Toma nota 2.11 y la Práctica 2.12, que pasan corregidas a la ejercitación del tema (L5); \(2 \cdot e^{-x}\); los videos.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El obstáculo de la interpolación lineal.</strong> La ruta no marca obstáculo en esta lección. El del paso 4 sale de los datos de la lección y contrasta el cambio multiplicativo con el afín del Tema 1; si entra, conviene anotarlo en la ruta.</li>
+<li><strong>Si entran \(e\) y el logaritmo natural</strong>, que dependen de la decisión 9 (exponencial y logaritmo en la Unidad 3). Si no entran, \(2 \cdot e^{-x}\) se cambia por \(2 \cdot 3^{-x}\).</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

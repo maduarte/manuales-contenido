@@ -1,0 +1,316 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A3 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A3 L1 · Cimas y valles</h1>
+<p class="lead">Lección 1 de la Actividad 3 de la Unidad 3 del curso implementado, base de U3T3L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-cimas-y-valles"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T3L1"><i></i>Propuesta nueva · U3T3L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A3_Lección1_Cimas y Valles</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Determinar y clasificar extremos locales de una función.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Encontrar los máximos y mínimos locales de una función en sus números críticos, donde la derivada vale 0 o no existe, estudiando el signo de la derivada a ambos lados de cada uno, y reconocer que en un número crítico puede no haber extremo.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo: la clase convierte lo que dejó la L3 del Tema 1 (donde la función pasa de crecer a decrecer, la derivada vale 0) en un procedimiento para encontrar y clasificar extremos locales.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe qué es un extremo local:</p>
+<ul>
+<li><strong>Máximo local en \(a\):</strong> \(f(a) \ge f(x)\) para todos los \(x\) suficientemente cercanos a \(a\).</li>
+<li><strong>Mínimo local en \(a\):</strong> \(f(a) \le f(x)\) para todos los \(x\) suficientemente cercanos a \(a\).</li>
+</ul>
+<p>Encuentra los <strong>números críticos</strong> de una función: los números de su dominio donde la derivada vale 0 o no existe. Los obtiene a mano en polinomios de grado 2 y 3, y con GeoGebra (<code>Derivada</code> o <code>f'(x)</code>, y <code>Resuelve(f'(x)=0)</code>) en funciones con exponentes fraccionarios.</p>
+<p>Clasifica cada número crítico con una tabla de signos de \(f'\): si \(f\) es continua en el número, hay un máximo local donde \(f'\) pasa de positiva a negativa y un mínimo local donde pasa de negativa a positiva. Si \(f'\) no cambia de signo, no hay extremo. Calcula el valor de cada extremo evaluando \(f\).</p>
+<p>Deduce con la derivada la fórmula del vértice de la parábola, \(x = -\frac{B}{2A}\).</p>
+<p>Ya no comete dos errores:</p>
+<ul>
+<li><strong>Concluir que donde la derivada vale 0 hay un extremo.</strong> \(x^3\) tiene derivada 0 en 0 y crece a los dos lados.</li>
+<li><strong>Buscar extremos solo donde la derivada vale 0.</strong> \(\lvert x - 1 \rvert + 2\) tiene un mínimo en 1, donde la derivada no existe. Y al revés, que la derivada no exista no asegura un extremo: \(\sqrt[3]{x}\) no tiene derivada en 0 y crece a los dos lados.</li>
+</ul>
+<p>Sabe también que si \(f' &gt; 0\) en todo un intervalo abierto, \(f\) no tiene extremos locales en ese intervalo.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>El máximo y el mínimo en un intervalo cerrado, que pueden estar en los bordes: L2 (U3T3L2).</li>
+<li>Clasificar extremos con la segunda derivada: L3 (U3T3L3).</li>
+<li>Usar los extremos para resolver problemas: L4 y L5 (U3T3L4 y U3T3L5).</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Recordemos con la definición de extremo local y lo que dejó la L3 del Tema 1: \(f\) crece donde \(f' &gt; 0\) y decrece donde \(f' &lt; 0\), y en un extremo local donde la derivada existe, la derivada vale 0. Las preguntas 1 a 4 actuales: parábolas según el signo de \(A\), derivada de \(x^2 + 6x - 7\) y sus valores en −5, −3, 0 y 2 (−4, 0, 6 y 10).</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre funciones (decisión 2 del plan).</li>
+<li><strong>Construcción, el vértice.</strong> Con \(g(x) = x^2 - 3x - 3\): \(g'(x) = 2x - 3\) vale 0 en \(\frac{3}{2}\), el recurso de GeoGebra muestra el signo de \(g'\) a cada lado y el mínimo vale \(-\frac{21}{4}\). El caso general da \(x = -\frac{B}{2A}\).</li>
+<li><strong>Construcción, la cúbica.</strong> Con \(f(x) = x^3 + 3x^2 - 9x + 1\): \(f'(x) = 3(x+3)(x-1)\), tabla de signos de los factores y de \(f'\) en los tres intervalos, máximo local en −3 que vale 28 y mínimo local en 1 que vale −4. Se nombra el criterio del cambio de signo.</li>
+<li><strong>Construcción, obstáculo: derivada 0 sin extremo.</strong> Antes de calcular, una pregunta de anticipación: ¿tiene \(x^3\) un extremo donde su derivada vale 0? Un diálogo pone en juego el error: un personaje dice que sí, porque así se encontraron los extremos de la cúbica anterior; el otro hace la tabla de signos de \(3x^2\), positiva a los dos lados de 0. Se cierra con \(g(x) = x^3 - 3x^2 + 3x\), con \(g'(x) = 3(x-1)^2\), que repite el caso, y con \(h(x) = x^3 - 6x^2 + 13x + 2\), cuya derivada nunca vale 0 y es siempre positiva: \(h\) no tiene extremos locales.</li>
+<li><strong>Construcción, donde la derivada no existe.</strong> \(\lvert x - 1 \rvert + 2\) tiene un mínimo en 1, en la punta del gráfico, sin derivada. \(\sqrt[3]{x}\), que la L2 del Tema 1 mostró sin derivada en 0, crece a los dos lados: el contraste repite el del paso 5. Con GeoGebra, \(g(x) = -x(x-4)^{\frac{2}{3}} + 3\): \(g'(x) = \frac{12 - 5x}{3\sqrt[3]{x-4}}\) vale 0 en \(\frac{12}{5} = 2.4\), donde hay un mínimo local (\(g(2.4) \approx -0.28\)), y no existe en 4, donde hay un máximo local (\(g(4) = 3\)).</li>
+<li><strong>Construcción, cápsula.</strong> Números críticos, el criterio del cambio de signo con la condición de continuidad, y el procedimiento: derivar, encontrar los números críticos, estudiar el signo de \(f'\), clasificar y evaluar.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la definición de extremo local, los números críticos, el criterio y los dos contraejemplos (\(x^3\) y \(\sqrt[3]{x}\)).</li>
+<li><strong>Práctica.</strong> \(f(x) = -2x^3 + 6x - 1\) (mínimo local en −1 que vale −5, máximo local en 1 que vale 3), con la tabla de signos corregida; y \(f(x) = x^{\frac{8}{3}} - 8x^{\frac{5}{3}} + 16x^{\frac{2}{3}} + 1\), con la factorización de \(f'\) dada (números críticos 0, 1 y 4: mínimo local en 0 y en 4, que valen 1, y máximo local en 1, que vale 10).</li>
+<li><strong>Ticket.</strong> La función de la que se conoce \(m'(x) = \frac{(x-1)(x-3)}{\sqrt[3]{x}}\) y su tabla de signos, con el dato de que \(m\) es continua en 0: mínimo local en 0, máximo local en 1, mínimo local en 3.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase tiene la secuencia que pide la ruta: vértice, cúbica con tabla de signos, derivada 0 sin extremo, extremos donde la derivada no existe, números críticos y procedimiento. Le falta poner en juego el error de que derivada 0 implica extremo, y su definición de "punto anguloso" es falsa en los casos que la misma clase usa. Es larga: nueve componentes y unas 45 preguntas, cinco de ellas para subir una foto.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Definición de extremo local; parábolas según el signo de \(A\); derivada de \(x^2 + 6x - 7\) y sus valores</td>
+<td>4</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.2)</td>
+<td>Vértice de \(x^2 - 3x - 3\) con la derivada; fórmula \(-\frac{B}{2A}\) con arrastrables</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.3)</td>
+<td>Tres cúbicas: dos números críticos, uno doble (punto silla) y ninguno; tablas de signos</td>
+<td>15</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (1.4)</td>
+<td>\(-2x^3 + 6x - 1\) con tabla de signos</td>
+<td>5</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.5)</td>
+<td>\(\lvert x - 1 \rvert + 2\); "punto anguloso"; \(-x(x-4)^{\frac{2}{3}} + 3\) con GeoGebra</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Números críticos y procedimiento en cinco pasos</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (1.7)</td>
+<td>\(x^{\frac{8}{3}} - 8x^{\frac{5}{3}} + 16x^{\frac{2}{3}} + 1\)</td>
+<td>5</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>2 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Números críticos y clasificación a partir de \(m'\) y su tabla</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> El caso \(g(x) = x^3 - 3x^2 + 3x\) aparece como uno de los tres casos de la cúbica, después de que la tabla de signos ya mostró que \(g'\) no cambia de signo. Nadie sostiene el error antes. La práctica de la mitad de la clase (1.4) vuelve a un caso con dos extremos, que no lo pone a prueba.</li>
+<li><strong>"Punto anguloso" está mal definido.</strong> La cápsula lo define como un punto donde la función es continua y no derivable, y lo justifica con que "no se le puede trazar una recta tangente". En los otros tres casos de la clase (\(g\) en 4, la Práctica 1.7 en 0 y el Ticket en 0) la derivada tiende a infinito: el gráfico tiene tangente vertical, no una punta. Con esa definición, \(\sqrt[3]{x}\) en 0 también sería un punto anguloso, y no tiene extremo.</li>
+<li><strong>La Sistematización mezcla categorías.</strong> Clasifica un número crítico como "máximo local, mínimo local, punto silla, punto anguloso o ninguno", cuando en la Práctica 1.7 el 0 es a la vez mínimo local y punto donde la derivada no existe.</li>
+<li><strong>"Punto silla"</strong> se usa para \(x^3\) en 0. Es un término de funciones de varias variables; en una variable el caso se describe como un número crítico donde \(f'\) no cambia de signo, y la L3 lo nombrará punto de inflexión.</li>
+<li><strong>Falta \(\sqrt[3]{x}\) como contraejemplo</strong> del caso "la derivada no existe", simétrico de \(x^3\). La L2 del Tema 1 ya lo trabajó.</li>
+<li><strong>El estudio de signos es largo.</strong> Dos párrafos y una respuesta subida para deducir el signo de \(x + 3\) y \(x - 1\) por despeje de desigualdades, antes de la tabla.</li>
+<li><strong>El Toma nota y el Ticket omiten condiciones.</strong> Los números críticos deben estar en el dominio, y el criterio del cambio de signo pide continuidad. El Ticket da solo que "\(m(0)\) está definido".</li>
+<li><strong>La cápsula del vértice promete</strong> que la L2 mostrará que el extremo de la parábola es máximo o mínimo de toda la función; la L2 no vuelve a la parábola.</li>
+<li><strong>Trabajo manuscrito.</strong> Cinco preguntas piden subir una foto del desarrollo (decisión 17).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Moodle, 1.5 pregunta 5.</strong> Dice "\(x = \frac{12}{5} = 24\)" y "\(g(24)\)". El guion dice 2.4: el punto decimal se perdió al montar.</li>
+<li><strong>Tabla de signos de la Práctica 1.4</strong>, en el guion y en Moodle: la fila del factor constante dice −3 y la última dice \(f'(x) = -3(x+1)(x-1)\). La derivada es \(-6(x+1)(x-1)\). Los signos no cambian.</li>
+<li><strong>Desplegables mal marcados en el guion.</strong> En el Ticket, la fila de \(x = 1\) marca como correctas "máximo local" y "mínimo local"; en la Práctica 1.7, la fila de \(x = 4\) marca "no existe" y "es cero". Moodle tiene la clave correcta en los dos.</li>
+<li><strong>Moodle, Práctica 1.4 pregunta 5:</strong> las opciones repiten −5.</li>
+<li><strong>Tablas de crecimiento de las retroalimentaciones:</strong> en el respaldo de Moodle, la fila de palabras trae tarjetas de flecha o de signo en algunas casillas (por ejemplo, una flecha en lugar de "decreciente"). El guion está bien. Hay que verificarlo en la plataforma.</li>
+<li><strong>Redacción y notación.</strong> "tienen un" por "tiene un" (Recordemos y Práctica 1.4); "tabla se signos"; "clasificarlos"; en el guion, <code>\drac</code>, "\((\)f(a)" sin cerrar en las dos definiciones, "\(x,)\)", y el Ticket rotulado "Lección 4.19"; intervalos con corchetes invertidos (\(]a, b[\)), que hay que unificar con la notación del curso (decisión 18).</li>
+<li>Se verificaron y están correctas las demás claves: los valores de \(f'\) en el Recordemos, \(g(\frac{3}{2}) = -\frac{21}{4}\), \(f(-3) = 28\) y \(f(1) = -4\), \(h'\) sin raíces reales (discriminante −12), los valores −5 y 3 de la Práctica 1.4, \(g(2.4) \approx -0.283\) y \(g(4) = 3\), los números críticos y la clasificación de la Práctica 1.7 y del Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>vfvae3dc</code> (\(g(x) = x^2 - 3x - 3\) con el valor de su derivada en cada punto) y <code>csvrmym4</code> (\(g(x) = -x(x-4)^{\frac{2}{3}} + 3\), con línea de entrada). Se reutilizan. Hace falta uno con \(x^3\) y \(\sqrt[3]{x}\) que muestre el signo de la derivada a cada lado de 0.</li>
+<li><strong>Imágenes:</strong> las dos parábolas de la cápsula del vértice; los gráficos de las cúbicas con sus extremos (<code>7c6d28d4099e</code>, <code>8916c1437587</code>, <code>3aedd399b21b</code>, <code>54bfaa3304a5</code>); \(\lvert x - 1 \rvert + 2\) (<code>417c3edbbf3e</code>); la función de la Práctica 1.7 (<code>5b090c487a00</code>). Se reutilizan, redibujados en la paleta MatCon.</li>
+<li><strong>Tarjetas arrastrables</strong> de signos, palabras y flechas, y las de la fórmula del vértice. Se reutilizan.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; el vértice de \(x^2 - 3x - 3\) y la fórmula general; la cúbica \(x^3 + 3x^2 - 9x + 1\) con su tabla de signos; \(x^3 - 3x^2 + 3x\) y \(x^3 - 6x^2 + 13x + 2\), después de \(x^3\); \(\lvert x - 1 \rvert + 2\) y la función de GeoGebra; el Toma nota, con las dos condiciones; las Prácticas 1.4 y 1.7, corregidas; el Ticket, con \(m\) continua en 0.</li>
+<li><strong>Sale:</strong> "punto anguloso" con su definición; "punto silla"; la deducción por despeje del signo de cada factor y su respuesta subida; la Práctica 1.4 como componente en medio de la Construcción, que pasa a la Práctica; la frase de la cápsula del vértice sobre la L2.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Cómo se nombra el caso de \(x^3\).</strong> La ficha propone no nombrarlo en esta lección ("número crítico donde \(f'\) no cambia de signo") y dejar que la L3 lo llame punto de inflexión. Si el curso quiere un nombre aquí, "punto silla" es el que menos conviene.</li>
+<li><strong>Si las dos Prácticas caben.</strong> Con la Construcción ampliada (\(x^3\) y \(\sqrt[3]{x}\)), la Práctica 1.7, que exige derivar potencias fraccionarias y factorizar, puede pasar a la ejercitación del tema (U3T3L6).</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

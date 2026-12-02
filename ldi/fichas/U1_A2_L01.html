@@ -143,17 +143,21 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <p class="lead">Lección 1 de la Actividad 2 de la Unidad 1 del curso implementado, base de U1T2L1 en el curso nuevo.</p>
 </div></header>
 <div class="layout">
-<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#secuencia-del-curso-implementado">Secuencia del curso implementado</a></li><li><a href="#problema-y-contexto">Problema y contexto</a></li><li><a href="#cadena-de-ideas">Cadena de ideas</a></li><li><a href="#contraste-con-el-estándar-de-pye">Contraste con el estándar de PyE</a></li><li><a href="#errores-y-problemas">Errores y problemas</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#propuesta-de-remodelación">Propuesta de remodelación</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
 <main>
 <div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-componiendo-con-tablas-y-máquinas"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U1.html#U1T2L1"><i></i>Propuesta nueva · U1T2L1</a></div><div class="tablewrap"><table>
 <tbody>
 <tr>
 <td>Guion de Drive</td>
-<td><code>LDI_U1_A2_Clase 1: Composición de funciones</code></td>
+<td><code>LDI_U1_A2_Clase 1: Composición de funciones</code>; copia ajustada <code>Copia de LDI_U1_A2_Clase 1: Composición de funciones</code></td>
 </tr>
 <tr>
 <td>Objetivo declarado</td>
 <td>Componer funciones presentadas a través de tablas y máquinas, interpretando los resultados y procedimientos en problemas contextuales.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular una cantidad que depende de otra a través de una tercera, evaluando en cadena dos funciones dadas en tablas, como máquinas o por su expresión; reconocer que con tablas solo se puede componer cuando la salida de la primera función está entre las entradas de la segunda; anotar la cadena como composición; distinguir la composición de la suma de funciones; y reconocer que \(f \circ g\) y \(g \circ f\) pueden ser distintas.</td>
 </tr>
 <tr>
 <td>Veredicto</td>
@@ -161,7 +165,51 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tr>
 </tbody>
 </table></div>
-<h2 id="secuencia-del-curso-implementado">Secuencia del curso implementado</h2>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. Corresponde a U1T2L1 de la ruta nueva, "Componer con tablas y máquinas".</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante calcula una cantidad que depende de otra a través de una tercera. En el globo, para conocer la presión a los 25 minutos, lee la altura a los 25 minutos en una tabla (5000 m) y busca esa altura en la otra (540 mbar). Lo escribe como \(p(h(25)) = 540\) y lo explica en palabras: es la presión a la altura que tiene el globo a los 25 minutos.</p>
+<p>Reconoce la composición en cuatro registros:</p>
+<ul>
+<li><strong>Tablas:</strong> cruza dos tablas y llena la tabla de la compuesta.</li>
+<li><strong>Diagrama de flechas:</strong> 25 min → 5000 m → 540 mbar.</li>
+<li><strong>Máquinas:</strong> la salida de una máquina entra en la otra.</li>
+<li><strong>Expresiones:</strong> con \(f(x) = x^2\) y \(g(x) = 3x - 1\), escribe \((f \circ g)(x) = (3x - 1)^2\), y al revés, escribe \((3x - 1)^2\) como \(f(g(x))\).</li>
+</ul>
+<p>Lee \(p \circ h\) como "\(p\) compuesta con \(h\)" y sabe que la función escrita a la derecha, \(h\), es la que se aplica primero.</p>
+<p>Ya no comete estos errores:</p>
+<ul>
+<li><strong>Usar el valor más cercano de la tabla.</strong> A los 10 minutos el globo está a 2150 m, y esa altura no está en la tabla de presión. La presión a 2150 m existe, pero la función dada por la tabla la entrega solo en sus siete alturas. Para componer con tablas, la salida de la primera función tiene que estar entre las entradas de la segunda.</li>
+<li><strong>Confundir componer con sumar.</strong> Al componer, la salida de una función es la entrada de la otra. Al sumar, las dos funciones reciben la misma entrada: con \(f(x) = 2x\) y \(g(x) = x^3\), \((f \circ g)(x) = 2x^3\) y \(f(x) + g(x) = 2x + x^3\).</li>
+<li><strong>Suponer que el orden no importa.</strong> Con \(f(x) = x + 10\) y \(g(x) = x^2\), \((f \circ g)(x) = x^2 + 10\) y \((g \circ f)(x) = (x + 10)^2\).</li>
+</ul>
+<p>Sabe además que hay funciones que deshacen a otras: \(x + 10\) compuesta con \(x - 10\) devuelve \(x\).</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>El dominio de una composición dada por fórmulas: U1T2L2.</li>
+<li>Componer leyendo gráficos y ver las traslaciones como composiciones: U1T2L3.</li>
+<li>Estimar cuándo revienta el globo con un modelo para cada tabla: U1T2L4.</li>
+<li>La función inversa: Tema 3.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Una función es una máquina que entrega un único resultado para cada entrada. Se evalúa \(f(x) = x^2 + 1\) en \(-1\) y \(g(x) = \sqrt{x}\) en 4.</li>
+<li><strong>Contexto.</strong> Texto e imagen, sin video (decisión 5 del plan). Un globo de helio sube porque es menos denso que el aire; al subir, la presión externa baja, el globo se expande y revienta. Predecir cuándo revienta sirve para descartar los datos que el instrumento registra mientras cae. La caja dice que el globo soporta una presión externa mínima de 400 mbar, y los personajes tienen una tabla de presión según altura, con 701 mbar a 3000 m. Una sola pregunta de lectura: qué saben y qué les falta saber.</li>
+<li><strong>Construcción, notación.</strong> \(p(h)\) es la presión según la altura. "La presión es función de la altura" significa que a cada altura le corresponde un único valor de presión. Se evalúa \(p(500) = 954\) y se busca la altura con \(p(\ ) = 540\).</li>
+<li><strong>Construcción, la cadena.</strong> El globo se suelta desde un patio a 500 m sobre el nivel del mar, y llega la tabla de altura según tiempo. ¿Cuál es la presión a los 25 minutos? \(h(25) = 5000\) y \(p(5000) = 540\). El diagrama de flechas lo resume. Después, \(p(h(0)) = p(500) = 954\).</li>
+<li><strong>Construcción, obstáculo.</strong> ¿Cuál es la presión a los 10 minutos? Un personaje toma la altura más cercana, 2000 m, y responde 795 mbar. El otro observa que el globo está a 2150 m, más arriba, así que la presión es menor que 795. La presión a 2150 m existe, pero la tabla no la entrega. Una pregunta pide los tiempos de la tabla de altura en que se puede calcular la presión con las dos tablas: solo 0 y 25 minutos. Cierre: para componer con tablas, la salida de la primera función tiene que estar entre las entradas de la segunda. Calcular la presión a cualquier altura pide un modelo, y eso queda para U1T2L4.</li>
+<li><strong>Construcción, cápsula.</strong> La cadena es una función nueva, \(p \circ h\), con \((p \circ h)(t) = p(h(t))\). Se lee de izquierda a derecha y se evalúa de derecha a izquierda: primero \(h\), después \(p\).</li>
+<li><strong>Construcción, máquinas.</strong> Con \(f(x) = x^2\) y \(g(x) = 3x - 1\), las máquinas encadenadas dan \((f \circ g)(x) = (3x - 1)^2\). Una pregunta pide lo inverso: escribir \((3x - 1)^2\) como \(f(g(x))\) con esas dos funciones.</li>
+<li><strong>Construcción, composición y suma.</strong> Cápsula con las máquinas de la composición y de la suma, y el ejemplo \(f(x) = 2x\), \(g(x) = x^3\).</li>
+<li><strong>Construcción, el orden.</strong> Con las máquinas de \(f(x) = x + 10\) y \(g(x) = x^2\), el estudiante arma una máquina que entregue \(x^2 + 10\) y otra que entregue \((x + 10)^2\). Cierra con: en general, \(f \circ g\) y \(g \circ f\) son distintas.</li>
+<li><strong>Construcción, deshacer.</strong> Con \(f(x) = x + 10\), elegir \(h\) tal que \((f \circ h)(x) = x\). Una línea anuncia que las funciones que deshacen a otras son del Tema 3.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la composición, su lectura, la condición para componer tablas, el contraste con la suma y el orden.</li>
+<li><strong>Práctica.</strong> El auto: rendimiento según velocidad y costo de 100 km según rendimiento, con la segunda tabla en otro orden, para que la tabla de la compuesta no se llene copiando. Más el arrastre que asocia cada máquina compuesta con su resultado.</li>
+<li><strong>Ticket.</strong> El vendedor de autos: tabla de comisión según autos vendidos en el día y tabla de ventas por día. Completar la comisión de cada día y escribirla como \(C \circ V\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase lleva al estudiante paso a paso hasta \(p(h(25))\), define la composición, la representa con máquinas y la contrasta con la suma. Su secuencia calza casi entera con los componentes de PyE. Le falta un obstáculo: elige sin decirlo los dos tiempos en que las tablas se pueden cruzar, así que la condición para componer no aparece.</p>
+<h3 id="secuencia">Secuencia</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -180,13 +228,13 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tr>
 <tr>
 <td>Video introductorio (solo en el guion)</td>
-<td>Narración del globo meteorológico: principio de Arquímedes, por qué revienta y por qué interesa predecirlo</td>
+<td>Narración del globo: principio de Arquímedes, globos meteorológicos, por qué revienta y por qué interesa predecirlo</td>
 <td>—</td>
 <td>Contexto</td>
 </tr>
 <tr>
 <td>Presentando una situación</td>
-<td>Diálogo de Alejandra y Nicolás: el globo revienta a 400 mbar; tabla de presión según altura</td>
+<td>Diálogo de Alejandra y Nicolás; la caja con los 400 mbar; tabla de presión según altura</td>
 <td>—</td>
 <td>Contexto</td>
 </tr>
@@ -194,43 +242,43 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <td>Analizando la situación (1)</td>
 <td>Qué saben, qué falta, leer la tabla, notación \(p(h)\), evaluar \(p\), qué significa "es función de"</td>
 <td>6</td>
-<td>Construcción, hito 1</td>
+<td>Construcción</td>
 </tr>
 <tr>
 <td>Analizando la situación (2)</td>
-<td>Tabla de altura según tiempo; \(t(h)\) y \(h(t)\); evaluar; presión a los 25 min cruzando las dos tablas; \(p(h(0))\)</td>
+<td>Tabla de altura según tiempo; \(t(h)\) y \(h(t)\); evaluar; presión a los 25 min; \(p(h(0))\)</td>
 <td>5</td>
-<td>Construcción, hito 1</td>
+<td>Construcción</td>
 </tr>
 <tr>
-<td>Toma nota · Composición</td>
-<td>Define \(p \circ h\) y \((p \circ h)(t) = p(h(t))\); se lee de izquierda a derecha y se evalúa de derecha a izquierda</td>
+<td>Toma nota: composición</td>
+<td>\(p \circ h\) y \((p \circ h)(t) = p(h(t))\)</td>
 <td>—</td>
 <td>Cápsula</td>
 </tr>
 <tr>
-<td>Practica lo aprendido</td>
-<td>Rendimiento de un auto según velocidad y costo de 100 km según rendimiento; completar la tabla de la compuesta</td>
+<td>Practica lo aprendido (1)</td>
+<td>Rendimiento del auto y costo de 100 km; completar la tabla de la compuesta</td>
 <td>2</td>
-<td>Construcción, aplicación</td>
+<td>Práctica</td>
 </tr>
 <tr>
-<td>Toma nota · Máquinas</td>
-<td>\(f(x)=x^2\), \(g(x)=3x-1\): animación que encadena las máquinas hasta \(f \circ g\)</td>
+<td>Toma nota: máquinas</td>
+<td>\(f(x) = x^2\), \(g(x) = 3x - 1\) en cinco imágenes (en el guion, animación)</td>
 <td>—</td>
-<td>Cápsula, hito 2</td>
+<td>Cápsula</td>
 </tr>
 <tr>
-<td>Toma nota · Operaciones</td>
-<td>Composición frente a suma de funciones, con máquinas</td>
+<td>Toma nota: operaciones</td>
+<td>Composición frente a suma, con máquinas</td>
 <td>—</td>
-<td>Cápsula, hito 2</td>
+<td>Cápsula</td>
 </tr>
 <tr>
-<td>Practica lo aprendido</td>
-<td>Armar máquinas para \(x^2+10\) y \((x+10)^2\); el orden importa; \(h\) tal que \(f \circ h = x\); arrastrar resultados</td>
+<td>Practica lo aprendido (2)</td>
+<td>Armar máquinas para \(x^2 + 10\) y \((x + 10)^2\); el orden importa; \(h\) tal que \(f \circ h = x\); arrastrar resultados</td>
 <td>5</td>
-<td>Construcción, hito 2, y Práctica</td>
+<td>Construcción y Práctica</td>
 </tr>
 <tr>
 <td>¿Qué aprendimos?</td>
@@ -240,61 +288,49 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tr>
 <tr>
 <td>Ticket de salida</td>
-<td>Comisión de un vendedor según autos vendidos y ventas por día; completar la tabla compuesta e identificar \(C \circ V\)</td>
+<td>Comisión del vendedor; completar la tabla compuesta e identificar \(C \circ V\)</td>
 <td>2</td>
 <td>Ticket</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="problema-y-contexto">Problema y contexto</h2>
-<p>El globo meteorológico motiva bien la composición: la presión depende de la altura y la altura del tiempo, así que la presión en el tiempo es una cadena de dos funciones. La pregunta del relato es cuánto dura el vuelo hasta que el globo revienta.</p>
-<p><strong>La lección no responde esa pregunta.</strong> El globo revienta a 400 mbar y la tabla de presión llega solo a 540 mbar (5000 m), y la de altura se corta a los 25 minutos. El narrador dice que la situación se retoma durante la actividad. Con la decisión del equipo, eso está bien: el contexto motiva y la construcción puede seguir en lo matemático.</p>
-<p><strong>Las dos tablas casi no se pueden componer.</strong> Las alturas de la Tabla 2 (1520, 2150, 3130, 4320) no están en la Tabla 1, así que \(p(h(t))\) solo se calcula en \(t = 0\) y \(t = 25\). La lección lo resuelve eligiendo esos dos puntos, sin decirlo. Es una oportunidad: el hueco muestra que para componer la salida de \(h\) tiene que estar en el dominio de \(p\), que es la idea de la Lección 2.</p>
-<h2 id="cadena-de-ideas">Cadena de ideas</h2>
-<ol type="1">
-<li>Una función asigna a cada entrada un único valor, y se puede ver como una máquina.</li>
-<li>Cuando una cantidad depende de otra que a su vez depende de una tercera, se encadenan dos funciones.</li>
-<li>Para evaluar la cadena en una entrada, se evalúa la primera función y su resultado entra en la segunda: \(p(h(t))\).</li>
-<li>La cadena es una función nueva, \(p \circ h\), que se lee de izquierda a derecha y se evalúa de derecha a izquierda.</li>
-<li>Componer no es sumar: en la suma las dos funciones reciben la misma entrada.</li>
-<li>El orden importa: en general \(f \circ g \neq g \circ f\).</li>
-<li>Hay funciones que deshacen a otras: si \(f(x) = x + 10\) y \(h(x) = x - 10\), entonces \((f \circ h)(x) = x\). Anticipa la inversa (Actividad 3).</li>
-</ol>
-<h2 id="contraste-con-el-estándar-de-pye">Contraste con el estándar de PyE</h2>
+<h3 id="hallazgos">Hallazgos</h3>
 <ul>
-<li><strong>Secuencia.</strong> Calza casi entera con Activación, Contexto, Construcción en dos hitos (componer en contexto, componer expresiones con máquinas) y Ticket. Hay que separar una Práctica: hoy la práctica final mezcla tareas del hito 2 con aplicación.</li>
-<li><strong>Obstáculo.</strong> No hay. Las preguntas llevan de la mano hasta \(p(h(25))\) y no hay un camino fallido. Un candidato natural: intentar \(p(h(10))\) y no encontrar 2150 en la Tabla 1.</li>
-<li><strong>Preguntas de lectura.</strong> Las preguntas 1 a 3 del primer cuestionario (qué saben, qué falta, mínimos y máximos de la tabla) leen el contexto y no hacen avanzar la idea. Se pueden reducir a una.</li>
-<li><strong>Cápsulas.</strong> Las tres "Toma nota" son cápsulas razonables. La de composición está bien escrita.</li>
-<li><strong>Sistematización.</strong> Es un cuestionario de frases para completar; en PyE son diapositivas. El contenido sirve.</li>
-<li><strong>Diálogos.</strong> Solo entregan datos. Con el criterio de PyE, el diálogo puede sostener la duda de cómo cruzar las dos tablas.</li>
-<li><strong>Ticket.</strong> Bueno: pide la misma idea en otro contexto y la notación \(C \circ V\).</li>
+<li><strong>No hay obstáculo.</strong> De los seis tiempos de la tabla de altura, solo en 0 y 25 minutos la altura está en la tabla de presión (1520, 2150, 3130 y 4320 m no están). La clase pregunta justo por esos dos tiempos y no lo dice, así que nunca aparece la condición para componer tablas.</li>
+<li><strong>La notación \(t(h)\) adelanta la inversa.</strong> La clase pide qué denota \(t(h)\) y calcula \(t(2150) = 10\): es la función inversa de \(h\), presentada de paso, antes del Tema 3. Funciona solo porque la altura crece con el tiempo, y la clase no lo dice.</li>
+<li><strong>Preguntas de lectura que no avanzan la idea.</strong> Qué saben, qué falta, y los mínimos y máximos de la tabla leen el contexto. En "qué tareas les falta", la clave "asegurarse de llenar el globo con 20 litros de helio" es una condición del experimento, no una tarea; la otra clave, "averiguar a qué altura la presión es 400 mbar", no se puede hacer con la tabla, que llega a 540 mbar. Esa pregunta la responde U1T2L4.</li>
+<li><strong>La práctica del auto no compone de verdad.</strong> La tabla de costo lista los rendimientos en el mismo orden que la de rendimiento (18, 19, 16, 13), así que la tabla de la compuesta se llena copiando la fila del costo.</li>
+<li><strong>La Práctica (2) mezcla construcción y práctica.</strong> Las preguntas del orden y de la función que deshace a \(f\) construyen ideas nuevas.</li>
+<li><strong>Los diálogos solo entregan datos.</strong> Ninguno contrapone ideas. El cruce de las tablas es el lugar natural para uno.</li>
+<li><strong>La Sistematización es un cuestionario</strong> de dos huecos; en PyE son diapositivas.</li>
+<li><strong>El Ticket está bien elegido:</strong> la misma idea en otro contexto, con la notación \(C \circ V\).</li>
 </ul>
-<h2 id="errores-y-problemas">Errores y problemas</h2>
+<h3 id="errores">Errores</h3>
 <ul>
-<li><strong>Clave errónea en el guion:</strong> \(p(h(0)) = p(500) = 1030\). Es 954, porque \(p(500) = 954\). Moodle ya está corregido.</li>
-<li><strong>Clave discutible:</strong> en "qué tareas les falta", la alternativa "asegurarse de llenar el globo con 20 litros de helio" es correcta, pero es una condición del experimento y no una tarea de cálculo. La otra correcta (a qué altura la presión es 400 mbar) no se puede hacer con la tabla, que no llega a 400.</li>
-<li><strong>La práctica del auto no compone de verdad.</strong> La Tabla 2 lista los rendimientos en el mismo orden que la Tabla 1 (18, 19, 16, 13), así que la tabla de la compuesta se llena copiando la fila del costo en orden. Hay que desordenar la Tabla 2. Los datos son consistentes: el litro cuesta unos 750 pesos en las cuatro columnas.</li>
-<li><strong>Diferencias con Moodle:</strong> la segunda máquina pide \((x+10)^2\) en Moodle y \(x^2+20x+100\) en el guion; el video de la situación no quedó en Moodle; la tabla de la "Respuesta para el profesor" del guion es una retroalimentación en Moodle.</li>
-<li><strong>Notación:</strong> el guion usa decimales y miles sin espacio (5000) y <code>$...$</code>; en el estándar van () y 5 000.</li>
+<li><strong>Clave errónea en el guion.</strong> \(p(h(0)) = p(500) = 1030\). Es 954, porque \(p(500) = 954\). La copia ajustada y Moodle ya lo corrigen.</li>
+<li><strong>Dato de la tabla de presión.</strong> A 3000 m dice 657 mbar. El valor de la atmósfera estándar es unos 701 mbar, y con 701 la presión baja cerca de un 12 % cada 1000 m en toda la tabla (factores 0.88 entre 2000 y 3000 m y entre 3000 y 4000 m; con 657, 0.83 y 0.94). La ruta nueva ya usa 701.</li>
+<li><strong>La caja invierte el dato.</strong> La imagen de Moodle dice "Presión atmosférica máxima soportada: 400 mbar". El globo revienta cuando la presión externa baja a 400 mbar, así que 400 mbar es la presión mínima que soporta. La copia ajustada pide "presión externa mínima soportada", y la imagen de Moodle no se cambió.</li>
+<li><strong>Ticket, descripción de \(C\).</strong> "Si \(C\) es la comisión obtenida por auto vendido" describe una comisión por unidad, y la tabla da 250 mil pesos por 2 autos y 450 mil por 3. \(C\) es la comisión del día según la cantidad de autos vendidos ese día. La misma frase es el distractor del primer hueco.</li>
+<li><strong>Guion y Moodle.</strong> En el guion original, la retroalimentación del cálculo a los 25 minutos llama "primera tabla" a la de altura según tiempo, que es la Tabla 2; Moodle lo corrige. La segunda máquina pide \(x^2 + 20x + 100\) en el guion original y \((x + 10)^2\) en la copia ajustada y en Moodle. La Toma nota de composición era un video en el guion; en la copia ajustada y en Moodle es texto. La de máquinas era una animación y en Moodle son cinco imágenes.</li>
+<li><strong>Precio del combustible.</strong> La tabla de costo implica unos 750 pesos por litro en las cuatro columnas (verificado: 750.1 a 750.6). Los datos son consistentes, pero el precio es antiguo: conviene actualizarlo.</li>
+<li><strong>Redacción.</strong> "la semana previa navidad" en Moodle (es "previa a Navidad"); "3ro medio"; mezcla de "Complete" y "Completa"; LaTeX roto en el guion (<code>$\bf ***p$***</code>).</li>
+<li>Se verificaron las demás claves y están correctas: el Recordemos, la lectura de la tabla, \(p(500)\), \(p(2000)\), \(h(15)\), \(p(h(25))\), la tabla del auto (4170, 3950, 4690, 5770), el orden de las máquinas y la comisión de cada día (0, 250, 100, 100, 0, 450, 0). El arrastre de la Práctica (2) no trae su clave en el respaldo.</li>
 </ul>
 <h2 id="recursos">Recursos</h2>
 <ul>
-<li>Personajes Alejandra y Nicolás, con avatares en el servidor viejo (<code>static.sumaysigue.uchile.cl/LiceoDigital/img/p1.png</code>, <code>p2.png</code>).</li>
-<li>Diagrama que cruza las dos tablas; máquinas de \(f\) y \(g\) con estilo propio; animación de cinco etapas de \(f \circ g\); máquinas de composición y de suma; tres arrastrables (<code>ddimageortext</code>). Están en Moodle y en <code>LDI_U1_Imágenes y Geogebras</code> de Drive. El estilo de las máquinas se puede conservar si se redibujan en la paleta MatCon.</li>
+<li><strong>Imágenes en Moodle:</strong> la caja del globo (<code>27aeff773d0a</code>, con el texto corregido), los personajes con el globo (<code>6f74f13ad67f</code>), el diagrama 25 min → 5000 m → 540 mbar (<code>464d0bdc447a</code>), las máquinas de \(g\) y \(f\) (<code>59d36272cacb</code>, <code>bc799df50155</code>), las cinco etapas de \(f \circ g\) (<code>fce4d839d220</code> a <code>59f80030dfd7</code>), composición y suma (<code>530e7fdb6dae</code>, <code>0597cedd1a69</code>) y las máquinas de \(x + 10\) y \(x^2\) (<code>59139edac595</code>, <code>e69808b17514</code>). Se reutilizan, redibujadas en la paleta MatCon. También están en <code>LDI_U1_Imágenes y Geogebras</code> de Drive.</li>
+<li><strong>Arrastrables</strong> (<code>ddimageortext</code>): armar las dos máquinas y asociar cada máquina compuesta con su resultado. Se conservan.</li>
+<li><strong>Video de contexto.</strong> Contaba que un globo de helio sube por el principio de Arquímedes, que los globos meteorológicos llevan instrumentos, que el globo se expande al bajar la presión hasta reventar, y que predecir ese momento sirve para descartar los datos de la caída. Pasa al Contexto como texto e imagen (decisión 5 del plan).</li>
+<li><strong>Personajes:</strong> Alejandra y Nicolás, con avatares en el servidor antiguo (<code>static.sumaysigue.uchile.cl/LiceoDigital/img/p1.png</code>, <code>p2.png</code>). Los personajes se deciden en la producción.</li>
 </ul>
-<h2 id="propuesta-de-remodelación">Propuesta de remodelación</h2>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
 <ul>
-<li><strong>Se conserva:</strong> el globo como contexto; el cruce de las dos tablas hasta \(p(h(25))\); la cápsula de composición; las máquinas como representación; el contraste con la suma; el ticket del vendedor.</li>
-<li><strong>Se quita:</strong> las preguntas de lectura del contexto (mínimos y máximos, qué saben, qué falta), salvo una; el video narrado, porque el curso no usa videos de contexto; lo que cuenta (por qué revienta el globo y por qué interesa predecirlo) pasa a un Contexto breve en texto e imagen.</li>
-<li><strong>Se agrega:</strong> un intento fallido con \(p(h(10))\), que deja planteado que la salida de una función tiene que ser entrada válida de la otra (sin resolverlo, para la Lección 2); una Práctica separada; una Sistematización en diapositivas.</li>
-<li><strong>Se corrige:</strong> la clave de \(p(h(0))\); el orden de la Tabla 2 del auto; la notación.</li>
+<li><strong>Se conserva:</strong> el globo con sus dos tablas, con 701 mbar a 3000 m; el cruce de las tablas hasta \(p(h(25))\) y \(p(h(0))\); el diagrama de flechas; la Toma nota de composición; las máquinas y su contraste con la suma; las dos máquinas del orden; la pregunta de \(f \circ h = x\); la práctica del auto, con la segunda tabla desordenada; el Ticket, con \(C\) bien descrito.</li>
+<li><strong>Sale:</strong> el video de contexto; las preguntas de mínimos y máximos de la tabla y de "qué tareas les falta"; la notación \(t(h)\) y \(t(2150)\); la Sistematización como cuestionario.</li>
 </ul>
 <h2 id="para-decidir">Para decidir</h2>
 <ul>
-<li>Si la pregunta de \(f \circ h = x\) se queda aquí o pasa a la actividad de la inversa.</li>
-<li>Si los personajes Alejandra y Nicolás siguen en el curso nuevo (decisión 19).</li>
-<li>Si la pregunta del vuelo del globo se cierra en alguna lección de la Actividad 2; hay que verificarlo al leer la L2 y la L3.</li>
+<li><strong>\(t(h)\).</strong> Sale de esta clase porque adelanta la inversa. Queda por decidir si U1T3L1 la recupera como ejemplo: la tabla de altura según tiempo se puede leer al revés porque la altura crece siempre.</li>
 </ul>
 
 </main>

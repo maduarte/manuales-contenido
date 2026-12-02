@@ -1,0 +1,337 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U1 A2 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U1 A2 L2 · Componiendo funciones</h1>
+<p class="lead">Lección 2 de la Actividad 2 de la Unidad 1 del curso implementado, base de U1T2L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-componiendo-funciones"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U1.html#U1T2L2"><i></i>Propuesta nueva · U1T2L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U1_A2_Clase 2: Composicion</code>; copia ajustada <code>Copia de LDI_U1_A2_Clase 2: Composicion</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Comprender cómo el dominio de una composición depende de las funciones que se componen, y componer funciones que se presentan como diagramas sagitales y como expresiones algebraicas.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Determinar para qué valores de \(x\) se puede calcular \(f \circ g\), comprobando que \(x\) esté en el dominio de \(g\) y que \(g(x)\) quede en el dominio de \(f\), antes de simplificar la expresión; y escribir la expresión de composiciones de funciones conocidas.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de precisión: la condición para componer, que la L1 vio con tablas, se escribe con dominios. Corresponde a U1T2L2 de la ruta nueva, "Dominio de una composición".</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante lee en un diagrama sagital el dominio, el codominio, la imagen de un elemento y el recorrido de una función, y distingue el codominio del recorrido.</p>
+<p>Sabe que \(f \circ g\) se puede calcular en \(x\) solo si se cumplen dos condiciones:</p>
+<ol type="1">
+<li>\(x\) está en el dominio de \(g\).</li>
+<li>\(g(x)\) está en el dominio de \(f\).</li>
+</ol>
+<p>Lo aplica en tres registros:</p>
+<ul>
+<li><strong>Diagramas sagitales:</strong> con el diagrama de la clase, \(g(5) = 5\) y 5 no está en el dominio de \(f\), así que \((f \circ g)(5)\) no existe. \(\operatorname{Dom}(f \circ g) = \{1, 2, 3, 4\}\) y \(\operatorname{Rec}(f \circ g) = \{\tfrac{1}{2}, \sqrt{2}\}\).</li>
+<li><strong>Tablas:</strong> en el globo de la L1, el dominio de \(p\) son las siete alturas registradas, y por eso \(p \circ h\) se calcula solo en 0 y 25 minutos.</li>
+<li><strong>Expresiones:</strong> determina el dominio natural con tres restricciones (raíz de índice par, denominador distinto de 0, argumento positivo del logaritmo) y lo restringe cuando la variable representa algo acotado, como una fracción de un total.</li>
+</ul>
+<p>Sabe que el dominio de una composición puede ser más chico que el de la función que se aplica primero. Con \(f(x) = \sqrt{x}\) y \(g(x) = x - 3\), \(g\) se calcula en todos los reales y \(f \circ g\) solo para \(x \ge 3\).</p>
+<p>Ya no lee el dominio en la expresión simplificada. Con \(f(x) = \sqrt{x + 1}\) y \(g(x) = x^2 - 1\):</p>
+<ul>
+<li>\((g \circ f)(x) = (\sqrt{x + 1})^2 - 1\) se simplifica a \(x\), pero solo se calcula para \(x \ge -1\), porque \(f\) no existe en \(-5\).</li>
+<li>\((f \circ g)(x) = \sqrt{x^2}\) se calcula en todos los reales y vale \(\lvert x \rvert\), no \(x\).</li>
+</ul>
+<p>Sabe que al componer dos funciones afines \(f(x) = ax + b\) y \(g(x) = cx + d\) se obtiene una función afín de pendiente \(ac\) en los dos órdenes, con términos constantes \(ad + b\) y \(cb + d\), que en general son distintos. Las dos composiciones coinciden cuando \(ad + b = cb + d\): por ejemplo, dos traslaciones \(x + b\) y \(x + d\).</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Leer dominio y recorrido en un gráfico: U1T2L3.</li>
+<li>Restringir el dominio para que una función tenga inversa: U1T3L3.</li>
+<li>El logaritmo como inversa de la exponencial, que explica por qué su argumento tiene que ser positivo: U1T3L2.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> La composición con máquinas de la L1, y \(f(x) = 3x + 5\), \(g(x) = 1 - x\): \(f(g(x)) = 8 - 3x\) y \(g(f(x)) = -4 - 3x\).</li>
+<li><strong>Sin Contexto nuevo.</strong> La clase trabaja con diagramas y expresiones (decisión 2 del plan), y retoma el globo de la L1 en el paso 4.</li>
+<li><strong>Construcción, diagrama sagital.</strong> Cápsula: una función asigna a cada elemento del dominio un único elemento del codominio. En el diagrama se leen el dominio, el codominio, la imagen de un elemento y el recorrido; un elemento del codominio puede ser imagen de uno, de varios o de ninguno.</li>
+<li><strong>Construcción, componer en diagramas.</strong> Con el diagrama de \(g\) y \(f\), el estudiante completa la tabla de \(x\), \(g(x)\) y \(f(g(x))\), y encuentra que en 5 y 6 la composición no existe. Responde el dominio y el recorrido de \(f \circ g\). Una pregunta vuelve al globo: ¿por qué \(p(h(10))\) no se pudo calcular? Porque 2150 no está en el dominio de \(p\).</li>
+<li><strong>Construcción, cápsula.</strong> Las dos condiciones para calcular \(f \circ g\) en \(x\), con el diagrama general de dominios. El codominio de \(f \circ g\) es el de \(f\).</li>
+<li><strong>Construcción, dominio natural.</strong> Cápsula: el dominio natural es el conjunto de reales donde la fórmula se puede calcular, con sus tres restricciones; el contexto puede restringirlo más. Ejemplo resuelto: \(\sqrt{2x + 1}\) se calcula para \(x \ge -\frac{1}{2}\).</li>
+<li><strong>Construcción, el dominio se achica.</strong> \(f(x) = \sqrt{x}\) y \(g(x) = x - 3\): el dominio de \(f \circ g\) es \([3, \infty[\), más chico que el de \(g\).</li>
+<li><strong>Construcción, obstáculo.</strong> Con \(f(x) = \sqrt{x + 1}\) y \(g(x) = x^2 - 1\), un personaje simplifica \((g \circ f)(x)\) a \(x\) y concluye que el dominio son todos los reales. El otro evalúa en \(x = -5\): \(f(-5)\) no existe, así que \((g \circ f)(-5)\) tampoco. El dominio se decide con las dos condiciones antes de simplificar. Se cierra con \(f \circ g\): \(\sqrt{x^2}\) existe en todos los reales y vale \(\lvert x \rvert\).</li>
+<li><strong>Construcción, funciones afines.</strong> Con \(h(x) = 3x - 1\) y \(g(x) = -\frac{1}{2}x + 5\): \((h \circ g)(x) = -\frac{3}{2}x + 14\) y \((g \circ h)(x) = -\frac{3}{2}x + \frac{11}{2}\). Misma pendiente, distinto término constante. Después, el caso general y la condición \(ad + b = cb + d\), con las traslaciones como ejemplo de dos funciones que conmutan.</li>
+<li><strong>Sistematización.</strong> Diapositivas con las partes de una función, las dos condiciones, el dominio natural y sus restricciones, y la advertencia de no leer el dominio en la expresión simplificada.</li>
+<li><strong>Práctica.</strong> Dominio natural de \(\sqrt{5 - t}\), \(\log(y^2 - 9)\) y \(\frac{1}{4w - 12}\). Con \(f(x) = \frac{1}{x}\), \(g(x) = \frac{1}{3x + 2}\) y \(h(x) = \sqrt{x}\): los dominios, \(f \circ f\) y su dominio, y las composiciones \(f \circ g\), \(h \circ (f \circ g)\) y \(h \circ (g \circ f)\) con sus dominios.</li>
+<li><strong>Ticket.</strong> El dominio natural de \(\log(1 - x)\), y el dominio de \(f \circ g\) con \(f(x) = \frac{1}{x}\) y \(g(x) = \sqrt{x + 5}\): \(]-5, \infty[\), porque \(g(-5) = 0\) no está en el dominio de \(f\). El segundo pide las dos condiciones a la vez.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase recorre los diagramas sagitales, el dominio de la composición en un diagrama, el dominio natural y las funciones afines, y su Ticket mide bien las dos condiciones. Pero en las expresiones nunca pone a prueba la segunda condición: la retroalimentación del ejercicio de \(\sqrt{x + 1}\) y \(x^2 - 1\) deja \((\sqrt{x + 1})^2 - 1\) sin simplificar y pierde el único caso donde la expresión simplificada engaña. La Práctica tiene claves erróneas y varias preguntas que no se corrigen solas.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Máquinas de la composición; \(f(g(x))\) y \(g(f(x))\) con \(f(x) = 3x + 5\), \(g(x) = 1 - x\)</td>
+<td>1 (más una de prueba)</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Toma nota: diagramas sagitales (video y texto)</td>
+<td>Función, dominio, codominio, imagen, recorrido</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Tabla de \(g(x)\) y \(f(g(x))\) en un diagrama; dominio, recorrido y codominio de \(f \circ g\); cápsula del dominio de la composición</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: dominio natural (video y texto)</td>
+<td>Dominio natural; restricción por contexto</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Ejemplo \(\sqrt{2x + 1}\); dominios de \(f\), \(g\), \(f \circ g\) y \(g \circ f\) con \(\sqrt{x + 1}\) y \(x^2 - 1\)</td>
+<td>1</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: dominio natural de algunas funciones (video y texto)</td>
+<td>Raíz par, denominador, logaritmo</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Tres dominios naturales; con \(\frac{1}{x}\), \(\frac{1}{3x + 2}\) y \(\sqrt{x}\): dominios, \(f \circ f\), tres composiciones</td>
+<td>5</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Composición de dos funciones afines; caso general; cuándo \(f \circ g = g \circ f\)</td>
+<td>7</td>
+<td>Construcción y Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables sobre dominio natural y codominio</td>
+<td>6 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Dominio de \(\log(1 - x)\) y de \(f \circ g\)</td>
+<td>2 huecos</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> El error real de la clase es leer el dominio en la expresión simplificada, y el ejercicio que lo provoca (\(g \circ f\) con \(\sqrt{x + 1}\) y \(x^2 - 1\), que se simplifica a \(x\)) se resuelve sin simplificar.</li>
+<li><strong>La segunda condición solo se ve en el diagrama.</strong> En las expresiones, casi todas las composiciones fallan por la primera condición o se resuelven mirando la fórmula final.</li>
+<li><strong>El codominio de \(f \circ g\) se pregunta antes de definirlo.</strong> "¿Cuál debería ser el codominio de \(f \circ g\)?" pide una convención que la cápsula enuncia después.</li>
+<li><strong>La cápsula y la imagen nombran distinto las funciones.</strong> La cápsula dice \(f: X \to Y\) y \(g: Z \to W\); el diagrama de la Práctica y la imagen general usan \(g: X \to Y\) y \(f: Z \to W\), que es lo que hace correcta la frase "el codominio de \(f \circ g\) es el de \(f\)". La imagen general escribe \(\operatorname{Im}(f \circ g)\) y el texto, \(\operatorname{Rec}\).</li>
+<li><strong>La definición de función omite "único":</strong> "a cada elemento del conjunto X le asigna un elemento".</li>
+<li><strong>Léxico.</strong> Llama "lineales" a las funciones \(ax + b\); el Tema 1 de la ruta nueva las llama afines.</li>
+<li><strong>La Práctica no se corrige sola.</strong> Cuatro de sus doce preguntas son de desarrollo, con archivo o cuadro de texto, y la de los tres dominios naturales no tiene retroalimentación en Moodle. Dos de las de completar (\((h \circ g)(x)\) y \((g \circ h)(x)\)) aceptan solo el código LaTeX <code>$-\frac{3}{2}x +14$</code>, que nadie escribe. La pregunta del dominio de dos funciones afines es trivial.</li>
+<li><strong>La pregunta de cuándo \(f \circ g = g \circ f\) queda abierta.</strong> La retroalimentación llega a \(ad + b = cb + d\) y no dice qué funciones lo cumplen.</li>
+<li><strong>El logaritmo se usa antes de U1T3L2,</strong> que lo presenta como inversa de la exponencial. El estudiante lo conoce de 2° medio.</li>
+<li><strong>Videos.</strong> Las tres Toma nota y una retroalimentación se apoyan en videos, con el texto debajo.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Retroalimentación de las tres composiciones (Moodle).</strong> El enunciado usa \(g(x) = \frac{1}{3x + 2}\) y la retroalimentación calcula con \(g(x) = 3x + 2\), la del guion original:
+<ul>
+<li>\((f \circ g)(x) = 3x + 2\) para \(x \neq -\frac{2}{3}\). La retroalimentación dice \(\frac{1}{3x + 2}\).</li>
+<li>\((h \circ (f \circ g))(x) = \sqrt{3x + 2}\), con dominio \(]-\frac{2}{3}, \infty[\). La retroalimentación llega al mismo dominio por otra función.</li>
+<li>\((h \circ (g \circ f))(x) = \sqrt{\frac{x}{2x + 3}}\), con dominio \(]-\infty, -\frac{3}{2}[ \cup ]0, \infty[\). La retroalimentación da \(]-\infty, -\frac{2}{3}] \cup ]0, \infty[\), que tampoco es correcto para su propia función \(\sqrt{\frac{3}{x} + 2}\): su desarrollo llega a \(x \le -\frac{3}{2}\) y el intervalo final escribe \(-\frac{2}{3}\).</li>
+</ul></li>
+<li><strong>Guion: dominio de \(g(x) = 3x + 2\).</strong> La clave da \(]-\infty, -\frac{2}{3}[ \cup ]-\frac{2}{3}, \infty[\); es \(\mathbb{R}\). Moodle lo resolvió cambiando \(g\) a \(\frac{1}{3x + 2}\).</li>
+<li><strong>Guion: términos constantes de las composiciones afines.</strong> La clave dice "iguales"; son 14 y \(\frac{11}{2}\). Moodle tiene "distintos".</li>
+<li><strong>Retroalimentación de los tres dominios naturales (guion y copia ajustada; Moodle no tiene retroalimentación).</strong> \(\sqrt{5 - t}\) se resuelve con \(5 - t &gt; 0\) y da \(]-\infty, 5[\); es \(]-\infty, 5]\). El guion original factoriza \(y^2 - 9 = (y - 9)(y + 9)\) y divide por 12 donde es por 4; la copia ajustada lo corrige. Los dominios correctos son \(]-\infty, -3[ \cup ]3, \infty[\) y \(\mathbb{R} - \{3\}\).</li>
+<li><strong>Recordemos.</strong> La copia ajustada da \(g(f(x)) = -4 - 2x\); es \(-4 - 3x\). Moodle tiene una segunda pregunta con el texto "Holapianola", que quedó de una prueba.</li>
+<li><strong>Notación de intervalos.</strong> La retroalimentación del Aprendamos juntos escribe \([-\infty, \infty[\) para los reales. En la Toma nota de algunas funciones, el ejemplo de \(g\) termina en "\(\operatorname{Dom}(f)\)".</li>
+<li><strong>Decimales con coma dentro de conjuntos.</strong> \(\{\frac{1}{2}, \sqrt{2}, 1,5, 3,14\}\), en las alternativas y en el diagrama, se lee como un conjunto de seis elementos. Con punto decimal: \(\{\frac{1}{2}, \sqrt{2}, 1.5, 3.14\}\).</li>
+<li><strong>Redacción.</strong> "del conjunto del conjunto Y"; "imágen"; "Práctica lo aprendido" en el guion; LaTeX roto en la cápsula de notación (`de \\(f)`); el Ticket del guion escribe \(\log 1 - x\) sin paréntesis (Moodle lo corrige).</li>
+<li>Se verificaron con código y están correctas las claves del diagrama, de dominio y recorrido de \(f \circ g\), del arrastre de dominios, de \(f \circ f\), de las composiciones afines, del Aprendamos juntos, de la Sistematización y del Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el diagrama sagital con sus siete variantes destacadas (<code>6821c5ccc1c8</code>, <code>6ab58a8b7e02</code>, <code>ddcb2d87f58b</code>, <code>8d7db99b1200</code>, <code>270b647dbe7a</code>, <code>25bba67094d3</code>, <code>243380aa6e96</code>, <code>95041340d218</code>); el diagrama de \(g\) y \(f\) de la Práctica (<code>dbb71f6a6179</code>); el diagrama general del dominio de una composición (<code>a5d21f2fa1f5</code>). Se reutilizan, redibujados en la paleta MatCon, con punto decimal, con \(\operatorname{Rec}\) en vez de \(\operatorname{Im}\) y con los nombres de las funciones iguales a los de la cápsula.</li>
+<li><strong>Videos de contenido:</strong> diagramas sagitales, dominio natural, el ejemplo de \(\sqrt{2x + 1}\) y el dominio natural de algunas funciones. Su texto ya está en Moodle y pasa a las cápsulas; los videos no se reutilizan, por la misma razón de la decisión 5 del plan.</li>
+<li><strong>Arrastrable</strong> de dominios (<code>ddwtos</code>), con cinco etiquetas. Se conserva.</li>
+<li>No hay personajes ni GeoGebra.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la cápsula de diagramas sagitales, con "único"; la Práctica del diagrama de \(g\) y \(f\); la cápsula del dominio de la composición; la cápsula de dominio natural y la de sus restricciones; el ejemplo de \(\sqrt{2x + 1}\); el ejercicio de \(\sqrt{x + 1}\) y \(x^2 - 1\), convertido en obstáculo; las composiciones afines y su caso general; la Práctica de \(\frac{1}{x}\), \(\frac{1}{3x + 2}\) y \(\sqrt{x}\), con las claves corregidas; el Ticket.</li>
+<li><strong>Sale:</strong> la pregunta "Holapianola"; los videos; la pregunta del dominio de dos funciones afines; la validación de respuestas como código LaTeX; las entregas de archivos (decisión 17).</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El obstáculo de la expresión simplificada no está en la ruta.</strong> La secuencia de U1T2L2 llega a "el dominio de \(f \circ g\) puede ser más chico que el de \(g\)" con \(\sqrt{x - 3}\). Esta ficha agrega el caso de \(\sqrt{x + 1}\) y \(x^2 - 1\) como obstáculo. Si se acepta, habría que sumarlo a la secuencia de ideas de la ruta.</li>
+<li><strong>El logaritmo antes de U1T3L2.</strong> La ruta lo incluye entre las restricciones del dominio natural. Se puede conservar, apoyado en 2° medio, o dejar la restricción del logaritmo para U1T3L2.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

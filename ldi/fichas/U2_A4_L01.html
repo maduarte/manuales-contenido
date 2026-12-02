@@ -1,0 +1,297 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A4 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A4 L1 · Continuidad: una primera aproximación intuitiva</h1>
+<p class="lead">Lección 1 de la Actividad 4 de la Unidad 2 del curso implementado, base de U2T4L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-continuidad-una-primera-aproximación-intuitiva"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T4L1"><i></i>Propuesta nueva · U2T4L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A4_Lección1_Continuidad_intuición</code>. La cuenta del agua viene de <code>LDI_U1_A1_Clase 4_Analizando funciones con GeoGebra</code>, leída en Moodle</td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Reconocer la noción de continuidad de funciones en el contexto de modelos de fenómenos sencillos, asociándose con el trazo sin interrupciones de su gráfico.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Reconocer en gráficos y en situaciones si una cantidad cambia con saltos o sin ellos, interpretar cada salto en la situación, describirlo con límites laterales distintos, y comprobar en una función por tramos si las fórmulas de los tramos dan el mismo valor donde cambian.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. La clase nombra la propiedad de no tener saltos y la describe con los límites laterales del Tema 3; la definición con el límite es de la L2.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li><strong>Decide si una cantidad puede saltar.</strong> La distancia de un avión a su destino no salta: entre dos instantes cercanos el avión avanza poco, así que la distancia cambia poco. La tarifa de un estacionamiento por bloques de 10 minutos sí salta.</li>
+<li><strong>Interpreta cada salto en la situación.</strong> En el estacionamiento, cada salto es el paso de un bloque de 10 minutos al siguiente, y sube 200 pesos. En la caída del sistema eléctrico, el salto es el corte: el consumo pasa de unos 13 152 MW a unos 1200 MW.</li>
+<li><strong>Describe un salto con límites laterales distintos.</strong> En el estacionamiento, cuando \(t\) tiende a 10 por la izquierda el precio es 300, y por la derecha es 500. En el corte, \(\lim_{t \to 7{:}05^-} D(t) = 13\,152\) y \(\lim_{t \to 7{:}05^+} D(t) = 1200\).</li>
+<li><strong>Comprueba si una función por tramos salta donde cambia de fórmula</strong>, evaluando las dos fórmulas en ese número. La cuenta del agua cobra $868 por metro cúbico hasta los 40 m³ y $1573 por cada metro cúbico que pasa de 40; las dos fórmulas dan $35 388 en 40, así que la cuenta no salta. Lo que cambia en 40 es cuánto sube la cuenta por cada metro cúbico, no el total.</li>
+<li><strong>Usa la primera noción con cuidado:</strong> una función definida en todo un intervalo, sin saltos ni asíntotas verticales en él, se dibuja sin levantar el lápiz. Sabe que esa frase habla de funciones: una curva con un trazo vertical se dibuja sin levantar el lápiz y no es el gráfico de una función.</li>
+</ul>
+<p>Ya no comete dos errores: creer que toda función por tramos tiene saltos, y creer que todo trazo sin levantar el lápiz es el gráfico de una función.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La definición de continuidad en un número con el límite, y que la continuidad se pregunta solo en números del dominio (\(\frac{1}{x}\) no es discontinua en 0): A4 L2, U2T4L2 de la ruta nueva.</li>
+<li>La continuidad en un intervalo y las funciones conocidas que son continuas: A4 L2.</li>
+<li>Asegurar que una ecuación tiene solución: A4 L3, U2T4L3.</li>
+<li>Ajustar un parámetro para que una tarifa por tramos no salte: U2T4L4 (práctica nueva).</li>
+<li>Qué es una función por tramos, la notación del punto lleno y del punto vacío, y los límites laterales: U2T3L2 de la ruta nueva. Esta clase los usa.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se recuperan de U2T3L2 la función por tramos, el punto lleno y el punto vacío, y los límites laterales, con un gráfico con un salto: el estudiante lee los dos límites laterales y el valor de la función en el número del salto.</li>
+<li><strong>Contexto.</strong> El vuelo sin escalas entre Seúl y Buenos Aires: 19 483 km en 20 horas y 19 minutos. La capitana sigue la distancia \(d\) del avión a su destino. De tres gráficos, el estudiante elige el que puede modelar \(d(t)\) y descarta los otros dos con la situación: el de asíntota vertical en 0 diría que al despegar la distancia es infinita; el del salto en \(t = 10\) diría que el avión se teletransporta. Se cierra con la razón: entre dos instantes cercanos el avión avanza poco.</li>
+<li><strong>Construcción, saltos con significado.</strong> El letrero del estacionamiento (300 pesos hasta los 9 minutos y 59 segundos, 500 hasta los 19 minutos y 59 segundos, 700 hasta los 29 minutos y 59 segundos, 200 cada 10 minutos adicionales, 6300 desde 5 horas). Cinco afirmaciones de verdadero o falso sobre precios, elegir entre el gráfico escalonado y uno sin saltos, y una pregunta sobre qué representa cada salto. Los límites laterales en \(t = 10\) son 300 y 500, y el precio en 10 es 500.</li>
+<li><strong>Construcción, obstáculo.</strong> Un diálogo: un personaje dice que la cuenta del agua salta en 40 m³, como el estacionamiento, porque desde ahí cambia el precio. El otro arma una tabla cerca de 40: 34 520 pesos en 39 m³, 35 301.2 en 39.9, 35 388 en 40, 35 545.3 en 40.1 y 36 961 en 41. Las dos fórmulas, \(668 + 868x\) y \(35\,388 + 1573(x - 40)\), dan 35 388 en 40. Se contrasta con el estacionamiento: allá cambia el total; acá cambia cuánto sube el total por cada metro cúbico. El gráfico de la cuenta tiene una punta en 40, no un salto.</li>
+<li><strong>Construcción, el día que se cayó el sistema.</strong> El gráfico del consumo eléctrico del 16 de junio de 2019 en Argentina, con un trazo vertical en el corte. Primero, dos preguntas: si la curva se traza sin levantar el lápiz (sí) y si es el gráfico de una función (no, porque a las 7:05 tendría muchos valores). Después se fija \(D(7{:}05) = 1200\), se leen los dos límites laterales y se interpreta: en el modelo el corte es instantáneo; en la realidad tomó un tiempo que la escala del gráfico no muestra.</li>
+<li><strong>Construcción, la noción.</strong> Una cápsula: una función tiene un salto en un número cuando sus límites laterales en ese número son números distintos; una función definida en todo un intervalo, sin saltos ni asíntotas verticales en él, se dibuja sin levantar el lápiz. Cerca de un número donde no hay salto, cuando \(x\) cambia poco, \(f(x)\) cambia poco. Esa frase la precisa la L2.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la noción, el salto descrito con límites laterales, el ejemplo de la cuenta del agua y la advertencia sobre el trazo vertical.</li>
+<li><strong>Práctica.</strong> Una tarifa de datos móviles por tramos (350 pesos por giga hasta 15 gigas, 550 por cada giga adicional): comprobar que no salta en 15, donde las dos fórmulas dan 5250. Una tarifa con un cargo fijo que aparece al pasar de un límite, que sí salta. Interpretar un salto en una situación nueva.</li>
+<li><strong>Ticket.</strong> Los cuatro gráficos actuales, con dos preguntas: marcar todos los gráficos sin saltos, y escribir los límites laterales en el salto de \(k\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase reúne buenas situaciones y llega a describir un salto con límites laterales distintos. Le faltan un obstáculo trabajado y una noción que no choque con la L2: llama discontinuidad a toda interrupción del gráfico, incluidas las asíntotas, y la L2 dice que \(\frac{1}{x}\) es continua en su dominio.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Frases sobre modelos matemáticos; test de la recta vertical en cuatro gráficos; la cuenta del agua con 700, 800 y 1500 pesos</td>
+<td>3</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación</td>
+<td>Un gráfico sin salto y uno con salto; el vuelo Seúl y Buenos Aires: elegir el gráfico, rechazar la asíntota y el salto; cápsula "sin levantar el lápiz"</td>
+<td>4</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1)</td>
+<td>Plan de datos Mandalorian: asíntota o salto, armar la función con tarjetas, elegir el gráfico, cápsula. Estacionamiento: verdadero o falso, punto lleno y vacío, dibujar y subir una foto, elegir el gráfico, ubicar saltos, interpretarlos, decidir si es continua, cápsula de discontinuidad</td>
+<td>9</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2)</td>
+<td>Caída del sistema eléctrico: trazar sin levantar el lápiz, la curva no es función, fijar \(D(7{:}05)\), límites laterales, interpretar</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Tabla de cuatro filas sobre cuatro gráficos</td>
+<td>4 huecos</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La noción choca con la L2.</strong> La cápsula del vuelo dice que el gráfico "no puede presentar ni asíntotas, ni saltos" para ser continuo, y la Sistematización dice que a las interrupciones del gráfico se les llama discontinuidades. Con eso, \(\frac{1}{x}\) sería discontinua en 0, y la L2 enseña que la continuidad se pregunta solo en números del dominio. La clase remodelada no usa la palabra discontinuidad: habla de saltos, y de funciones definidas en todo un intervalo, y deja para la L2 qué pasa en un número fuera del dominio.</li>
+<li><strong>No hay obstáculo.</strong> El plan Mandalorian muestra una función por tramos sin salto, pero se resuelve mirando las alternativas de gráfico, y la razón llega después en una cápsula. Nadie sostiene que los tramos producen saltos ni lo comprueba evaluando cerca de 15.</li>
+<li><strong>El plan Mandalorian y la cuenta del agua son el mismo caso.</strong> Los dos cobran un precio por unidad hasta un límite y otro desde ahí. La cuenta del agua, con boleta, es más creíble que los "galaxy-pesos" de una compañía de Star Wars; el plan queda para la Práctica.</li>
+<li><strong>El Recordemos se apoya en lo que sale.</strong> La pregunta de modelos retoma el ciclo de modelamiento de U1 A4, que sale del curso (<code>LDI_decisiones_estructurales.md</code>). La cuenta del agua usa 700, 800 y 1500 pesos, distintos de los 668, 868 y 1573 de U1 A1 L4.</li>
+<li><strong>El punto lleno y el punto vacío</strong> se introducen dentro de la pregunta 5, justo antes de pedir el dibujo. En la ruta nueva son de U2T3L2.</li>
+<li><strong>La interpretación del corte confunde el modelo con la realidad.</strong> La pregunta 5 de 1.4 dice que el salto "ocurre durante un intervalo de tiempo pequeño". Un salto del modelo es instantáneo; lo que dura poco es el corte real.</li>
+<li><strong>El Ticket repite filas.</strong> "Se dibuja sin levantar el lápiz" y "es continuo" piden lo mismo, y también "tiene interrupciones" y "tiene discontinuidades". No pide interpretar ni usar límites laterales.</li>
+<li><strong>Trabajo manuscrito.</strong> El estudiante dibuja el gráfico del estacionamiento y sube una foto (decisión 17).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>El sistema eléctrico tiene otro nombre.</strong> El gráfico es del diario La Voz, con datos de Cammesa: es el apagón del 16 de junio de 2019 en Argentina. "Sistema Interconectado Central" era el nombre del principal sistema eléctrico chileno hasta 2017. Hay que corregir el nombre y confirmar la hora del corte con la fuente.</li>
+<li><strong>Los miles van con punto.</strong> El texto, los desplegables y \(D(7{:}05) = 1.200\) escriben 13.152 y 1.200, que con la notación del curso se leen como decimales. Son 13 152 y 1200.</li>
+<li><strong>El gráfico del estacionamiento empieza en 0.</strong> Marca un punto lleno en \((0, 0)\), y el letrero cobra 300 pesos desde el minuto 0. Hay que decidir el valor en 0 y alinear el gráfico.</li>
+<li><strong>"Tarifa de cobro por minuto de uso".</strong> El letrero cobra por bloques de 10 minutos.</li>
+<li><strong>El gráfico correcto del vuelo sube al comienzo.</strong> Parte en 19 483 km y la distancia crece antes de bajar, sin que el texto lo explique. Conviene un gráfico que baje desde el despegue. La distancia ortodrómica entre los dos aeropuertos es de unos 19 480 km, que calza con el dato; el récord de 2021 no se verificó.</li>
+<li><strong>Ticket en Moodle.</strong> Cada fila es un desplegable de una opción y tiene dos gráficos correctos (\(g\) y \(h\); \(f\) y \(k\)), así que no se comprueba el segundo. Es el mismo problema del Ticket de U2 A1 L2.</li>
+<li><strong>Guion y Moodle.</strong> El guion pide dos animaciones de una mano dibujando un gráfico sin levantar el lápiz y levantándolo (IPV 1 e IPV 2); Moodle no las tiene. El guion numera los componentes 1 a 4, 6 y 7. En el guion, "Observa con atención el gráfico a)" muestra la imagen del gráfico con salto; Moodle muestra el correcto.</li>
+<li><strong>Redacción.</strong> "Uno modelo matemático"; "Gráfica el tiempo" (es "Grafica"); "cada Giga adicional tienen"; "la 'consumo real de MW'"; "Jedi's"; decimales con coma en el guion.</li>
+<li>Se verificaron y están correctas las claves del Recordemos (24 700 y 47 700; gráficos a, b y d), del vuelo, del plan Mandalorian (\(350x\) y \(5250 + 550(x - 15)\)), las nueve afirmaciones del estacionamiento y los límites laterales de \(D(t)\).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el mapa del vuelo y sus tres gráficos; el letrero del estacionamiento y sus dos gráficos; los dos gráficos del consumo eléctrico; los cuatro gráficos del Ticket; la boleta de agua de U1 A1 L4. Se reutilizan, redibujados en la paleta MatCon y con los miles con espacio. El cartel del plan Mandalorian pasa a la Práctica, sin la referencia a Star Wars.</li>
+<li><strong>Animaciones:</strong> las dos manos que dibujan (IPV 1 e IPV 2) no están en Moodle. No tienen audio, así que no las afecta la decisión 5; se pueden producir si se quiere.</li>
+<li><strong>Tarjetas</strong> para armar la función del plan (0, 15, 15, 30, 350, 550, 850, 5250 y 8250): sirven en la Práctica.</li>
+<li><strong>Material de <code>Reciclaje A4</code>:</strong> una situación de una pelota de básquetbol fotografiada en ráfaga, que discute datos aislados frente a un modelo continuo. No entra; queda disponible.</li>
+<li>No hay GeoGebra ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el vuelo, con sus dos rechazos; el estacionamiento, con sus afirmaciones, la elección del gráfico y la interpretación de los saltos; la caída del sistema eléctrico, con el nombre y los números corregidos; la cuenta del agua de U1 A1 L4, ahora como obstáculo; el plan de datos, en la Práctica; el Ticket, reescrito.</li>
+<li><strong>Sale:</strong> la pregunta de modelos del Recordemos; la cuenta del agua con 700, 800 y 1500; "no puede presentar ni asíntotas, ni saltos" y "a las interrupciones les llamamos discontinuidades"; la cápsula del punto lleno y vacío, que pasa a U2T3L2; el dibujo con foto; "durante un intervalo de tiempo pequeño". De U1 A1 L4 no entran el comando <code>Si</code>, la comparación con la tarifa plana, las funciones racionales ni los ceros.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Dónde va la comparación con la tarifa plana</strong> de U1 A1 L4 (\(10\,000 + 1000x\), que se iguala con la cuenta en 65.5 m³). Puede ir a U2T4L4, que trabaja cuándo se igualan dos cantidades, o salir.</li>
+<li><strong>Si se declara la simplificación del sobreconsumo.</strong> En las boletas reales el cobro de sobreconsumo rige solo en los meses de mayor consumo; la cuenta del curso lo aplica todo el año.</li>
+<li><strong>La ruta dice "la distancia recorrida en un viaje" y "el auto".</strong> La versión implementada usa la distancia del avión a su destino, que sirve igual. Conviene alinear la ruta con el vuelo o cambiar la situación.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

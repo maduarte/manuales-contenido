@@ -1,0 +1,313 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A2 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A2 L2 · Límites laterales</h1>
+<p class="lead">Lección 2 de la Actividad 2 de la Unidad 2 del curso implementado, base de U2T3L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-límites-laterales"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T3L2"><i></i>Propuesta nueva · U2T3L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A2_Lección2</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Estudiar el comportamiento de funciones con "saltos" cuando \(x\) tiende a un número.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular los límites por la izquierda y por la derecha de una función en un número, leyéndolos en un gráfico o con la fórmula de cada tramo, anotarlos con \(x \to a^-\) y \(x \to a^+\), y distinguirlos del valor de la función en ese número.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. La clase parte la frase de la L1 en dos, una para cada lado del número.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante distingue dos maneras de acercarse a un número \(a\):</p>
+<ul>
+<li><strong>Por la izquierda,</strong> \(x \to a^-\): con números menores que \(a\), como 1.9, 1.99 y 1.999 cuando \(a = 2\), o −3.1, −3.01 y −3.001 cuando \(a = -3\).</li>
+<li><strong>Por la derecha,</strong> \(x \to a^+\): con números mayores que \(a\), como 2.1, 2.01 y 2.001, o −2.9, −2.99 y −2.999.</li>
+</ul>
+<p>Describe cada lado con la frase del tema: "cuando \(x\) está suficientemente cerca de \(a\), a su izquierda, todos los valores de \(f(x)\) quedan tan cerca de \(L\) como queramos", y lo anota \(\lim_{x \to a^-} f(x) = L\). Lo mismo por la derecha.</p>
+<p>Lee los límites laterales en un gráfico:</p>
+<ul>
+<li>El punto lleno marca el valor de la función en el número.</li>
+<li>El punto vacío marca un valor al que la función se acerca sin tomarlo en ese número.</li>
+<li>Los dos límites laterales pueden ser distintos entre sí y distintos del valor de la función; la función puede no estar definida en el número.</li>
+</ul>
+<p>Sabe qué es una función por tramos: tiene una fórmula para cada tramo, y los tramos no se traslapan para que cada \(x\) tenga un solo valor. Calcula cada límite lateral con la fórmula del tramo que queda a ese lado del número, y el valor de la función con el tramo que contiene al número (el que lleva \(\leq\) o \(\geq\)). Con \(f(x) = x^2 + 2\) si \(x &lt; 1\) y \(f(x) = x^2 + 1\) si \(x \geq 1\): \(\lim_{x \to 1^-} f(x) = 3\), \(\lim_{x \to 1^+} f(x) = 2\) y \(f(1) = 2\).</p>
+<p>A partir de los dos límites laterales y del valor de la función dibuja un gráfico posible.</p>
+<p>Ya no comete un error: tomar −2.99 como un número a la izquierda de −3 porque 2.99 es menor que 3. En la recta numérica, −3.01 está a la izquierda de −3 y −2.99 a la derecha.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Decidir si existe el límite comparando los límites laterales, y que el límite no depende del valor de la función: L3.</li>
+<li>Los límites laterales que divergen a infinito o a menos infinito: L4.</li>
+<li>Las funciones por tramos sin salto, en la cuenta del agua, y la continuidad: Tema 4, L1.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> La frase y la notación de la L1 con el gráfico de \(m(x)\) y su hueco: \(\lim_{x \to 1} m(x) = 0.4\) aunque \(m(1)\) no exista.</li>
+<li><strong>Contexto.</strong> Un estudiante que prepara un examen encuentra el gráfico de una función con un salto en \(x = 2\): por la izquierda la curva llega a la altura 3, con punto lleno; por la derecha parte en 6, con punto vacío. Una cápsula dice qué marcan el punto lleno y el punto vacío. La anécdota del skate sale.</li>
+<li><strong>Construcción, los dos lados.</strong> Con un recurso que recorre el gráfico de izquierda a derecha y de derecha a izquierda, el estudiante responde a qué valor se acercan los valores de \(f(x)\) cuando \(x\) se acerca a 2 con números menores que 2 (3), con números mayores (6), y cuánto vale \(f(2)\) (3).</li>
+<li><strong>Construcción, notación.</strong> Una cápsula nombra \(x \to a^-\) y \(x \to a^+\), escribe la frase para cada lado y la notación de los dos límites laterales, con dos gráficos por lado: en uno la función vale \(L\) en el número y en el otro no está definida. El signo de \(a^-\) indica el lado: no es una potencia ni cambia el signo de \(a\).</li>
+<li><strong>Construcción, obstáculo.</strong> Con un salto en \(x = -3\), la pregunta es qué números quedan a la izquierda de −3. Un personaje propone −2.99, "porque 2.99 es menor que 3"; el otro ubica los dos números en la recta numérica. Se resuelve con la recta: a la izquierda de −3 están −3.1, −3.01 y −3.001. Enseguida se leen los gráficos de \(f\) y \(g\) de la Práctica actual, que tienen los mismos límites laterales en −3 (1 y 3) y el punto lleno en lados distintos: \(f(-3) = 1\) y \(g(-3) = 3\).</li>
+<li><strong>Construcción, por tramos.</strong> Una cápsula breve define la función por tramos y por qué los tramos no se traslapan. Con \(x^2 + 2\) si \(x &lt; 1\) y \(x^2 + 1\) si \(x \geq 1\): qué fórmula sirve para \(f(0.99)\), para \(f(1.01)\) y para \(f(1)\); una tabla corta por cada lado (0.9, 0.99, 0.999 y 1.1, 1.01, 1.001) y los dos límites laterales calculados con la fórmula del tramo.</li>
+<li><strong>Sistematización.</strong> Diapositivas con los dos lados, la notación, el punto lleno y el vacío, y cómo se calcula un límite lateral en una función por tramos.</li>
+<li><strong>Práctica.</strong> Los gráficos \(h\), \(u\) y \(w\) actuales, con las preguntas corregidas; la función \(g\) de tres tramos, con sus cuatro límites laterales (0, 1, 5 y 5) y los números donde no está definida (0 y 4); y elegir el gráfico de \(g\) entre opciones que difieren también en los límites, no solo en los puntos llenos y vacíos.</li>
+<li><strong>Ticket.</strong> La función \(x^2\) si \(x &lt; 2\) y \(x + 3\) si \(x \geq 2\): los dos límites laterales (4 y 5), el valor \(f(2) = 5\) y el gráfico que le corresponde.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega a leer límites laterales en gráficos y a calcularlos en funciones por tramos. Le faltan la frase de la L1, un obstáculo, y que la Toma nota de Moodle defina el límite por la derecha. Las preguntas que nombran mal el número o el lado son varias, y algunas claves dicen cosas falsas.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Seis afirmaciones sobre límites de \(x^3\), \(x^2\), \(2x\) y \(x^3 + 2x\) en −2</td>
+<td>1</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación</td>
+<td>Esteban, el skate y un gráfico con salto en 2; recurso que lo recorre; límites por cada lado y \(f(2)\)</td>
+<td>3</td>
+<td>Contexto y Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: límites laterales</td>
+<td>\(x \to r^-\), \(x \to r^+\); el límite por la izquierda (en Moodle no está el de la derecha)</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Cinco gráficos (\(f\), \(g\), \(h\), \(u\), \(w\)): dos límites laterales y el valor en el número</td>
+<td>5</td>
+<td>Construcción y Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Función de dos tramos en 1: qué fórmula usar, tablas por cada lado, notación, \(f(1)\)</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Función de tres tramos: dónde no está definida, fórmula y límite por cada lado en 0 y en 4, elegir el gráfico</td>
+<td>10</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables sobre los dos límites laterales</td>
+<td>4 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Dos límites laterales de una función por tramos y su gráfico</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> La lectura de los lados con números negativos es el lugar donde los estudiantes se equivocan, y la clase la usa en tres gráficos sin preguntarla. La única explicación (\(-3.01\) a la izquierda de \(-3\)) está en un Exploremos.</li>
+<li><strong>La frase de la L1 no aparece.</strong> La clase dice "los valores tienden a \(L\)" y "se acercan a", sin "tan cerca como queramos".</li>
+<li><strong>La Toma nota llama exponente al signo.</strong> "El exponente 'menos' de \(r\)" invita a leer \(r^-\) como una potencia o como el número negativo.</li>
+<li><strong>El Recordemos refuerza evaluar.</strong> Las seis afirmaciones se responden calculando \(f(-2)\), sin mirar lo que pasa cerca de −2.</li>
+<li><strong>La clase supone las funciones por tramos.</strong> Venían de U1 A1 L4, que en la Unidad 1 nueva pasa a la continuidad, en el Tema 4. Aquí hay que presentarlas.</li>
+<li><strong>"Ramas" y "tramos".</strong> La lección dice "función definida por ramas"; la ruta y la Unidad 1 implementada dicen "por tramos".</li>
+<li><strong>Las tablas del Aprendamos juntos son más largas de lo necesario,</strong> con valores como 0.9999957 y 1.0084, que no agregan nada a una función polinomial en cada tramo.</li>
+<li><strong>Las preguntas de elegir gráfico no miden límites.</strong> En la Práctica y en el Ticket, las cuatro opciones tienen la misma curva y difieren solo en qué puntos son llenos o vacíos.</li>
+<li><strong>La anécdota del skate no aporta</strong> al problema matemático.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Práctica, gráfico \(u\), en Moodle.</strong> La segunda pregunta pide \(\lim_{x \to 3^+} u(x)\) con clave 3; el guion dice \(x \to 2^+\). Cerca de 3, \(u\) vale alrededor de 2.5. Con \(x \to 2^+\) la clave 3 es correcta.</li>
+<li><strong>Práctica, gráfico \(w\), en guion y Moodle.</strong> Pide \(\lim_{x \to 2^+} w(x)\) y \(w(2)\), las dos con clave 3. El punto marcado está en \(x = -6\), donde \(w(-6) = 3\); en \(x = 2\) la función vale cerca de 8.5. Deben ser \(\lim_{x \to -6^+} w(x)\) y \(w(-6)\). \(w\) no tiene salto en −6.</li>
+<li><strong>Práctica de la función \(g\), preguntas 6 y 8.</strong> Las cuatro alternativas escriben \(\lim_{x \to 4^-} g(x) = \lim_{x \to 0^+} \ldots\) y \(\lim_{x \to 4^+} g(x) = \lim_{x \to 0^+} \ldots\). Las claves (c y d) afirman igualdades falsas: \(\lim_{x \to 0^+} (x + 1) = 1\), no 5. Debe decir \(x \to 4^-\) y \(x \to 4^+\) en los dos lados. La alternativa d de las preguntas 2, 4, 6 y 8 dice "\(gf(x)\)".</li>
+<li><strong>Aprendamos juntos, pregunta 5.</strong> La tabla se titula "cuando \(x\) tiende a 1 por la izquierda" y la pregunta dice "manteniéndose menor que 1", pero los valores son mayores que 1. La clave (2) es la del límite por la derecha. Está igual en el guion.</li>
+<li><strong>Toma nota en Moodle.</strong> Falta el límite por la derecha, que el guion sí tiene, y queda sola la frase "Notemos nuevamente…".</li>
+<li><strong>Exploremos de la pregunta 1 de la Práctica.</strong> Escribe \(\lim_{x \to -3^-} f(x) = 3\) donde corresponde \(x \to -3^+\), y "posicionarse en \(x = 3\)… \(f(3) = 1\)" donde corresponde −3.</li>
+<li><strong>Paréntesis.</strong> \(\lim_{x \to -2} x^3 + 2x\) y \(\lim_{x \to 1^-} x^2 + 2\) se leen como el límite de \(x^3\) más \(2x\). Debe ser \(\lim (x^3 + 2x)\).</li>
+<li><strong>El recurso del Contexto</strong> (<code>vkcyxenu</code>) define \(f(x) = 0.5x^2 + 4\) para \(x \geq 2\), así que su fórmula da \(f(2) = 6\), mientras la imagen y la clave dicen \(f(2) = 3\). Los puntos lleno y vacío están puestos a mano.</li>
+<li><strong>Guion.</strong> En la pregunta 10 de la Práctica las opciones b y c enlazan la misma imagen de Drive. El ¿Qué aprendimos? está marcado como página y tiene desplegables.</li>
+<li><strong>Redacción y notación.</strong> "Límite Laterales"; "\(f(x\)" sin cerrar; "\((r)\)" con LaTeX roto; "Práctica lo aprendido"; decimales con coma (0,99; 1,01) junto a 0.5 en la misma pregunta.</li>
+<li>Se verificaron y están correctas las claves del Recordemos, las tres preguntas del Contexto, los gráficos \(f\), \(g\) y \(h\), las tablas y claves del Aprendamos juntos, la función \(g\) de tres tramos (0, 1, 5 y 5; no definida en 0 y 4), el gráfico de \(g\) y el Ticket (4 y 5).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>vkcyxenu</code>, que recorre el gráfico del Contexto. Se reutiliza con la fórmula corregida para que \(f(2) = 3\).</li>
+<li><strong>Imágenes:</strong> el gráfico del Contexto, los símbolos de punto lleno y vacío, las dos flechas de la Toma nota, los cuatro gráficos de la Toma nota, los cinco gráficos de la Práctica, las fórmulas de las funciones por tramos, los cuatro gráficos de \(g\) y los cuatro del Ticket. Se reutilizan redibujados en la paleta MatCon. Las opciones de gráfico de \(g\) y del Ticket hay que rehacerlas para que difieran en los límites.</li>
+<li><strong>Personajes:</strong> Esteban, que solo presenta el gráfico.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el gráfico con salto en 2 y sus tres preguntas; la cápsula de punto lleno y vacío; la Toma nota en la versión del guion, con los dos lados; los gráficos \(f\), \(g\), \(h\), \(u\) y \(w\), con las preguntas corregidas; la función de dos tramos en 1, con tablas más cortas; la función \(g\) de tres tramos; el Ticket.</li>
+<li><strong>Sale:</strong> el Recordemos de seis límites que se calculan evaluando; la anécdota del skate; "exponente" para el signo de \(a^-\); "por ramas"; los valores 0.9999957, 0.99993, 1.0084 y 1.0042 de las tablas.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El obstáculo.</strong> La ruta no marca obstáculo en esta lección. La ficha propone la lectura de los lados con números negativos (−2.99 frente a −3.01), que la Práctica actual ya exige en tres gráficos. Si se acepta, hay que agregarlo a la ruta.</li>
+<li><strong>Notación de los límites laterales</strong> (decisión 18). La ficha usa \(x \to a^-\) y \(x \to a^+\), como el curso implementado.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

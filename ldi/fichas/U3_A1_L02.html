@@ -1,0 +1,316 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A1 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A1 L2 · Significado de la derivada</h1>
+<p class="lead">Lección 2 de la Actividad 1 de la Unidad 3 del curso implementado, base de U3T1L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-significado-de-la-derivada"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T1L2"><i></i>Propuesta nueva · U3T1L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A1_Lección2_Derivada en un punto</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Comprender la derivada de una función en un punto como la razón instantánea de cambio.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular la derivada \(f'(a)\) de una función en un punto como el límite de sus razones de cambio medias, interpretarla con sus unidades y como pendiente de la tangente, escribir la ecuación de la recta tangente, y reconocer puntos donde la función no tiene derivada.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de precisión. Es la lección U3T1L2 de la ruta nueva: generaliza la velocidad instantánea de la L1 a cualquier cantidad y la nombra derivada.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante calcula y nombra:</p>
+<ul>
+<li><strong>Razón de cambio media de \(f\) entre \(a\) y \(a + h\):</strong> \(\frac{f(a + h) - f(a)}{h}\), con \(h \neq 0\), positivo o negativo. La velocidad media de la L1 es un caso.</li>
+<li><strong>Derivada de \(f\) en \(a\):</strong> \(f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h}\), cuando ese límite es un número. Se lee "\(f\) prima de \(a\)".</li>
+</ul>
+<p>Sabe qué es cada nombre: la derivada es el número; razón de cambio instantánea es el nombre que recibe cuando \(f\) describe una cantidad, y la velocidad instantánea es la razón de cambio instantánea de la posición; la pendiente de la tangente es la lectura de ese número en el gráfico. No son conceptos distintos que coincidan, ni sinónimos: son el mismo número leído en tres registros.</p>
+<p>La calcula con la estrategia de la Unidad 2: para \(h \neq 0\) simplifica la razón media y evalúa en \(h = 0\). En la esfera, para \(h \neq 0\), \(\frac{S(10 + h) - S(10)}{h} = 4\pi(20 + h)\), así que \(S'(10) = 80\pi\), unos 251.3 cm² por cada centímetro de radio. Lee la cercanía con un número elegido: la razón media queda a menos de 1 cm²/cm de \(80\pi\) cuando \(\lvert h \rvert &lt; \frac{1}{4\pi}\), unos 0.08 cm.</p>
+<p>Da la derivada con unidades: las de \(f\) divididas por las de la variable.</p>
+<p>Escribe la recta tangente en \(a\): pasa por \((a, f(a))\) con pendiente \(f'(a)\), así que es \(y = f(a) + f'(a)(x - a)\).</p>
+<p>Reconoce dos casos sin derivada:</p>
+<ul>
+<li><strong>Una punta</strong>, como \(\lvert x \rvert\) en 0: las razones medias valen −1 por la izquierda y 1 por la derecha, y no se acercan a un solo número.</li>
+<li><strong>Una tangente vertical</strong>, como \(\sqrt[3]{x}\) en 0: la razón media es \(\frac{1}{\sqrt[3]{h^2}}\), que tiende a infinito; el límite no es un número, y una recta vertical no tiene pendiente.</li>
+</ul>
+<p>Ya no toma como tangente cualquier recta que toque la curva en un solo punto. En \(\lvert x \rvert\), muchas rectas tocan el gráfico solo en el origen y ninguna es la tangente.</p>
+<p>Sabe que si \(f\) tiene derivada en \(a\), es continua en \(a\), y que la recíproca no vale: \(\lvert x \rvert\) es continua en 0 y no tiene derivada.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La derivada como función de \(x\) y la relación entre su signo y el crecimiento de \(f\): A1 L3 (U3T1L3). Ahí van también las preguntas actuales sobre el signo de \(f'\) (componente 2.7).</li>
+<li>Calcular derivadas con reglas en lugar del límite: Actividad 2 (U3T2L1 en adelante).</li>
+<li>Razones instantáneas con datos medidos: U3T1L4.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se conservan las tres preguntas de velocidad media y la de velocidad instantánea leída en un gráfico (pendientes 1 y 2). La diapositiva recuerda la velocidad instantánea de la L1 como límite y como pendiente de la tangente.</li>
+<li><strong>Contexto.</strong> Un globo esférico se infla, y su superficie es \(S(r) = 4\pi r^2\). Pregunta abierta: ¿la superficie crece más rápido cuando el radio mide 10 cm o cuando mide 20 cm? El estudiante deja escrita su predicción.</li>
+<li><strong>Construcción, razón media.</strong> La razón de cambio media de \(S\) entre \(r = 10\) y \(r = 10 + h\), con sus unidades (cm²/cm). Con el recurso, una tabla para \(h\) de 1 a 0.005 y de −0.005 a −1: \(84\pi\), \(82\pi\), \(80.4\pi\), \(80.04\pi\), \(80.02\pi\) y \(79.98\pi\), \(79.96\pi\), \(79.6\pi\), \(78\pi\), \(76\pi\). Por los dos lados se acercan a \(80\pi\). Una pregunta lee la cercanía con un número elegido: qué tan pequeño debe ser \(h\) para que la razón media quede a menos de 1 cm²/cm de \(80\pi\).</li>
+<li><strong>Construcción, el límite.</strong> El estudiante simplifica \(\frac{4\pi(10 + h)^2 - 400\pi}{h} = 4\pi(20 + h)\) para \(h \neq 0\) y evalúa: \(80\pi\). Repite para \(r = 20\): \(160\pi\). Responde la predicción del Contexto.</li>
+<li><strong>Construcción, definición.</strong> Una cápsula define \(f'(a)\), dice qué es cada nombre (derivada, razón de cambio instantánea, velocidad instantánea, pendiente de la tangente) y fija las unidades. Practica: \(f(x) = 2x + 1\) en 3 da 2, la pendiente de la recta; el área del círculo, \(A(r) = \pi r^2\), en \(r = 5\) da \(10\pi\) cm² por cm.</li>
+<li><strong>Construcción, recta tangente.</strong> Con \(f'(a)\) y el punto \((a, f(a))\) se traza la tangente y se escribe su ecuación. La animación de GeoGebra (<code>tf6tb2th</code>) muestra el trazado.</li>
+<li><strong>Construcción, obstáculo.</strong> Un diálogo: un personaje dice que la tangente es la recta que toca la curva en un solo punto, como en la circunferencia, y la busca en \(\lvert x \rvert\) en 0. El otro muestra varias rectas que tocan el gráfico solo en el origen y calcula las razones medias: −1 por la izquierda y 1 por la derecha (límites laterales, U2T3L2). Cierre: la tangente es el límite de las secantes, y en una punta no existe.</li>
+<li><strong>Construcción, tangente vertical.</strong> \(\sqrt[3]{x}\) en 0: la razón media \(\frac{1}{\sqrt[3]{h^2}}\) tiende a infinito, las secantes se ponen cada vez más verticales y la derivada no existe. Una cápsula reúne los dos casos y la relación con la continuidad.</li>
+<li><strong>Sistematización.</strong> La derivada y sus nombres, las unidades, la recta tangente, los dos casos sin derivada y "tener derivada implica continuidad".</li>
+<li><strong>Ticket.</strong> El gráfico de \(f(x) = x^2 - x - 2\) con dos tangentes: \(f'(0) = -1\) y \(f'(2) = 3\), y la ecuación de la tangente en 2, \(y = 3(x - 2)\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega a la definición de la derivada por el cálculo de la esfera y muestra los dos casos sin derivada. Le faltan la ecuación de la recta tangente, la idea de que la tangente no se define por tocar en un punto, y una distinción correcta entre los nombres de la derivada. La predicción del comienzo no tiene dónde responderse.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Velocidad media en un gráfico por tramos; velocidad instantánea con dos tangentes</td>
+<td>4</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Abordando un problema</td>
+<td>Esfera; razón de cambio con unidades; tabla de razones medias; conjetura \(80\pi\); el límite; cálculo paso a paso; \(r = 20\); comparación</td>
+<td>9</td>
+<td>Contexto y Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Razón de cambio instantánea, derivada, "conceptos equivalentes"</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>\(f'(3)\) de \(2x + 1\) y la razón del área del círculo en \(r = 5\), en GeoGebra</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1)</td>
+<td>Animación para trazar la tangente; dibujar dos tangentes y subir el archivo</td>
+<td>1</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2)</td>
+<td>\(\sqrt[3]{x}\) y una función con punta en \(x = 1\), en grupo; cápsula de los dos casos</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3)</td>
+<td>Signo de la derivada en siete tangentes; intervalos de signo de \(h'\)</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Cinco frases, tres desplegables</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>\(f'(0)\) y \(f'(2)\) en un gráfico con tangentes</td>
+<td>2 huecos</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>"Conceptos equivalentes".</strong> La Toma nota dice que razón de cambio instantánea, velocidad instantánea y pendiente de la tangente son conceptos equivalentes que se agrupan en la derivada, y la L3 lo pregunta con un desplegable. No son equivalentes: la velocidad instantánea es un caso de razón de cambio instantánea, y la pendiente es la lectura del mismo número en el gráfico.</li>
+<li><strong>La predicción no se responde.</strong> "¿Cuándo crees que la esfera aumenta más su superficie?" queda dentro de la pregunta 1, que pide elegir una expresión. El estudiante no escribe su predicción, y la pregunta 9 la cierra sin contraste. Además "aumenta más" no dice "más rápido".</li>
+<li><strong>No hay obstáculo.</strong> Las dos funciones sin derivada se tratan como casos que hay que conocer, no como respuesta a una idea previa. El estudiante llega con la tangente de la circunferencia (toca en un solo punto), y la clase no la discute.</li>
+<li><strong>Falta la recta tangente con su ecuación.</strong> El componente 2.6 la dibuja a mano con la derivada dada y la sube como archivo (decisión 17). La ecuación no aparece.</li>
+<li><strong>La tangente vertical se argumenta con la inversa.</strong> La retroalimentación refleja la tangente horizontal de \(x^3\) en la recta \(y = x\). Es correcto, pero pide más que la idea de la clase: que las secantes por el origen se ponen cada vez más verticales.</li>
+<li><strong>El signo de la derivada adelanta la L3.</strong> El componente 2.7 pide el signo de \(f'\) en siete puntos y los intervalos de signo de \(h'\). Es la tarea de la L3, y llega sin la derivada como función.</li>
+<li><strong>Notación mezclada.</strong> La razón de cambio usa \(\Delta x\), \(\Delta r\) y \(h\); el punto, \(x_0\) y \(r\); la razón instantánea se llama \(c(10)\) y la derivada, \(f'(x_0)\). La ruta usa \(f'(a)\) y \(h\).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Pregunta 8.</strong> Moodle pregunta por la razón de cambio "a los 20 minutos"; el radio mide 20 centímetros. El guion, además, rotula las alternativas \(S(20) = 160\pi\), que confunde la superficie con su razón de cambio; Moodle lo corrigió a \(c(20)\).</li>
+<li><strong>Tabla de la pregunta 2.</strong> La fila \(h = -0.01\) escribe el denominador como 0.01; debe ser −0.01. Con 0.01 el valor sería \(-79.96\pi\).</li>
+<li><strong>Raíz cúbica.</strong> "Este límite no existe" se puede precisar con la notación del curso: el límite es \(\infty\), que no es un número.</li>
+<li><strong>La pregunta 4 del componente 2.6</strong> ofrece "No está definida" y "Es la recta vertical": la cápsula siguiente dice que en ese punto la derivada no existe, pero la tangente sí. Hay que decirlo para que no parezca contradicción con la punta, donde no hay tangente.</li>
+<li><strong>Guion y Moodle.</strong> El guion anuncia un componente "Presentando una situación" con una curva de memoria, que no existe; numera los componentes saltando el 2. Moodle no tiene ese componente.</li>
+<li><strong>Redacción y notación.</strong> "Expandemos" (es "Expandimos"); "en relación a" (es "con relación a"); "\(f´(3)\)" con tilde; el punto \((x_0, f(x_0)\) sin cerrar el paréntesis; símbolo "₌" en las claves del componente 2.7; decimales con coma (0,5; 0,005).</li>
+<li>Se verificaron y están correctas: las claves del Recordemos (entre A y B; minutos 4 y 7; 3, 1 y 0.5; 1 y 2), las seis razones de la tabla, \(80\pi\) y \(160\pi\), los signos de las siete tangentes, los intervalos de \(h'(x) = x^2 - 5x + 4 = (x - 1)(x - 4)\) (1, 1, 4, 4) y el Ticket (−1 y 3).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>wq7hcj2s</code> (razón de cambio de la esfera para un \(h\) dado); <code>ughbath8</code> y <code>bmqtz4au</code> (completar el cálculo de \(f'(3)\) y de la razón del área); <code>tf6tb2th</code> (animación del trazado de la tangente); <code>zrbwbh3q</code> (tangentes a los dos lados de una punta), que se rehace con \(\lvert x \rvert\); <code>nmu35sdw</code> (\(h(x) = \frac{x^3}{3} - \frac{5x^2}{2} + 4x\)), que pasa a la L3.</li>
+<li><strong>Imágenes:</strong> el gráfico por tramos del Recordemos (<code>7718cc25367a</code>), las tangentes de \(s(t)\) (<code>8f97875a4b47</code>), los gráficos para trazar tangentes (<code>c2302c3fee01</code>, <code>e2610486be82</code>), \(\sqrt[3]{x}\) (<code>b469b18a4d20</code>), la punta (<code>1e4f82b33097</code>), las siete tangentes (<code>c55399da0022</code>, a la L3) y el Ticket (<code>e478670a6e0d</code>). Se reutilizan, redibujados en la paleta MatCon. Hace falta un gráfico de \(\lvert x \rvert\) con varias rectas que lo tocan solo en el origen.</li>
+<li>No hay videos ni personajes. El diálogo del obstáculo es nuevo.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; la esfera con la tabla, el cálculo con \(h\) y la comparación de 10 y 20 cm; la Toma nota, reescrita; las dos preguntas de cálculo de la Práctica; la animación del trazado de la tangente; \(\sqrt[3]{x}\); la cápsula de los dos casos sin derivada; el Ticket, con la ecuación de la tangente.</li>
+<li><strong>Sale:</strong> "conceptos equivalentes"; la elección entre \(\Delta r\) y \(h\) (pregunta 5); la elección de la expresión con \(0.00001\) (pregunta 4), que la tabla ya contesta; dibujar tangentes y subir el archivo; la reflexión con la inversa; la función con punta en \(x = 1\), que se cambia por \(\lvert x \rvert\); el componente 2.7, que pasa a la L3.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Largo de la clase.</strong> Con la tabla, el límite, la recta tangente, el obstáculo de \(\lvert x \rvert\), la tangente vertical y la continuidad, la Construcción queda cargada. Si no cabe, \(\sqrt[3]{x}\) puede pasar a la Práctica U3T1L4 o a la ejercitación U3T1L5, y la clase se queda con la punta.</li>
+<li><strong>Notación:</strong> \(f'(a)\) o también \(\frac{dy}{dx}\) (decisión 18). La ficha usa solo \(f'(a)\).</li>
+<li><strong>Cómo se argumenta "tener derivada implica continuidad"</strong> sin demostración (decisión 12): con un salto, las razones medias de un lado tienden a infinito o a menos infinito, porque el numerador no se acerca a 0. La ruta lo enuncia y ninguna pregunta lo trabaja.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,289 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U1 A4 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U1 A4 L1 · Empezando a modelar</h1>
+<p class="lead">Lección 1 de la Actividad 4 de la Unidad 1 del curso implementado, base de U3T3L5 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#por-qué-sale">Por qué sale</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-empezando-a-modelar"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T3L5"><i></i>Propuesta nueva · U3T3L5</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U1_A4_Clase 1: Entender y simplificar el problema</code>. No tiene copia en <code>LDI_U1_Lecciones ajustadas</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Identificar las etapas involucradas en el proceso de modelamiento matemático y comprender la necesidad de simplificar el problema real.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>No corresponde: la lección sale de la Unidad 1.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Eliminar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="por-qué-sale">Por qué sale</h2>
+<p>La ruta nueva de la Unidad 1 saca la Actividad 4 completa (<code>LDI_Unidad_1_ruta.md</code>, decisión abierta 3), como propone el camino de mínimo cambio de <code>LDI_decisiones_estructurales.md</code> (decisión 2). Las razones valen para las tres lecciones:</p>
+<ul>
+<li><strong>El ciclo de modelamiento es de las Unidades 3 y 4.</strong> La Unidad 1 modela con funciones, pero no recorre el ciclo ni evalúa el modelo. Construir modelos (habilidad e) está en el encabezado de las Unidades 3 y 4, y evaluar si hay que ajustar el modelo lo piden el OA 3 y el OA 5 ("evaluar la necesidad eventual de ajustar el modelo obtenido"). El encabezado de la Unidad 1 cita solo las habilidades b y g.</li>
+<li><strong>No usa la composición</strong>, que es lo que pide la Actividad 4 del programa. El modelamiento de la Unidad 1 queda en U1T2L4, ligado a la composición.</li>
+<li><strong>Libera cinco lecciones de la estructura nueva</strong>: las tres de la actividad y la práctica y la ejercitación que tendría como tema, en la unidad que tiene más lecciones de las que le corresponden por semanas.</li>
+</ul>
+<p>Falta decidir si el ciclo de las paltas va a la Unidad 3 o sale del curso. Esta lección es la que menos material aporta a ese destino: no tiene matemática propia.</p>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase enseña el vocabulario del ciclo de modelamiento (factor, supuesto, simplificar, modelo matemático, validar) con el problema de cuántas paltas conviene producir en un año. Fuera del Recordemos no hay ninguna tarea matemática: son cinco preguntas abiertas, dos completaciones de vocabulario y dos videos. Termina con la pregunta de Pedro Tenue ya simplificada (maximizar el ingreso), sin que el estudiante haya participado en simplificarla.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Funciones lineales, afines y cuadráticas: siete desplegables y un pareo de tres gráficos</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación (video)</td>
+<td>La palta en Chile; el precio baja si hay más paltas ("ley de oferta y demanda"); ¿cuánto conviene producir?</td>
+<td>—</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Analizando la situación</td>
+<td>Por qué planificar; qué factores influyen; Pedro Tenue decide maximizar el ingreso; opinar sobre su decisión</td>
+<td>3 abiertas</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Toma nota (video)</td>
+<td>El ciclo de modelamiento</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Analizando la situación</td>
+<td>Completar la definición de modelo; tabla de factores; ingreso y ganancia</td>
+<td>1</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Analizando la situación</td>
+<td>Qué es un supuesto; qué supuestos hay detrás de maximizar el ingreso</td>
+<td>2 abiertas</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Equilibrio entre simplificación, exactitud y manejo del modelo</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Cuatro desplegables de vocabulario</td>
+<td>4 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Arrastrar las etapas al diagrama del ciclo; por qué Pedro simplificó</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>Pedro Tenue no puede mover el precio.</strong> La lección lo presenta como un agricultor del valle de Quillota, y el precio que usa el modelo es el de la producción nacional. Un productor solo no decide cuánto se produce en el país. La L3 lo corrige a mitad de camino ("imaginemos que Pedro es el encargado de decidir la producción nacional"), lo que tampoco es creíble en un mercado.</li>
+<li><strong>El estudiante no simplifica.</strong> La simplificación central (maximizar el ingreso y no la ganancia) la toma Pedro y el estudiante solo la comenta. Las preguntas abiertas no tienen criterio de respuesta salvo una posible respuesta genérica.</li>
+<li><strong>Léxico del ciclo.</strong> El diagrama distingue "modelo real" (la situación simplificada) de "modelo matemático", y la completación dice que "un modelo matemático es una representación simplificada de una situación real". Nadie define "modelo real". "Supuesto" y "factor" se mezclan: el texto llama supuesto a que el precio del pan y la mantequilla afecte el consumo de paltas, que la tabla anterior lista como factor, y la primera lista de "supuestos" son afirmaciones sobre factores.</li>
+<li><strong>El supuesto central está mal redactado.</strong> Dice que el precio "solo depende de la demanda" y, en el mismo paréntesis, que lo determina la ley de oferta y demanda. El modelo de la L2 usa la segunda lectura: el precio como función de la cantidad producida.</li>
+<li><strong>El Recordemos no prepara lo que viene.</strong> Repasa nombres de funciones, y la L2 necesita leer una nube de puntos, ajustar una recta y encontrar el máximo de una parábola.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>La imagen del Contexto en Moodle está equivocada.</strong> Donde van los gráficos de oferta y demanda, Moodle muestra una captura del cuadro "Guardar como" de GeoGebra (<code>912bd76b47a3.png</code>).</li>
+<li><strong>El diagrama del ciclo falta en la Toma nota de Moodle</strong>: en su lugar hay un ícono de 39 × 37 píxeles (<code>dc8f64b0ed70.png</code>). El diagrama sí está en el componente siguiente.</li>
+<li><strong>El diagrama dice "Materializar"</strong> en la flecha que va del modelo real al modelo matemático. Debe decir "Matematizar", que es el nombre que usan el texto y la L2.</li>
+<li><strong>"Según la reconocida marca Hass"</strong>: Hass es una variedad de palta, no una marca.</li>
+<li><strong>Guion y Moodle.</strong> Una IPM del guion llama "Juan Tenue" al personaje.</li>
+<li><strong>Redacción.</strong> "Para las clases correspondiente", "por que así" (es "porque"), "nuestros país", "convienen producir", "a lo hora", "el problema simplificando por Pedro Tenue". En el guion, la marca de la clave del desplegable de \(n\) está mal cerrada.</li>
+<li>Las claves del Recordemos y de las dos completaciones están correctas.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Videos.</strong> "¿Cuántas paltas se deben producir en un año?" contaba el problema de la palta con animaciones (exportación, oferta y demanda, la pregunta). "El ciclo de modelamiento" recorría las etapas con la palta que se simplifica a un ícono. No se reutilizan (decisión 5 del plan).</li>
+<li><strong>Diagrama del ciclo de modelamiento</strong> (<code>f23c4bc4fe81.png</code> y sus variantes con zonas en gris, <code>8075771fbb5b.png</code>, <code>189acba149d1.png</code>, <code>1c7e05633a51.png</code>, <code>2fb01ba72c26.png</code>). Destino: la Etapa 2.1 del proyecto de la Unidad 3, que explica el ciclo, con las etapas nombradas como en <code>LDI_Unidad_3_ruta.md</code> (entender y simplificar, matematizar, trabajar matemáticamente, e interpretar y validar), "Matematizar" en la flecha y "situación simplificada" en lugar de "modelo real".</li>
+<li><strong>La distinción entre factor y supuesto.</strong> Un <strong>factor</strong> es algo que influye en el resultado (el clima, los costos, el precio del pan); un <strong>supuesto</strong> es una afirmación que se da por verdadera para simplificar (el precio es el mismo todo el año). La retroalimentación de Moodle ya define supuesto así. Destino: la Etapa 2.1 del proyecto, con o sin paltas, con un ejemplo de la caída (el roce es un factor; suponer que no hay roce es un supuesto).</li>
+<li><strong>Esquema de la simplificación</strong> (<code>5b853cefb294.png</code>): de "¿cuánto conviene producir?" a "¿cuántas toneladas maximizan el ingreso?".</li>
+<li><strong>Tabla de factores</strong> que afectan la producción y la venta.</li>
+<li><strong>Personaje:</strong> Pedro Tenue (<code>21dcb74d897d.png</code>).</li>
+<li>El apunte de la actividad (<code>Apuntes_md/U1T5C1_El_proceso_de_modelamiento_matematico.md</code>) lista además dos videos de la distancia de frenado que la lección no usa. Contaban que la distancia de frenado depende de la velocidad en forma cuadrática. Ese contexto ya está en U1T1L2 y en U1T2L4.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el diagrama del ciclo, con las etiquetas corregidas, y la distinción entre factor y supuesto, para el proyecto de la Unidad 3 aunque las paltas salgan del curso; la tabla de factores y el esquema de la simplificación, solo si las paltas van a la Unidad 3.</li>
+<li><strong>Sale:</strong> la lección completa de la Unidad 1; los dos videos; las preguntas abiertas de opinión; el Recordemos.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si el ciclo de las paltas va a la Unidad 3 o sale del curso</strong> (<code>LDI_Unidad_1_ruta.md</code>, decisión abierta 3; <code>LDI_Unidad_3_ruta.md</code>, decisión abierta 5). Si va, la propuesta para las tres fichas es una sola: las paltas entran en U3T3L5, <strong>reemplazan al edificio</strong> (los dos son maximizar una cuadrática de ingreso) y llegan en versión corta. Planteamiento y datos en el Contexto, con la pregunta original, los factores y la decisión de maximizar el ingreso (esta lección); recta del precio dada e ingreso \(I(x) = p(x) \cdot x\) con su máximo (L2); una pregunta cerrada sobre el dato de 2020 y el paso a la ganancia con un costo (L3). Sin ajuste en clase y sin nombrar las etapas del ciclo, que el proyecto formaliza después. U3T3L5 ya tiene tres situaciones; con una cuarta, la práctica no se termina en el laboratorio y lo primero que se recorta es la evaluación del modelo, que es lo único que las paltas aportan.</li>
+<li><strong>Quién decide la producción.</strong> Si el problema va a la Unidad 3, conviene que quien modela sea una asociación de productores o una oficina de estudios, y no un agricultor: solo así tiene sentido que el precio dependa de la producción.</li>
+<li><strong>El proyecto de la Unidad 3 supone la Actividad 4.</strong> En Moodle dice "el ciclo de modelamiento que estudiaste en actividades anteriores" y pide en su primera entrega "las simplificaciones y supuestos que considera su experimento". Si la actividad sale, el proyecto es el primer lugar del curso donde aparecen "supuesto" y "simplificar", y el paso 2 de su ruta no menciona los supuestos. Hay que decidir si la ruta del proyecto se ajusta.</li>
+<li><strong>Dos citas que corregir en otros documentos.</strong> <code>LDI_U1_reestructuracion.md</code> dice que el modelamiento "como habilidad (e y f)" es de las Unidades 3 y 4 y, en la tabla de destinos, que "evaluar el modelo es la habilidad f": la habilidad f no está en el encabezado de ninguna unidad del programa; lo que ubica la evaluación del modelo en las Unidades 3 y 4 son el OA 3 y el OA 5.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

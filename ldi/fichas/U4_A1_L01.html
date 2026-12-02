@@ -1,0 +1,322 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U4 A1 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U4 A1 L1 · Áreas y distancias</h1>
+<p class="lead">Lección 1 de la Actividad 1 de la Unidad 4 del curso implementado, base de U4T1L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-áreas-y-distancias"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U4.html#U4T1L1"><i></i>Propuesta nueva · U4T1L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U4_A1_Clase1_ Distancia y área bajo la curva</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Constatar que la distancia recorrida por un objeto en movimiento corresponde a "el área bajo la curva" velocidad versus tiempo, cuando la velocidad es constante, cuando la aceleración es constante y cuando la aceleración es constante por tramos.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular la distancia que recorre un móvil que avanza siempre en el mismo sentido como el área bajo el gráfico de su velocidad, cuando la velocidad es constante o cambia en forma lineal por tramos; reconocer que esa área tiene unidades de distancia; y expresar la distancia recorrida hasta un instante \(t\) como el área entre 0 y \(t\).</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. La clase no define todavía el área bajo una curva cualquiera: la calcula con rectángulos, triángulos y trapecios, y deja planteada la pregunta por las curvas que no son segmentos.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe que, si un móvil avanza siempre en el mismo sentido, la distancia que recorre entre dos instantes es el área de la región entre el gráfico de su velocidad y el eje del tiempo, en ese intervalo. Lo reconoce en tres registros:</p>
+<ul>
+<li><strong>En el gráfico:</strong> la distancia está en el área, no en la altura. La altura es la velocidad en un instante.</li>
+<li><strong>En la fórmula de física:</strong> con velocidad constante, \(d = v \cdot \Delta t\) es el área del rectángulo; con velocidad que cambia en forma lineal, la distancia es el área del triángulo o del trapecio.</li>
+<li><strong>En las unidades:</strong> el área multiplica velocidad por tiempo, \(\frac{\text{m}}{\text{s}} \cdot \text{s} = \text{m}\), así que se mide en metros y no en metros cuadrados.</li>
+</ul>
+<p>Calcula la distancia total de un movimiento por tramos sumando las áreas de los tramos. Escribe la distancia recorrida hasta un instante \(t\) como una función de \(t\): el área entre 0 y \(t\), que cambia al mover \(t\). Interpreta la velocidad media en un intervalo como la altura del rectángulo que tiene la misma área que la región bajo el gráfico de la velocidad.</p>
+<p>Ya no estima la distancia multiplicando la velocidad máxima por el tiempo total: en el tren, eso da 174 300 m, y el tren recorre 144 900 m.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>El área bajo una curva que no es un segmento, como \(x^2\): L2 y L3 de esta actividad.</li>
+<li>La distancia como área cuando la velocidad cambia de signo, y el cambio neto: Actividad 3, L1 (U4T3L1).</li>
+<li>La función área \(\int_a^x f(t)\,dt\) y su derivada: Actividad 2 (U4T2L1 y U4T2L3). El \(d(t)\) del auto la anticipa.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se recupera de U3T1L1 que la velocidad media es la pendiente de una secante al gráfico de la posición y la velocidad instantánea, la pendiente de la tangente. El gráfico se rotula "posición", no "distancia", porque baja entre 10 s y 17 s. Se recupera también el área del rectángulo, del triángulo y del trapecio.</li>
+<li><strong>Contexto.</strong> El tren entre Hiroshima y Okayama, con el gráfico de su velocidad por tramos: acelera durante 560 s hasta 70 m/s, viaja a velocidad constante hasta los 2210 s y frena hasta detenerse a los 2490 s. Pregunta: ¿qué distancia recorre? Se pide una primera estimación, antes de cualquier cálculo.</li>
+<li><strong>Construcción, obstáculo.</strong> Dos estimaciones se contrastan en un diálogo: un personaje multiplica la velocidad máxima por el tiempo total (\(70 \cdot 2490 = 174\,300\) m) y otro señala que el tren no viajó a 70 m/s todo el tiempo. Queda abierta la pregunta: ¿dónde está la distancia en el gráfico?</li>
+<li><strong>Construcción, velocidad constante.</strong> En el tramo de 560 s a 2210 s, \(d = v \cdot \Delta t = 70 \cdot 1650 = 115\,500\) m, el mismo número que el área del rectángulo bajo el gráfico. Una pregunta pide las unidades del área y una cápsula las explica.</li>
+<li><strong>Construcción, velocidad que cambia en forma lineal.</strong> En el tramo de 0 a 560 s, la posición \(x(t) = \frac{1}{2} \cdot 0.125\,t^2\) tiene derivada \(0.125\,t\), que es la velocidad del gráfico (Unidad 3). La distancia \(x(560) = 19\,600\) m coincide con el área del triángulo. El frenado, de 2210 s a 2490 s, da 9800 m por las dos vías.</li>
+<li><strong>Construcción, suma de tramos.</strong> La distancia total es la suma de las tres áreas: 144 900 m. Se vuelve a la estimación del paso 3 y se explica por qué sobraban 29 400 m.</li>
+<li><strong>Construcción, distancia hasta un instante.</strong> El auto que frena ante un ceda el paso: \(v(t) = 10 - 5t\) entre 0 y 2 s, y \(v(t) = 6t - 12\) entre 2 y 3 s. Con el GeoGebra del punto rojo, el estudiante mueve \(t\) y ve cambiar el área. Primero calcula distancias en intervalos fijos (10 m, 3 m, 13 m) y después escribe \(d(t) = 10t - \frac{5}{2}t^2\) para \(t \le 2\), como un rectángulo más un triángulo. El tramo de 2 a 3 s, \(d(t) = 3t^2 - 12t + 22\), queda como pregunta de cierre del paso o pasa a la Práctica.</li>
+<li><strong>Construcción, velocidad media.</strong> En un movimiento con velocidad de 10 m/s a 35 m/s entre 10 s y 60 s, la distancia es 1125 m y la velocidad media, 22.5 m/s. Con el GeoGebra del punto \(P_2\), el estudiante busca la altura del rectángulo que tiene la misma área: es la velocidad media.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la distancia como área si el móvil avanza en un solo sentido, las unidades del área, la suma de tramos y la distancia hasta un instante como función de \(t\).</li>
+<li><strong>Práctica.</strong> Las preguntas 1 a 3 actuales (velocidad de 7 m/s a 1 m/s, a 3 m/s y constante: 8, 8, 6 y 22 m; 5.5 m en \([1, 4]\) y 8 m en \([4, 7]\)), que piden partir un trapecio en un borde que no coincide con un vértice.</li>
+<li><strong>Ticket.</strong> El V/F actual del móvil de 70 s, con una afirmación más que ponga en juego el obstáculo: "la distancia entre 50 s y 70 s es 9 m", donde 9 es la altura y la distancia es 180 m.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega a calcular distancias como áreas en el movimiento por tramos, a escribir \(d(t)\) y a interpretar la velocidad media. Le falta el obstáculo: la distancia en el gráfico se da por sabida desde la física, y la pregunta 8 del primer componente ("¿crees que esto ocurre siempre?") queda sin respuesta esperada. Gasta tres componentes en confirmar con ecuaciones de física lo que el área ya mostró.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Velocidad media e instantánea como pendientes; V/F sobre un gráfico de posición</td>
+<td>1</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación</td>
+<td>Trenes de levitación magnética; el gráfico del tren entre Hiroshima y Okayama</td>
+<td>—</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.3)</td>
+<td>Lectura del gráfico; tramo a velocidad constante con \(d = v \Delta t\) y con el área; arrastrar tarjetas; unidades</td>
+<td>8</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.4)</td>
+<td>Tramo de aceleración: derivar \(x(t)\) dos veces, aceleración, distancia por la ecuación y por el área; frenado; distancia total</td>
+<td>10</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.5)</td>
+<td>Caso general: arrastrar tarjetas y demostrar que el área del trapecio es \(v_0 \Delta t + \frac{1}{2} a (\Delta t)^2\)</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.6)</td>
+<td>Auto ante un ceda el paso: distancias por intervalos, funciones por tramo, \(d(t)\) en cada tramo con GeoGebra</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Distancia como área para gráficos poligonales; aditividad</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Gráfico de velocidad por tramos: comportamiento, distancias por tramo y en intervalos que cortan tramos</td>
+<td>3</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.9)</td>
+<td>Velocidad media como altura del rectángulo de igual área, con GeoGebra</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Dos frases con desplegables</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>V/F sobre un gráfico de velocidad de 70 s</td>
+<td>6</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> La pregunta del tren se plantea y se responde sumando áreas que la clase ya calculó tramo a tramo. Nadie propone una respuesta equivocada que haya que revisar, y la frase "quizás estudiaste en física que el área es la distancia" entrega la idea antes de ponerla a prueba.</li>
+<li><strong>La física pesa más que el área.</strong> El componente 1.4 pide derivar \(x(t)\), derivar \(v(t)\), calcular la aceleración y aplicar la ecuación de movimiento antes de mirar el triángulo. El 1.5 repite la comprobación en general con tarjetas arrastrables y una demostración que el estudiante sube como archivo. Basta una comprobación con la derivada de la posición (paso 5).</li>
+<li><strong>"Distancia" para la posición.</strong> El Recordemos llama "distancia \(x(t)\)" a una posición que baja entre 10 s y 17 s. La distancia recorrida no puede bajar: es justo la cantidad que la lección construye.</li>
+<li><strong>"Desplazamiento" y "distancia" se cruzan.</strong> La clase define el movimiento rectilíneo uniforme por el desplazamiento y dice que en un solo sentido coincide con la distancia. La condición "en un solo sentido" aparece en el texto y en la Toma nota, pero ninguna pregunta la pone a prueba. Basta declararla una vez; el caso con velocidad negativa es de U4T3L1.</li>
+<li><strong>La Toma nota anticipa sin decir cómo.</strong> Dice que la relación vale "para cualquier curva de velocidad, lo que veremos en lecciones posteriores". Esa afirmación es la que motiva la L2 y conviene dejarla como pregunta: ¿cómo se calcula el área si el gráfico no es un segmento?</li>
+<li><strong>Contexto del tren.</strong> El texto habla de trenes de levitación magnética que llegan a 420 km/h, y la ilustración de referencia es un tren de levitación. La línea entre Hiroshima y Okayama es de trenes bala convencionales, y el modelo llega a 70 m/s, que son 252 km/h. Además, 420 km/h durante una hora y media son 630 km, bastante más que la distancia entre Santiago y Concepción. Conviene hablar de un tren de alta velocidad y quitar las cifras que no se usan.</li>
+<li><strong>La aceleración del auto.</strong> Pasa de 0 a 6 m/s en 1 s (6 m/s²), una aceleración de auto deportivo. No afecta la matemática.</li>
+<li><strong>¿Qué aprendimos?</strong> tiene distractores que nadie elige ("perímetro", "multiplicativa", "multiplicación") y no recoge \(d(t)\) ni la velocidad media.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Clave errónea en el Recordemos.</strong> La afirmación "la velocidad media entre 10 s y 17 s es \(-\frac{5}{7}\) m/s" está marcada como falsa, en el guion y en Moodle. Con los puntos \((10, 20)\) y \((17, 15)\) del gráfico, la pendiente de la secante es \(\frac{15 - 20}{17 - 10} = -\frac{5}{7}\): la afirmación es verdadera.</li>
+<li><strong>19 000 y 19 600.</strong> La distancia en los primeros 560 s es 19 600 m. El guion escribe 19 000 en la retroalimentación del área del triángulo; Moodle lo corrigió ahí y escribe 19 000 en la de la ecuación de movimiento. Las claves (19600) están bien.</li>
+<li><strong>Clave del guion.</strong> Para el tramo constante, el guion acepta "115.000"; debe ser 115.500. Moodle tiene 115.500.</li>
+<li><strong>Moodle, objetivo.</strong> Termina con el resto de una edición: "(la gráfica es una poligonal)ad es constante, lineal o poligonal."</li>
+<li><strong>Redacción y notación.</strong> "ceda al paso" en el título del componente 1.6; "Justifica tu respuesta-" en el guion; "en ese intervalo es de tiempo es"; "el área bajo la curva vale :", con espacio antes de los dos puntos; decimales con coma (0,125; 22,5); en el guion, \(v_{media}\) con el subíndice como variable y LaTeX roto en la cápsula del componente 1.5 (<code>( A= v_0…</code>).</li>
+<li>Se verificaron y están correctas las demás claves: la lectura del gráfico (0.125 m/s², pendiente 0, −0.25 m/s², 1650 s), 115 500, 19 600, 9800 y 144 900 m; el auto (10, 3 y 13 m; las dos expresiones de \(d(t)\), que valen 10 en \(t = 2\) y 13 en \(t = 3\)); la Práctica (8, 8, 6, 22, 5.5 y 8 m); la velocidad media (1125 m y 22.5 m/s); el Ticket (25, 100, 140 y 180 m por tramo, 445 m en total, velocidad media de 7 m/s entre 30 s y 50 s).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el gráfico de posición del Recordemos; el gráfico del tren completo y por tramos; el gráfico del auto; el de la Práctica; el de la velocidad media; el del Ticket. Se reutilizan, redibujados en la paleta MatCon, con "posición" en el eje del Recordemos.</li>
+<li><strong>Ilustraciones (IPD):</strong> el tren, hecho a partir de un tren de levitación de Wikimedia, y el auto eléctrico que se acerca al ceda el paso. El tren se rehace como tren de alta velocidad convencional.</li>
+<li><strong>GeoGebra:</strong> <code>bmksyrrg</code> (punto rojo que recorre el gráfico de la velocidad del auto y sombrea el área entre 0 y \(t\)); <code>s2fmje6b</code> (deslizador para la altura del rectángulo de la velocidad media, con las áreas de los dos triángulos). Se reutilizan los dos.</li>
+<li><strong>Tarjetas arrastrables:</strong> las del componente 1.3 (\(v\) y \(\Delta t\)) y las del 1.5 salen. Las del 1.6 (cuatro expresiones de \(v(t)\), dos de ellas distractoras) se conservan como desplegables.</li>
+<li>No hay videos ni personajes con avatar: el tren lo modela "un grupo de estudiantes" y el auto, "estudiantes del Colegio Camino Viejo".</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos, con la clave corregida y "posición" en lugar de "distancia"; el tren y su gráfico; el tramo constante, con su pregunta de unidades y su cápsula; el triángulo de la aceleración comprobado una vez con la derivada de la posición; el frenado; la distancia total; el auto del ceda el paso con el GeoGebra <code>bmksyrrg</code> y las dos expresiones de \(d(t)\); la velocidad media con <code>s2fmje6b</code>; la Práctica; el Ticket, con una afirmación más.</li>
+<li><strong>Sale:</strong> las cifras de los trenes de levitación; las preguntas que derivan \(v(t)\) y calculan la aceleración por separado; el componente 1.5 completo (tarjetas y demostración general); las tarjetas del 1.3; las preguntas 7 y 8 del componente 1.3, que pasan a ser la pregunta del obstáculo; los distractores sin función del ¿Qué aprendimos?.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si \(d(t)\) en el tramo de 2 a 3 s se queda en la Construcción o pasa a la Práctica.</strong> Es el mismo argumento con un triángulo desplazado; en la Construcción alarga la clase, y en la Práctica es un buen ejercicio de transferencia.</li>
+<li><strong>La ruta escribe las unidades en km/h y h</strong> (\((\text{km/h}) \cdot \text{h} = \text{km}\)), y todo el material de la lección está en m/s y s. Conviene que la ruta use las unidades del material.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

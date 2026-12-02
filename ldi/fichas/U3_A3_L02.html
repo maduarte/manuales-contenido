@@ -1,0 +1,297 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A3 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A3 L2 · Extremos globales de una función</h1>
+<p class="lead">Lección 2 de la Actividad 3 de la Unidad 3 del curso implementado, base de U3T3L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-extremos-globales-de-una-función"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T3L2"><i></i>Propuesta nueva · U3T3L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A3_Lección2_extremos_intervalo_cerrado</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Determinar los extremos de una función continua en un intervalo cerrado.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Encontrar el máximo y el mínimo de una función continua en un intervalo cerrado, fijado por el contexto cuando lo hay, comparando sus valores en los números críticos y en los bordes del intervalo, y distinguirlos de los máximos y mínimos locales.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo, con dos problemas en contexto. Parte del procedimiento de la L1 y le agrega los bordes del intervalo.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante distingue dos preguntas:</p>
+<ul>
+<li><strong>¿Dónde tiene \(f\) un máximo local?</strong> Se responde mirando cerca de cada número.</li>
+<li><strong>¿Cuál es el mayor valor de \(f\) en el intervalo \([a, b]\)?</strong> Es el <strong>máximo de \(f\) en el intervalo</strong> (también llamado máximo global en el intervalo), y puede estar en un borde. \(f(x) = -2x^3 + 3x^2\) tiene un máximo local en 1, que vale 1, y en \([-1, 2]\) su máximo es \(f(-1) = 5\), en el borde izquierdo.</li>
+</ul>
+<p>Sabe que una función continua en un intervalo cerrado tiene un máximo y un mínimo en ese intervalo, y que están en números críticos que pertenecen al intervalo o en los bordes. Los encuentra evaluando \(f\) en esos números y comparando, y lo comprueba con los comandos <code>Máximo</code> y <code>Mínimo</code> de GeoGebra.</p>
+<p>En un problema en contexto, fija el intervalo con las restricciones de la situación, incluye los bordes aunque ahí la situación degenere (una caja de altura 0), descarta los números críticos que quedan fuera del intervalo e interpreta el resultado.</p>
+<p>Ya no da el número crítico como respuesta sin compararlo con los bordes: si la casa de Isolina está a 500 m del punto de la costa más cercano a la isla, el número crítico, 750 m, queda fuera del intervalo, y lo mejor es remar directo hasta su casa.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Escribir la cantidad que se optimiza como función de una sola variable a partir de un enunciado: L4 (U3T3L4). En esta clase la función viene dada o se arma con preguntas guiadas.</li>
+<li>Problemas en un intervalo abierto, donde el teorema no asegura un extremo: la hoja con márgenes de la L5 (U3T3L5).</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El Recordemos actual: números críticos de \(f(x) = -2x^3 + 3x^2\) (0 y 1), con su clasificación de la L1 (mínimo local en 0, máximo local en 1).</li>
+<li><strong>Contexto.</strong> La caja que se hace cortando cuadrados de lado \(x\) en las esquinas de una plancha de hojalata de 27 × 72 cm. Pregunta que abre: ¿qué lado del cuadrado da la caja de mayor volumen?</li>
+<li><strong>Construcción, el intervalo.</strong> \(V(x) = x(27 - 2x)(72 - 2x) = 4x^3 - 198x^2 + 1944x\). Las tres dimensiones deben ser positivas, así que \(0 &lt; x &lt; 13.5\); se trabaja en \([0, 13.5]\). \(V'(x) = 12(x - 6)(x - 27)\): el número crítico 27 queda fuera del intervalo. \(V(0) = V(13.5) = 0\) y \(V(6) = 5400\): el lado es 6 cm.</li>
+<li><strong>Construcción, local y en el intervalo.</strong> \(f(x) = -2x^3 + 3x^2\) en \([-1, 2]\): el mayor valor está en el borde izquierdo y no en el máximo local. Con el recurso de borde derecho móvil, la tabla de máximos y mínimos en \([-1, -\frac{1}{2}]\), \([-1, 0]\), \([-1, 1]\), \([-1, \frac{3}{2}]\) y \([-1, 2]\) muestra extremos en bordes, en números críticos y en los dos a la vez (en \([-1, \frac{3}{2}]\), el mínimo 0 se alcanza en 0 y en \(\frac{3}{2}\)).</li>
+<li><strong>Construcción, cápsula.</strong> El teorema (una función continua en un intervalo cerrado tiene máximo y mínimo en él) y el procedimiento: números críticos dentro del intervalo, valores en ellos y en los bordes, comparar.</li>
+<li><strong>Construcción, obstáculo.</strong> Isolina vuelve de pescar: rema desde la isla a 3 km/h y camina por la costa a 5 km/h. Con la casa a 2 km, \(t(x) = \frac{\sqrt{1+x^2}}{3} + \frac{2-x}{5}\), el número crítico es \(\frac{3}{4}\) y tarda 40 minutos (44 desde un borde, 44.7 desde el otro). Un diálogo plantea la variante: la casa está a 500 m, y un personaje responde "desembarca a 750 m, como antes". El otro le muestra que 750 m queda fuera de \([0, 0.5]\) y compara los bordes: remando directo a la casa tarda unos 22 minutos, y desembarcando frente a la isla, 26.</li>
+<li><strong>Sistematización.</strong> Diapositivas con máximo local frente a máximo en el intervalo, el teorema, el procedimiento y el caso de Isolina con la casa a 500 m.</li>
+<li><strong>Práctica.</strong> \(f(x) = 2x^3 - 3x^2 - 12x + 1\) en \([-2, 0]\), \([0, 1]\) y \([1, 4]\), con un número crítico dentro, ninguno dentro y uno dentro con el máximo en el borde; la comprobación con <code>Máximo(f, a, b)</code>.</li>
+<li><strong>Ticket.</strong> \(f(x) = -x^{\frac{5}{3}} + 5x^{\frac{2}{3}}\) en \([0, 5]\): números críticos 0 (la derivada no existe) y 2; mínimo en 0 y en 5, máximo en 2.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega al teorema y al procedimiento, y los aplica a dos problemas en contexto bien elegidos. Pero en los dos problemas el número crítico es la respuesta, así que el error que la ruta quiere enfrentar, dar el número crítico sin mirar los bordes, nunca se pone a prueba.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Definición de número crítico; derivada y números críticos de \(-2x^3 + 3x^2\)</td>
+<td>3</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>La misma función en \([-1, 2]\) y \([-1, 0]\); tabla de máximos y mínimos con borde derecho móvil; dónde puede haber un extremo en el intervalo</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Teorema y procedimiento en cuatro pasos</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (2.4)</td>
+<td>\(2x^3 - 3x^2 - 12x + 1\) en tres intervalos; archivo de GeoGebra</td>
+<td>6</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (2.5)</td>
+<td>La caja de hojalata</td>
+<td>9</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (2.6)</td>
+<td>Isolina, con la casa a 2 km; archivo de GeoGebra</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>2 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Números críticos y extremos de \(-x^{\frac{5}{3}} + 5x^{\frac{2}{3}}\) en \([0, 5]\)</td>
+<td>5 huecos</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> En la caja y en Isolina el máximo o el mínimo está en el número crítico, y la comparación con los bordes se hace como trámite. Los extremos en bordes solo aparecen en las funciones sin contexto.</li>
+<li><strong>Los dos problemas en contexto están rotulados como práctica</strong> y son los que construyen el uso del intervalo fijado por el contexto, que la Toma nota no menciona.</li>
+<li><strong>Léxico.</strong> La sintaxis de GeoGebra que muestra la clase dice <code>Máximo(&lt;Función&gt;, &lt;Extremo inferior del intervalo&gt;, &lt;Extremo superior del intervalo&gt;)</code>, y en la unidad "extremo" es un máximo o un mínimo. El enunciado de Isolina habla del "borde de la playa", y "borde" queda para las puntas del intervalo.</li>
+<li><strong>"Extremos globales" sin decir "en el intervalo".</strong> La cápsula los introduce bien ("extremos globales en un intervalo"), pero la Toma nota y la Sistematización dicen "extremos globales de una función", que se lee como de todo su dominio.</li>
+<li><strong>La pregunta 4 de la Construcción remite "a la cápsula anterior"</strong>, que en Moodle es la retroalimentación de la pregunta 3.</li>
+<li><strong>La Toma nota dice que fuera del intervalo cerrado "no lo abordaremos"</strong>, y la L5 resuelve la hoja con márgenes en un intervalo abierto.</li>
+<li><strong>Trabajo manuscrito y archivos.</strong> Cuatro preguntas piden subir una foto o un archivo de GeoGebra (decisión 17).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Isolina, pregunta 2:</strong> "Queremos encontrar el máximo global de la función \(t(x)\)". Es el mínimo.</li>
+<li><strong>Isolina, tabla de la pregunta 5:</strong> el encabezado dice "Valor de \(f(x)\)"; es \(t(x)\).</li>
+<li><strong>Ticket.</strong> En el guion los dos números críticos se escriben en cualquier orden; en Moodle el primero viene dado (0) y se pide solo el segundo. Las dos versiones son correctas.</li>
+<li><strong>Redacción y notación.</strong> En el guion, "\(-dfrac\)" sin barra, "\(f(x\)" sin cerrar, "\(x)\)" en el Recordemos, llaves sobrantes en las restricciones de la caja (<code>&gt;0}</code>), la indicación de diseño que menciona "9 mi y 15 mi" de un texto en inglés; en Moodle, la pregunta 4 de la caja aparece sin enunciado (es el recurso <code>fcjqkz8v</code>). Intervalos abiertos con corchetes invertidos (decisión 18).</li>
+<li>Se verificaron y están correctas las claves: la tabla de máximos y mínimos de \(-2x^3 + 3x^2\) (incluido \(f(2) = -4\) y \(f(\frac{3}{2}) = 0\)); \(f(-2) = -3\), \(f(-1) = 8\), \(f(1) = -12\), \(f(2) = -19\) y \(f(4) = 33\) en la Práctica; \(V(6) = 5400\) y el intervalo \(]0, \frac{27}{2}[\); en Isolina, \(t(0) = \frac{11}{15}\) h (44 min), \(t(\frac{3}{4}) = \frac{2}{3}\) h (40 min) y \(t(2) = \frac{\sqrt{5}}{3}\) h (44.7 min); el Ticket, con \(f(2) = 3\sqrt[3]{4} \approx 4.76\).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>jrx7kkja</code> (borde derecho móvil sobre \(-2x^3 + 3x^2\)) y <code>fcjqkz8v</code> (cálculo de los números críticos de \(V\)). Se reutilizan.</li>
+<li><strong>Imágenes:</strong> el gráfico de \(-2x^3 + 3x^2\) en todo su dominio, en \([-1, 2]\) y en \([-1, 0]\); la plancha con los cuadrados cortados (<code>8a27f32c0af3</code>) y la caja doblada; el esquema de Isolina con \(P\), \(Q\), \(R\) y \(S\) (<code>64cbfae6e506</code>); la ilustración del curanto (<code>4c368ccd9815</code>); el gráfico del Ticket (<code>cfa0d9b0fef3</code>). Se reutilizan, redibujados en la paleta MatCon. Hace falta el esquema de Isolina con la casa a 500 m.</li>
+<li><strong>Tarjetas arrastrables</strong> de la tabla de Isolina. Se reutilizan, con el encabezado corregido.</li>
+<li><strong>Personaje:</strong> Isolina, en el enunciado. No hay videos.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; la función \(-2x^3 + 3x^2\) en \([-1, 2]\) y la tabla con borde móvil; el teorema y el procedimiento; la caja, que pasa al Contexto y a la Construcción; Isolina con la casa a 2 km; la Práctica 2.4; el Ticket.</li>
+<li><strong>Sale:</strong> la variante de \([-1, 0]\), que la tabla ya incluye; los archivos de GeoGebra que se suben (la comprobación con <code>Máximo</code> y <code>Mínimo</code> queda como pregunta con respuesta); la sintaxis de GeoGebra con "extremo inferior" y "extremo superior", que se reemplaza por un ejemplo, <code>Máximo(f, -2, 0)</code>; "borde de la playa", que pasa a "orilla".</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Nombre del máximo en el intervalo.</strong> La ruta dice "máximo y mínimo en un intervalo cerrado" y no usa "global". La ficha propone "máximo de \(f\) en el intervalo" como nombre principal y "máximo global en el intervalo" solo como sinónimo; si el curso prefiere "absoluto" o "global", hay que fijarlo para toda la unidad.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

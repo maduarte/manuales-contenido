@@ -1,0 +1,310 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A2 L06</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A2 L6 · Operación al límite</h1>
+<p class="lead">Lección 6 de la Actividad 2 de la Unidad 2 del curso implementado, base de U2T3L5 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-6-operación-al-límite"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T3L5"><i></i>Propuesta nueva · U2T3L5</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A2_Lección6</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Argumentar las propiedades algebraicas para el cálculo de límites y utilizarlas en el estudio de diferentes tipos de funciones.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular límites en un punto de sumas, restas, productos, cocientes y potencias de funciones cuyos límites se conocen, evaluando cuando la función está definida en el número, y factorizando y simplificando cuando el numerador y el denominador tienden a 0; y reconocer cuándo las propiedades no se pueden usar.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo, como la L5 y la L6 del Tema 1. Es la U2T3L5 de la ruta nueva. Lleva al límite en un punto las propiedades que el Tema 1 argumentó al infinito, y agrega la estrategia de factorizar y simplificar.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante usa las propiedades de los límites cuando \(x \to a\). Si \(\lim_{x \to a} f(x) = F\) y \(\lim_{x \to a} g(x) = G\), con \(F\) y \(G\) números, entonces:</p>
+<ul>
+<li><strong>Propiedad de la suma:</strong> \(\lim_{x \to a} \left( f(x) + g(x) \right) = F + G\).</li>
+<li><strong>Propiedad de la resta:</strong> \(\lim_{x \to a} \left( f(x) - g(x) \right) = F - G\).</li>
+<li><strong>Propiedad del producto:</strong> \(\lim_{x \to a} \left( f(x) \cdot g(x) \right) = F \cdot G\).</li>
+<li><strong>Propiedad del cociente:</strong> \(\lim_{x \to a} \dfrac{f(x)}{g(x)} = \dfrac{F}{G}\), si \(G \neq 0\).</li>
+</ul>
+<p>Del producto obtiene la potencia: si \(n\) es un entero positivo, el límite de \(\left( f(x) \right)^n\) es \(F^n\), y si además \(F \neq 0\), el de \(\frac{1}{\left( f(x) \right)^n}\) es \(\frac{1}{F^n}\).</p>
+<p>Sabe que \(\lim_{x \to a} x = a\) y que el límite de una constante es la constante. Con eso y las propiedades, el límite de un polinomio o de una función racional en un número donde el denominador no vale 0 es el valor de la función en ese número: \(\lim_{x \to 5} \left( 3x - x^2 + \frac{5}{x} \right) = 15 - 25 + 1 = -9\). Para las raíces acepta lo mismo mirando su gráfico.</p>
+<p>Sabe que las propiedades piden las mismas condiciones que al infinito, y qué pasa cuando una no se cumple:</p>
+<ul>
+<li><strong>Si una función no tiene límite, la propiedad no dice nada, y la operación puede tener límite o no.</strong> \(\frac{1}{x}\) no tiene límite en 0 (L4). \(3x - x^2 + \frac{5}{x}\) tampoco, mientras que \(\left( 2 + \frac{1}{x} \right) - \frac{1}{x}\) vale 2 y \(x \cdot \frac{1}{x}\) vale 1 para todo \(x \neq 0\), así que sus límites en 0 son 2 y 1.</li>
+<li><strong>Si el denominador tiende a 0 y el numerador a un número distinto de 0, el cociente no tiene un límite que sea un número.</strong> Si lo tuviera, el numerador, que es el cociente por el denominador, tendería a ese límite por 0, o sea a 0. En una función racional es el caso de la asíntota vertical de la L4: \(\frac{1}{x^2}\) diverge a infinito por los dos lados de 0, y \(\frac{x + 1}{x - 2}\) diverge a menos infinito por la izquierda de 2 y a infinito por la derecha, así que no tiene límite.</li>
+<li><strong>Si el numerador y el denominador tienden a 0, el límite puede existir.</strong> Ante \(\frac{x^2 - 1}{x - 1}\) en \(x = 1\) ya no escribe "\(\frac{0}{0}\), no existe" ni "da 0". Factoriza: para \(x \neq 1\), la expresión vale \(x + 1\), así que el límite es 2. Simplificar está permitido porque el límite mira los \(x\) cercanos a 1 y distintos de 1. La función sigue sin estar definida en 1: su gráfico es la recta \(y = x + 1\) con un hueco en \((1, 2)\).</li>
+</ul>
+<p>Calcula con esa estrategia la pendiente que la L1 leyó en una tabla: para \(x \neq 1\), \(m(x) = \frac{(2x - 0.8x^2) - 1.2}{x - 1} = 1.2 - 0.8x\), y \(\lim_{x \to 1} m(x) = 0.4\).</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Por qué se puede evaluar el límite de una raíz, de una exponencial o de un logaritmo: la continuidad, en la L2 del Tema 4.</li>
+<li>Los cocientes de polinomios cuando \(x\) tiende a infinito: L6 del Tema 1.</li>
+<li>Los límites en un punto en modelos de situaciones: L6 del Tema 3, la práctica del tema.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<p>Las propiedades se nombran igual que en el Tema 1 ("propiedad de la suma", "de la resta", "del producto" y "del cociente"), y los límites de sumas y restas se escriben con paréntesis. El límite en un punto se describe con la frase del Tema 3: "cuando \(x\) está suficientemente cerca de \(a\), sin ser \(a\), todos los valores de \(f(x)\) quedan tan cerca de \(L\) como queramos".</p>
+<ol type="1">
+<li><strong>Activación.</strong> Tres diapositivas: las cuatro propiedades al infinito con sus condiciones, recuperadas de la Sistematización de la L5 del Tema 1; la frase del límite en un punto; y la factorización por factor común y la de una cuadrática, con \(x^2 - 5x + 4 = (x - 1)(x - 4)\). Una pregunta recupera de la L4 el cociente \(\frac{x^2 - 1}{x - 1}\), que no está definido en 1 y cuyos valores se acercan a 2, y deja abierto cómo calcularlo.</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre funciones (decisión 2 del plan). La pendiente de la colina vuelve al final de la Construcción.</li>
+<li><strong>Construcción, las propiedades en un punto.</strong> Con el recurso de tablas <code>rxr853g4</code>, en \(a = 1\), el estudiante mira \(x^2\), \(\frac{1}{x}\) y \(3x - x^2 + \frac{5}{x}\) por la izquierda y por la derecha: sus valores se acercan a 1, 1 y 7. Pregunta: ¿valen en un punto las propiedades del Tema 1? Las respuestas se comprueban con la tabla.</li>
+<li><strong>Construcción, evaluar.</strong> Como \(\lim_{x \to a} x = a\), las propiedades dan el límite de un polinomio o de una función racional evaluando, si el denominador no vale 0 en el número. El estudiante lo hace con \(3x - x^2 + \frac{5}{x}\) en \(a = 5\): \(-9\). Una línea dice que con las raíces pasa lo mismo y que la razón llega con la continuidad, en el Tema 4.</li>
+<li><strong>Construcción, cuando una función no tiene límite.</strong> En \(a = 0\), \(\frac{1}{x}\) no tiene límite, y \(3x - x^2 + \frac{5}{x}\) tampoco. Una pregunta pone a prueba la generalización "si una no tiene límite, la operación tampoco": \(\left( 2 + \frac{1}{x} \right) - \frac{1}{x}\) y \(x \cdot \frac{1}{x}\) tienen límite en 0. Cierre: si una condición no se cumple, la propiedad no dice cuál es el límite.</li>
+<li><strong>Construcción, el cociente.</strong> Si el denominador tiende a 0, la propiedad del cociente no se puede usar, y hay dos casos. Con el numerador tendiendo a un número distinto de 0, el cociente no tiene un límite que sea un número: \(\frac{x + 1}{x - 2}\) en 2, con su asíntota vertical de la L4.</li>
+<li><strong>Construcción, obstáculo.</strong> Con el numerador también tendiendo a 0, se vuelve a \(\frac{x^2 - 1}{x - 1}\). La respuesta esperable es "\(\frac{0}{0}\), no existe" o "da 0". La tabla en 0.9, 0.99, 0.999, 1.001, 1.01 y 1.1 da 1.9, 1.99, 1.999, 2.001, 2.01 y 2.1. Se factoriza el numerador, se simplifica para \(x \neq 1\) y se calcula el límite: 2. Una pregunta pide explicar por qué se puede simplificar si la función no está definida en 1, y el gráfico muestra la recta con el hueco. El caso del paso 6 queda como contraste: \(\frac{0}{0}\) puede dar un hueco, y un número distinto de 0 sobre 0 da una asíntota vertical.</li>
+<li><strong>Construcción, la estrategia.</strong> El ejemplo resuelto actual, \(\frac{x^3 - 5x^2 + 4x}{x - 1}\), con límite \(-3\) en 1, en pasos que el estudiante completa: factor común, factorizar la cuadrática, simplificar y evaluar. Después aplica la estrategia por su cuenta a \(g(x) = \frac{x^3 - \frac{11}{5}x^2 + \frac{2}{5}x}{x - 2}\), corregida (ver Errores): \(g(x) = x\left(x - \frac{1}{5}\right)\) para \(x \neq 2\), y el límite en 2 es \(\frac{18}{5} = 3.6\).</li>
+<li><strong>Construcción, cierre.</strong> La pendiente de la secante de la L1: \(m(x) = \frac{(2x - 0.8x^2) - 1.2}{x - 1}\). El numerador vale \(-0.8(x - 1)(x - 1.5)\), así que \(m(x) = 1.2 - 0.8x\) para \(x \neq 1\), y el límite es 0.4, el número que la L1 había leído en la tabla.</li>
+<li><strong>Sistematización.</strong> Diapositivas con las cuatro propiedades y sus condiciones, la potencia, el cálculo evaluando, los dos casos del denominador que tiende a 0 y la estrategia de factorizar y simplificar.</li>
+<li><strong>Práctica.</strong> Los límites en 3 de \(f(x) = 2x^2 - 4x\), \(g(x) = \frac{15}{x + 2}\) y \(h(x) = \frac{6 - x^2}{x}\), y los siete límites que los combinan, con paréntesis; las cuatro preguntas de las funciones misteriosas, con la retroalimentación corregida; y el gráfico de \(\frac{x^3 + x^2 - 4x - 4}{x - 2}\), corregido, para leer \(f(0) = 2\) y los límites en 2 y después calcularlos factorizando: el numerador es \((x - 2)(x^2 + 3x + 2)\) y el límite es 12.</li>
+<li><strong>Ticket.</strong> Los cuatro límites actuales, con paréntesis, y una pregunta que pide decidir cómo se calcula cada límite: \(\lim_{x \to 3} \frac{x^2 - 4}{x - 2}\) evaluando (5), \(\lim_{x \to 2} \frac{x^2 - 4}{x - 2}\) factorizando (4), y \(\lim_{x \to 2} \frac{x + 2}{x - 2}\), que no tiene límite.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase tiene las piezas que pide la ruta: tablas para conjeturar, las propiedades con la condición del cociente, el cálculo evaluando, las funciones misteriosas y la estrategia de factorizar. Le faltan el obstáculo de "\(\frac{0}{0}\)" y la distinción entre los dos casos de denominador que tiende a 0. Se apoya entera en el criterio de los decimales, que la ruta nueva deja fuera, y vuelve a conjeturar desde cero propiedades que el Tema 1 ya argumentó. Tiene dos errores de enunciado que dejan preguntas sin respuesta.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Tabla de \(f\), \(g\) y \(h\) cerca de 1: cuáles convergen, oscilan o tienen límite; gráfico de un cociente con un hueco en 2</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1)</td>
+<td>\(x^2 - 1\) en 2 con tabla y con las propiedades; recurso de tablas en \(r = 1\) y \(r = 0\); calcular en 5; conjetura de la suma y el producto</td>
+<td>10</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: propiedades</td>
+<td>Suma, resta, producto, cociente y potencias; límite de una racional evaluando</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Justificar dos límites en 3; siete límites combinados; cuatro sobre funciones misteriosas</td>
+<td>7</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2)</td>
+<td>Ejemplo resuelto de \(\frac{x^3 - 5x^2 + 4x}{x - 1}\); \(g(x)\) en 2</td>
+<td>3</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables sobre la definición por decimales y las propiedades</td>
+<td>7 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Cuatro límites, dos de ellos factorizando</td>
+<td>4 huecos</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>Todo se apoya en el criterio de los decimales.</strong> El Recordemos, las preguntas 1, 2, 4 y 7 del primer Aprendamos juntos y la Sistematización definen el límite como que "se van fijando cada vez más decimales de \(f(x)\)". La ruta nueva lo descarta en la L1 del tema.</li>
+<li><strong>Las propiedades se conjeturan desde cero.</strong> La Toma nota dice "del mismo modo como lo hicimos para los casos en que \(x\) tiende infinito", pero la clase no parte de ahí: diez preguntas reconstruyen con tablas lo que el Tema 1 ya argumentó, y ninguna pregunta usa las condiciones que el Tema 1 dejó.</li>
+<li><strong>No hay obstáculo.</strong> El cociente que da \(\frac{0}{0}\) se resuelve entero en un ejemplo antes de que el estudiante lo intente, y la respuesta "\(\frac{0}{0}\), no existe" nunca se pone en juego. La pregunta "¿por qué no podemos aplicar la propiedad del cociente?" es abierta y no tiene respuesta esperada.</li>
+<li><strong>Falta la distinción entre los dos casos de denominador que tiende a 0.</strong> La clase no dice que un número distinto de 0 sobre 0 no tiene límite y que \(\frac{0}{0}\) puede tenerlo, que es lo que conecta esta clase con la asíntota vertical y el hueco de la L4.</li>
+<li><strong>La clase sugiere una regla falsa.</strong> Las preguntas 7 y 8 del primer Aprendamos juntos explican que \(3x - x^2 + \frac{5}{x}\) no tiene límite en 0 "porque" \(\frac{5}{x}\) no lo tiene. Nada lo matiza, y la descripción de la lección en la ruta del curso implementado lo escribe como regla: "cuando una de las funciones no tiene límite, la operación tampoco lo tiene". \(x \cdot \frac{1}{x}\) lo refuta.</li>
+<li><strong>La justificación de evaluar es parcial.</strong> El primer Aprendamos juntos promete justificar el cálculo evaluando para polinomios, racionales y raíces, y la Toma nota lo justifica solo para las racionales. Las raíces quedan sin decir.</li>
+<li><strong>El Recordemos supone la L5, que sale.</strong> Pregunta qué funciones "oscilan en torno a un valor" y mezcla \(g\), que oscila y tiende a 0, con \(h\), que oscila sin acercarse a un número.</li>
+<li><strong>La pendiente de la L1 no vuelve.</strong> Es el problema con que abre la actividad, y esta es la clase que permite calcularla.</li>
+<li><strong>La Práctica va antes de la estrategia de factorizar</strong>, así que no la ejercita; el Ticket sí la pide.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Recordemos, pregunta 2: el enunciado no calza con el gráfico.</strong> Dice \(f(x) = \frac{x^3 + x^2 - 4x + 4}{x - 2}\). Con \(+4\), el numerador vale 8 en \(x = 2\), \(f(0) = -2\) y la función diverge en 2, así que las claves \(f(0) = 2\) y \(\lim_{x \to 2} f(x) = 12\) serían falsas. El gráfico y las claves son de \(\frac{x^3 + x^2 - 4x - 4}{x - 2} = x^2 + 3x + 2\), para \(x \neq 2\). Hay que cambiar el signo del último término.</li>
+<li><strong>Segundo Aprendamos juntos: \(g(x)\) no tiene respuesta correcta.</strong> Con el numerador \(x^3 - \frac{11x^2}{5} - \frac{2x}{5}\), que vale −1.6 en \(x = 2\), \(g\) no tiene límite en 2. La alternativa marcada, \(\frac{x\left(x - \frac{11}{5}\right)(x - 2)}{x - 2}\), no es equivalente: su numerador es \(x^3 - \frac{21}{5}x^2 + \frac{22}{5}x\). La clave 3.6 corresponde al numerador \(x^3 - \frac{11}{5}x^2 + \frac{2}{5}x = x\left(x - \frac{1}{5}\right)(x - 2)\). Hay que corregir el numerador (y la imagen de la pista, que lo repite), la alternativa correcta y los distractores, que tampoco son factorizaciones del numerador dado.</li>
+<li><strong>Tabla de \(x^2 - 1\).</strong> En \(x = 1.99\) dice 2.601; es 2.9601. "\(=3)\)" tiene un paréntesis de más.</li>
+<li><strong>Retroalimentaciones.</strong> La de las preguntas 1 y 2 de la Práctica dice "tanto \(g(x)\) como \(f(x)\)", y el segundo cálculo es de \(h\); escribe <code>\lim\limits{x\to 3}</code>, sin el guion bajo. La de \(\frac{p(x)}{q(x)}\) dice que tiene "una asíntota en \(x = 0\) o diverge oscilando" y concluye sobre \(x \to 0\); el número es −1, y el argumento correcto es el del producto (Logro).</li>
+<li><strong>Funciones misteriosas, \(\frac{p(x)}{q(x)}\).</strong> La clave "No existe el límite" es correcta si diverger cuenta como no tener límite. Con la notación del curso, el cociente podría diverger a infinito por los dos lados, y entonces se anotaría \(\lim_{x \to -1} \frac{p(x)}{q(x)} = \infty\). La alternativa debe decir "No tiene un límite que sea un número".</li>
+<li><strong>Notación.</strong> \(g(x)^4(x)\), \(h(x)^-2(x)\) y \(\left(\frac{x^3 - x}{x + 1}\right)^-1\), sin llaves en el exponente y con un "\((x)\)" de más; límites de sumas sin paréntesis en toda la clase (\(\lim_{x \to 3} f(x) + g(x) - h(x)\)); "\(1 \cdot -3\)"; decimales con coma (1,25; 0,75); la Toma nota y la Sistematización usan \(r\) y la ruta nueva, \(a\).</li>
+<li><strong>Redacción.</strong> "tienen cada una límite un límite conocido"; "Además, si es \(F \neq 0\) y se cumple"; "el posible calcular"; "calcula los siguientes los límites"; "los siguiente límites"; "\(x\) tiende infinito". En el guion, LaTeX roto (<code>\\(1)\\:</code>, <code>\\(x)\\ tiende</code>, <code>\lim_{x\to r f(x)</code>).</li>
+<li><strong>Guion y Moodle.</strong> El guion indica que la segunda fila del verdadero o falso en \(r = 1\) va marcada de antemano; en Moodle las cuatro filas son preguntas.</li>
+<li>Se verificaron y están correctas las claves de la tabla del Recordemos (\(f(x) = 8^x\) tiende a 8; \(g(x) = (x - 1)\operatorname{sen}\frac{1}{x - 1}\) tiende a 0), de los verdadero o falso, del límite en 5 (\(-9\)), de los siete límites combinados (9, 18, 81, 1, 10, 3 y −18), de las funciones misteriosas, del ejemplo resuelto (\(-3\)) y del Ticket (0.75, 0.5625, 2 y 0.5).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>rxr853g4</code>, tablas de \(x + 2x\), \(x^2\), \(\frac{1}{x}\) y \(3x - x^2 + \frac{5}{x}\) por la izquierda y por la derecha de un \(r\) que el estudiante elige. Se reutiliza, con \(x + 2x\) cambiada por una suma que no se reduzca a un término, y mostrando los valores con suficientes cifras para que no aparezcan como el límite.</li>
+<li><strong>Imágenes:</strong> el gráfico del cociente con hueco en 2 (en Drive), que se reutiliza en la Práctica; la tabla de \(x + 2x\) (en Drive), que sale con el criterio de los decimales; la imagen de la pista del numerador de \(g\), que hay que rehacer. Hacen falta dos gráficos nuevos: la recta \(y = x + 1\) con el hueco en \((1, 2)\) y \(\frac{x + 1}{x - 2}\) con su asíntota vertical.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el recurso de tablas, en \(a = 1\), \(a = 5\) y \(a = 0\); el cálculo evaluando en 5; la Toma nota de las propiedades, con la potencia y sin el criterio de los decimales; el ejemplo resuelto de \(\frac{x^3 - 5x^2 + 4x}{x - 1}\), convertido en pasos que completa el estudiante; \(g(x)\), corregida; la Práctica completa, con paréntesis y la retroalimentación corregida; el gráfico del Recordemos, corregido y llevado a la Práctica; los cuatro límites del Ticket.</li>
+<li><strong>Sale:</strong> el criterio de los decimales en el Recordemos, el Aprendamos juntos, la Toma nota y la Sistematización; la tabla de \(f\), \(g\) y \(h\) del Recordemos, que supone las funciones que oscilan de la L5; las preguntas abiertas sobre los decimales de \(x + 2x\); la conjetura de la suma y el producto desde cero, que se reemplaza por la pregunta de si valen las propiedades del Tema 1; la Sistematización de desplegables.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Por qué se evalúa.</strong> La ruta (idea 1 de la L5 del Tema 3) dice que la razón llega con la continuidad. La clase implementada ya la da para polinomios y racionales con las propiedades y \(\lim_{x \to a} x = a\), y es un argumento corto. La propuesta lo deja aquí para polinomios y racionales, y deja las raíces para el Tema 4. Si se acepta, la idea 1 de la ruta cambia.</li>
+<li><strong>Dos ideas que la ruta no trae.</strong> La potencia de una función, que el Ticket usa y que la L6 del Tema 1 trae al infinito, y el caso de un número distinto de 0 sobre 0, que une esta clase con la L4. Si entran, la ruta suma una línea a la idea 2 y una idea entre la 3 y la 4.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

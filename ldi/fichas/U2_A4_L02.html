@@ -1,0 +1,336 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A4 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A4 L2 · Continuidad de funciones</h1>
+<p class="lead">Lección 2 de la Actividad 4 de la Unidad 2 del curso implementado, base de U2T4L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-continuidad-de-funciones"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T4L2"><i></i>Propuesta nueva · U2T4L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A4_Lección2_Continuidad_puntual</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Construir una definición, basada en la noción de límite, para continuidad puntual y en un intervalo. Usar esta definición para analizar la continuidad de algunas funciones simples, y a partir de ellas, deducir la continuidad de funciones más complejas y calcular límites.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Decidir si una función es continua en un número de su dominio comprobando que su límite exista y sea igual al valor de la función; decidir si es continua en un intervalo contenido en su dominio; y reconocer las funciones conocidas como continuas para calcular límites evaluando.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de precisión. La clase convierte la noción de la L1 (no tener saltos) en una definición con el límite del Tema 3.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante escribe la definición:</p>
+<blockquote>
+<p>\(f\) es continua en un número \(r\) de su dominio si \(\lim_{x \to r} f(x) = f(r)\).</p>
+</blockquote>
+<p>La lee con la frase del Tema 3: cuando \(x\) está suficientemente cerca de \(r\), todos los valores de \(f(x)\) quedan tan cerca de \(f(r)\) como queramos. Es la versión precisa de "cuando \(x\) cambia poco, \(f(x)\) cambia poco" de la L1.</p>
+<p>Comprueba la definición en tres pasos, en gráficos y en funciones por tramos: que \(r\) esté en el dominio, que los dos límites laterales sean el mismo número, y que ese número sea \(f(r)\). Reconoce los dos modos de fallar: un salto, con límites laterales distintos, y un punto suelto, con el límite distinto del valor de la función.</p>
+<p>Sabe que la continuidad se pregunta solo en números del dominio. \(\frac{1}{x}\) es continua en cada número de su dominio, aunque su gráfico tenga dos partes: 0 no está en el dominio, así que no es un número donde la función sea discontinua.</p>
+<p>Decide si una función es continua en un intervalo: tiene que ser continua en cada número del intervalo, y para eso el intervalo tiene que estar dentro de su dominio. \(\frac{1}{x}\) es continua en \([1, 5]\) y no lo es en \([-1, 1]\).</p>
+<p>Reconoce como continuas en su dominio a las constantes, a la identidad, a los polinomios y a las funciones racionales, y lo argumenta con las propiedades de los límites. Acepta, observando sus gráficos, que la raíz cuadrada, las exponenciales y los logaritmos son continuos en su dominio, y que la composición de funciones continuas es continua.</p>
+<p>Calcula un límite evaluando cuando la función es continua en ese número: \(\lim_{x \to 3} (x^3 + 2x^2 - 5x) = 30\) y \(\lim_{x \to 0} \log_{10}(x^2 + 10) = 1\). Sabe que evaluar no sirve si el número no está en el dominio: en \(\lim_{x \to 1} \frac{x^2 - 1}{x - 1}\) hay que simplificar primero, y el límite es 2.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Usar la continuidad en un intervalo cerrado para asegurar que una ecuación tiene solución: A4 L3, U2T4L3 de la ruta nueva.</li>
+<li>Ajustar un parámetro para que una función por tramos sea continua: U2T4L4 (práctica nueva) y la ejercitación U2T4L5.</li>
+<li>Las propiedades de los límites en un punto y la simplificación algebraica: U2T3L5. Esta clase las usa.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se recupera de U2T3L3 que el límite existe si los dos límites laterales existen y son iguales, con el gráfico actual (límites laterales 2 y 8 en \(x = 3\), \(f(3) = 8\)), y de la L1 los saltos del estacionamiento y del corte eléctrico.</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre funciones (decisión 2 del plan).</li>
+<li><strong>Construcción, los tramos se juntan.</strong> Un GeoGebra con una función por tramos en \(x = 4\) y dos deslizadores, como pide la ruta: uno mueve el gráfico de un tramo y el otro fija \(f(4)\). Con el primero el estudiante junta los dos tramos: los límites laterales coinciden y el límite existe. Con el segundo saca \(f(4)\) de ahí: queda un punto suelto, el límite existe y la función no es continua en 4. Una pregunta abierta pide las condiciones para que no haya salto ni punto suelto.</li>
+<li><strong>Construcción, la definición.</strong> Una cápsula con la definición, los tres pasos de la comprobación, la lectura con la frase del Tema 3 y los dos modos de fallar. La Práctica de la versión implementada (los gráficos de \(f\) y \(g\) en \(x = -1\)) entra aquí, sin los rótulos con coordenadas.</li>
+<li><strong>Construcción, obstáculo.</strong> Un diálogo: un personaje dice que \(\frac{1}{x}\) no es continua porque su gráfico tiene dos partes y hay que levantar el lápiz. El otro le pregunta en qué número sería discontinua. En 0 la definición no se aplica, porque 0 no está en el dominio; en cualquier otro número \(r\), \(\lim_{x \to r} \frac{1}{x} = \frac{1}{r}\). Se cierra con la frase de la L1: hablaba de funciones definidas en todo un intervalo, y \(\frac{1}{x}\) no está definida en todo \([-1, 1]\).</li>
+<li><strong>Construcción, intervalos.</strong> La continuidad en un intervalo, con \(\frac{1}{x}\) en \([1, 5]\) y en \([-1, 1]\), y las dos tablas de verdadero o falso de la Práctica actual: la función por tramos con dominio \(\mathbb{R} - \{-1\}\) y \(g(x) = -\frac{x^2}{x^2 - 100} + 5\).</li>
+<li><strong>Construcción, funciones conocidas.</strong> La identidad y las constantes se comprueban con la definición. Con las propiedades de los límites del Tema 3 se argumenta que la suma, la resta, el producto y el cociente de funciones continuas son continuos, este último donde el denominador no vale 0. De ahí, los polinomios y las funciones racionales. Para la raíz cuadrada, el gráfico de \(x^2\) con \(x \ge 0\) reflejado en la recta \(y = x\). Las exponenciales, los logaritmos y la composición se aceptan observando sus gráficos.</li>
+<li><strong>Construcción, calcular evaluando.</strong> Cuatro límites que se calculan evaluando (30, −10, 1 y 2, los de la versión implementada) y uno que no: \(\lim_{x \to 1} \frac{x^2 - 1}{x - 1}\), donde 1 no está en el dominio. Con esto se justifica lo que hacía U2T3L5 al evaluar.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la definición, los tres pasos, los dos modos de fallar, la continuidad en un intervalo y la lista de funciones continuas en su dominio.</li>
+<li><strong>Práctica.</strong> \(\lim_{x \to 2} \sqrt{\frac{x^3 + x}{2x + 1}} = \sqrt{2}\), \(\lim_{x \to 0} \log_{10}(x^2 + 10) = 1\) y \(\lim_{x \to 1} 2^{x^2} = 2\), con una sola pregunta abierta por función. Una función por tramos donde el estudiante decide en qué números es continua.</li>
+<li><strong>Ticket.</strong> El Ticket actual con \(f(x) = \log_{10}\left(\frac{x^3 + x^2 + x + 1}{2^x + 9}\right)\), más una pregunta sobre un número que no está en el dominio de una función, como \(x = -1\) en esa misma \(f\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega a la definición, la usa en gráficos y argumenta qué funciones son continuas. Su recurso no deja ver la tercera condición de la definición, y la idea que distingue a esta clase de la L1 (la continuidad se pregunta solo en el dominio) se afirma en una cápsula sin que ninguna pregunta la ponga a prueba.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Límites laterales y existencia del límite; leer un gráfico con un salto en 3</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación</td>
+<td>GeoGebra con un parámetro \(P\) que mueve los dos tramos; límites laterales y continuidad con \(P = -2\) y \(P = 1\); pregunta abierta por las condiciones</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Definición, continuidad por la derecha y por la izquierda, discontinua, solo en el dominio</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Dos gráficos en \(x = -1\): límites laterales, valor y continuidad</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Calcular un límite suponiendo la continuidad; suma, resta, producto y cociente de funciones continuas</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Continuidad en intervalos abiertos, cerrados y en el dominio</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Dos tablas de verdadero o falso sobre intervalos</td>
+<td>2</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Identidad, constantes, potencias, polinomios y racionales; dos límites</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Continuidad de las funciones inversas: raíz, exponencial y logaritmo</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Composición de funciones continuas</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Un ejemplo resuelto y dos límites por composición</td>
+<td>6</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>8 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Dominio, continuidad y límite de una composición</td>
+<td>4</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El recurso no muestra el punto suelto.</strong> El parámetro \(P\) mueve los dos tramos a la vez, y \(f(4)\) es siempre el valor del tramo de la derecha. Nunca aparece un límite que existe y es distinto de \(f(4)\), así que la condición \(\lim_{x \to r} f(x) = f(r)\) se reduce, en todo lo que el estudiante ve, a que los límites laterales coincidan. La ruta ya pide un segundo deslizador.</li>
+<li><strong>No hay obstáculo.</strong> "Solo tiene sentido preguntar por la continuidad en un número del dominio" aparece al final de la Toma nota, y "\(\frac{1}{x}\) es continua en su dominio" es un desplegable con la respuesta "es". Nadie sostiene lo que la L1 dejó instalado: que una función con dos partes, o con una asíntota, es discontinua.</li>
+<li><strong>La Práctica de intervalos afirma sin explicar.</strong> La función por tramos tiene "un salto en \(x = -1\)" y es "continua en su dominio", las dos verdaderas. La retroalimentación no explica cómo conviven, que es justo lo que hay que entender.</li>
+<li><strong>Se calcula antes de justificar.</strong> La primera pregunta de 2.5 pide un límite "suponiendo que la función es continua", antes de que la clase tenga con qué saberlo.</li>
+<li><strong>La regla de las inversas se enuncia sin condición.</strong> "Si \(f\) es continua en \(r\), su inversa, si existe, será continua en \(f(r)\)" necesita que \(f\) esté definida en un intervalo. La ruta deja la raíz, la exponencial y el logaritmo como continuos observando sus gráficos, y la regla general sale.</li>
+<li><strong>Los rótulos regalan las respuestas.</strong> Los gráficos de \(f\) y \(g\) en la Práctica 2.4 rotulan \((-1, 3.7)\) y \((-1, 1.7)\).</li>
+<li><strong>La Práctica 2.11 repite.</strong> Cada función pide decidir si es continua, si el límite es el valor y calcular el valor, con dos preguntas abiertas casi iguales.</li>
+<li><strong>Léxico.</strong> "Continuidad puntual" en el objetivo. Las alternativas de los intervalos mezclan \(]0, \infty)\) con \(]0, \infty[\) (decisión 18).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Dominio y recorrido de \(10^x\) y \(\log_{10} x\).</strong> El Exploremos de 2.9 dice \(f: \mathbb{R} \to [0, \infty)\) y \(f^{-1}: [0, \infty) \to \mathbb{R}\). Es \(]0, \infty[\) en los dos: \(10^x\) nunca vale 0 y \(\log_{10} 0\) no existe. La pregunta 3 de la misma sección tiene la clave correcta, \(]0, \infty)\), y el Exploremos la contradice.</li>
+<li><strong>Tramos traslapados en el guion.</strong> En la Práctica 2.7, el tercer tramo dice "si \(x \le 1\)" y se traslapa con los otros dos. Moodle lo corrigió a \(x \ge 1\).</li>
+<li><strong>Evaluación de la Actividad 4, que alimenta la ejercitación.</strong> La pregunta 4 dice que \(x^3 + 1\) es continua en \(x = 1\) por ser la inversa de \(\sqrt[3]{x - 1}\); la inversa es continua en \(f(1) = 0\), no en 1 (en 1 lo es por ser un polinomio). La pregunta 1 escribe \(]3, \infty]\).</li>
+<li><strong>Redacción y notación.</strong> "continúa" por "continua" en los dos Exploremos de 2.7; "se anuma"; "una la función"; "ó"; en el guion, LaTeX roto (<code>=\(\lim`, `x\tor^+`, `(x=-1.\)</code>, <code>\sqrt{x^2+1}</code> sin delimitadores, una llave de más en \(g(x)\)) y \([0,\infty))\) con un paréntesis de más.</li>
+<li><strong>El recurso <code>jb32rmbm</code> no se abrió</strong>, así que las claves que dependen de él (6 y 0 con \(P = -2\); 3 y 3 con \(P = 1\)) no se verificaron. Queda reemplazado por el recurso de dos deslizadores.</li>
+<li>Se verificaron y están correctas las demás claves: el Recordemos, los gráficos de \(f\) y \(g\) en \(x = -1\), \(\frac{4}{5}\), las dos tablas de intervalos (con \(x \ge 1\)), 30, −10, el dominio de \(10^x\) y de \(\log_{10} x\), \(\sqrt{2}\), 1, 2 y el Ticket (el dominio de \(f\) es \(x &gt; -1\) y \(f(0) = \log_{10} 0.1 = -1\)).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>jb32rmbm</code> (la función por tramos con el parámetro \(P\)); hay que rehacerlo con dos deslizadores.</li>
+<li><strong>Imágenes:</strong> el gráfico del Recordemos; las tres ilustraciones de la Toma nota (continua, continua por la derecha y por la izquierda); los gráficos de \(f\) y \(g\) en \(x = -1\), sin los rótulos de coordenadas; los gráficos de las dos tablas de intervalos; la identidad; \(x^2\) y \(\sqrt{x}\) reflejados; \(10^x\) y los cuatro candidatos a \(\log_{10} x\). Se reutilizan, redibujados en la paleta MatCon.</li>
+<li><strong>Material de <code>Reciclaje A4</code>:</strong> propuestas para nombrar la discontinuidad evitable con \(\frac{x^2 - 1}{x - 1}\) (con una errata: dice que la función es igual a \(x + 1\) "para \(x \ne 0\)", y es para \(x \ne 1\)) y un ejercicio con dos funciones desconocidas continuas en 10. Pueden ir a la ejercitación.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; la pregunta abierta por las condiciones; la definición de la Toma nota; los gráficos de \(f\) y \(g\) en \(x = -1\); las dos tablas de intervalos, con una retroalimentación que explique el salto fuera del dominio; los argumentos con la identidad, las constantes y las operaciones; la raíz por reflexión; los límites que se calculan evaluando; el Ticket, con una pregunta más.</li>
+<li><strong>Sale:</strong> el recurso de un solo parámetro; el límite "suponiendo que es continua" antes de justificarlo; la regla general de las inversas; las preguntas de dominio de \(10^x\) y \(\log_{10} x\), que son de la Unidad 1; una de las dos preguntas abiertas de cada función en 2.11.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si se conserva la continuidad por la derecha y por la izquierda.</strong> La ruta la omite. La necesita el teorema de Bolzano de la L3, que pide continuidad en \([a, b]\), y lo necesita el montañista, cuya bajada solo está definida desde las 9 horas. Sin ella, "continua en \([a, b]\)" exige límites por los dos lados en \(a\) y en \(b\), y deja fuera a \(\sqrt{x}\) en \([0, 4]\). La propuesta es una frase: en un extremo del intervalo basta el límite por el lado de adentro.</li>
+<li><strong>Si se dice "salto" en un número fuera del dominio.</strong> La función por tramos de 2.7 tiene límites laterales 2 y 1 en \(-1\), que no está en su dominio. Con la L1 tiene un salto ahí, y con esta clase es continua en su dominio. Se puede conservar y explicarlo, o reservar "salto" para números del dominio y cambiar la función.</li>
+<li><strong>Si el punto suelto se nombra</strong> "discontinuidad evitable", como propone <code>Reciclaje A4</code>. La ruta no lo nombra.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

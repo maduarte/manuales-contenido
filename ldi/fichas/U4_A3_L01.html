@@ -1,0 +1,360 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U4 A3 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U4 A3 L1 · Interpretación física de la integral</h1>
+<p class="lead">Lección 1 de la Actividad 3 de la Unidad 4 del curso implementado, base de U4T3L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-interpretación-física-de-la-integral"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U4.html#U4T3L1"><i></i>Propuesta nueva · U4T3L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U4_A3_Clase 1_AplicacionesIntegral</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Interpretar el área bajo la curva para un gráfico asociado a una razón de cambio y aplicar la integral en este tipo de contextos.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Interpretar la integral de una razón de cambio como el cambio neto de la cantidad, con sus unidades; distinguir el desplazamiento, que es la integral de la velocidad, de la distancia recorrida; y calcular la distancia recorrida separando el intervalo donde la velocidad cambia de signo.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de aplicación. Es la lección U4T3L1 de la ruta nueva: lee el Teorema Fundamental del Cálculo (Tema 2, L3) como una afirmación sobre cantidades que cambian.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe que si \(F' = f\), entonces \(\int_a^b f(t)\,dt = F(b) - F(a)\): la integral de una razón de cambio es el <strong>cambio neto</strong> de la cantidad entre \(a\) y \(b\). Lo reconoce en cuatro registros:</p>
+<ul>
+<li><strong>Expresión:</strong> con la velocidad \(v(t) = 20 - 10t\) de una bala y su posición \(s(t) = 20t - 5t^2\), calcula \(\int_0^3 v(t)\,dt = s(3) - s(0) = 15\).</li>
+<li><strong>Gráfico:</strong> lee la integral como el área sobre el eje menos el área bajo el eje.</li>
+<li><strong>Tabla:</strong> estima un cambio neto con mediciones de la razón de cambio, uniendo los puntos con segmentos, como en la L4 del Tema 1.</li>
+<li><strong>Contexto:</strong> dice qué mide una integral y en qué unidad, multiplicando las unidades de los ejes: megawatt por hora da megawatt-hora (MWh), \(\frac{\text{m}^3}{\text{min}}\) por minuto da \(\text{m}^3\).</li>
+</ul>
+<p>Distingue dos cantidades que el lenguaje cotidiano junta:</p>
+<ul>
+<li><strong>Desplazamiento:</strong> la integral de la velocidad, \(s(b) - s(a)\). Puede ser negativo o 0.</li>
+<li><strong>Distancia recorrida:</strong> el largo total del camino. Nunca es negativa, y es mayor que el desplazamiento cuando el móvil se devuelve.</li>
+</ul>
+<p>Calcula la distancia recorrida separando el intervalo donde la velocidad cambia de signo y sumando las áreas, como en la L4 del Tema 2. Ya no da la integral de la velocidad como la distancia recorrida.</p>
+<p>Al interpretar una integral en contexto, nombra la cantidad que cambia y el sentido del cambio: si \(f\) es la tasa a la que se <strong>elimina</strong> urea de la sangre, \(\int_{60}^{120} f(t)\,dt\) es la urea eliminada en la segunda hora, y la urea en la sangre cambia en \(-\int_{60}^{120} f(t)\,dt\).</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Estimar una cantidad acumulada con mediciones y acotarla con sumas inferiores y superiores: L4 del Tema 1 (paneles solares). Aquí se recuerda.</li>
+<li>Integrales con valores negativos y área entre curvas: L4 del Tema 2. Aquí se usa.</li>
+<li>Encontrar la constante de una antiderivada con un dato conocido (función costo): L3 del Tema 3.</li>
+<li>Volumen: L2 del Tema 3.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El gráfico de la ciclista, en tres tramos rectos: la distancia en cada tramo es el área bajo la velocidad (15, 200 y 140 m; 355 m en total). Se recuerda la fórmula \(\int_a^b f(t)\,dt = F(b) - F(a)\) con cualquier antiderivada \(F\) de \(f\), y que la velocidad es la derivada de la posición (Unidad 3).</li>
+<li><strong>Contexto.</strong> Una bala se dispara verticalmente hacia arriba desde el suelo. Su velocidad, en metros por segundo, es \(v(t) = 20 - 10t\): positiva al subir y negativa al bajar (se usa 10 en lugar de 9.8 para la aceleración de gravedad, y se dice). Pregunta: ¿qué distancia recorre la bala en los primeros 4 segundos? El gráfico de \(v\) se muestra entre 0 y 4.</li>
+<li><strong>Construcción, cambio neto.</strong> Como la velocidad es la derivada de la posición, \(s(t) = 20t - 5t^2\) es una antiderivada de \(v\), y \(\int_{t_1}^{t_2} v(t)\,dt = s(t_2) - s(t_1)\): la integral de la velocidad es el cambio de posición, el desplazamiento. Entre 0 y 2 vale 20: la bala sube 20 metros y se detiene, porque \(v(2) = 0\).</li>
+<li><strong>Construcción, obstáculo.</strong> Se pide la distancia recorrida en los primeros 4 segundos. Lo esperable es responder \(\int_0^4 v(t)\,dt = 0\). Un diálogo lo pone en juego: un personaje concluye que la bala no se movió; el otro le recuerda que subió 20 metros y volvió al suelo. La integral resta: entre 2 y 4 vale \(-20\), porque ahí la velocidad es negativa y el área queda bajo el eje. La integral entre 0 y 4 es \(A_1 - A_2\), con \(A_1 = A_2 = 20\).</li>
+<li><strong>Construcción, distancia recorrida.</strong> Se separa el intervalo en \(t = 2\), donde la velocidad cambia de signo, y se suman las áreas: 20 + 20 = 40 metros. Se comprueba con \(t = 3\): el desplazamiento es 15 metros y la distancia recorrida es 20 + 5 = 25 metros. Una cápsula nombra desplazamiento y distancia recorrida, y dice cuándo coinciden: cuando la velocidad no cambia de signo, como en la ciclista.</li>
+<li><strong>Construcción, la idea general.</strong> Una cápsula: si \(F' = f\), \(\int_a^b f(t)\,dt = F(b) - F(a)\) es el cambio neto de \(F\) entre \(a\) y \(b\). La unidad de la integral es el producto de las unidades de los ejes. La tabla de la Toma nota actual (velocidad, potencia, caudal) va aquí.</li>
+<li><strong>Construcción, recuerdo con datos.</strong> Dos casos breves que retoman la L4 del Tema 1:
+<ul>
+<li>El parque eólico del norte: la unidad del área bajo la potencia (MWh) y qué magnitud mide, la energía.</li>
+<li>El embalse: las mediciones del caudal de entrada se registran una vez al día, en \(\frac{\text{m}^3}{\text{min}}\). Para que el área dé \(\text{m}^3\), el tiempo va en minutos, y cada día son 1440 minutos. Con los datos corregidos (ver Errores), el estudiante calcula dos o tres trapecios y la tabla entrega los demás; el volumen que entra en los 8 días es unos 71 636 400 \(\text{m}^3\).</li>
+</ul></li>
+<li><strong>Construcción, interpretar con el sentido del cambio.</strong> La diálisis: \(f\) es la tasa a la que se elimina urea, en mg/min. \(\int_{60}^{120} f(t)\,dt\) es la urea eliminada en la segunda hora, en miligramos; la cantidad de urea en la sangre baja en esa misma cantidad.</li>
+<li><strong>Sistematización.</strong> Diapositivas con el cambio neto, la unidad de la integral, desplazamiento frente a distancia recorrida y cómo se calcula la distancia.</li>
+<li><strong>Práctica.</strong> El estanque del que sale agua a razón de \(f(t) = 200 - 4t\) litros por minuto: qué integral da el agua que sale en los primeros 10 minutos y cuánto es (1800 litros). La tabla de la diálisis (variable, significado y unidad), con la redacción del paso 8. Una velocidad dada por una fórmula que cambia de signo, con desplazamiento y distancia recorrida.</li>
+<li><strong>Ticket.</strong> El quequito y la altura del agua del curso implementado, más una pregunta de distancia recorrida leída en un gráfico de velocidad con un tramo bajo el eje.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase reúne cinco situaciones (bala, yo-yo, parque eólico, embalse, diálisis) y una Toma nota con la idea correcta. El tramo de la velocidad tiene el núcleo de la lección, pero la bala no tiene un modelo con números, así que el estudiante lee áreas en un dibujo sin calcular ninguna integral. El parque eólico y el embalse repiten la estimación con datos de la L4 del Tema 1, ocupan la mitad de la clase y traen claves erróneas.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Distancia de la ciclista en tres tramos</td>
+<td>6 huecos</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1)</td>
+<td>\(v = s'\); TFC con \(s\) como antiderivada; MRUA; desplazamiento; bala de cañón (dibujo y gráfico); tarjetas de la bala y del yo-yo</td>
+<td>7</td>
+<td>Contexto y Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2)</td>
+<td>Parque eólico: potencia máxima, estrategia, unidad MWh, energía, conteo de cuadrados, V/F</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3)</td>
+<td>Embalse: unidad del eje, días a minutos, estrategia, 8 trapecios, volúmenes</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Cambio neto y tabla de unidades</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Estanque y diálisis</td>
+<td>4</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Tres frases con desplegables</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Quequito y altura del agua</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La bala no tiene modelo.</strong> El dibujo da las posiciones (0, 10 y 3 metros) y el gráfico de la velocidad no tiene escala, así que las preguntas se responden restando posiciones y nunca se calcula una integral de la velocidad. El TFC del comienzo de la clase no se usa con ninguna función que cambie de signo.</li>
+<li><strong>No hay obstáculo.</strong> El estudiante nunca da la integral como la distancia: las tarjetas le piden emparejar \(A_1\), \(A_2\), \(A_1 - A_2\) y \(A_1 + A_2\) con frases ya separadas en desplazamiento y distancia.</li>
+<li><strong>El yo-yo repite la bala</strong> con otro dibujo, y su gráfico no es creíble: la rapidez baja mientras el yo-yo cae y sube mientras vuelve a la mano, al revés de lo que pasa.</li>
+<li><strong>Parque eólico y embalse duplican la L4 del Tema 1</strong>, que estima la energía de paneles solares con mediciones. La revisión de la ruta pidió dejarlos como recuerdo. El conteo de cuadrados, la V/F y los 8 trapecios del embalse ocupan unas 10 preguntas.</li>
+<li><strong>La diálisis tiene el signo cambiado.</strong> \(f\) es la tasa de eliminación, positiva; la clase llama a su integral "cambio neto de la cantidad de urea en la sangre", que es negativo. Es el único lugar donde la clase podría trabajar el sentido del cambio, y lo hace mal.</li>
+<li><strong>Léxico.</strong> "Movimiento rectilíneo uniforme con aceleración constante" se contradice: es uniformemente acelerado. El desplazamiento se define como "la distancia más corta entre dos posiciones", que nunca es negativa, y dos páginas después el desplazamiento es negativo. "\(s(t)\) es la antiderivada de \(v(t)\)" es "una antiderivada". "Razón de cambio" y "tasa de cambio" se presentan como sinónimos al final de la Toma nota, después de usarlos mezclados toda la clase.</li>
+<li><strong>La pregunta 3 pide "la alternativa que expresa correctamente el TFC"</strong> y sus alternativas son valores de una integral. Pide el valor de la integral.</li>
+<li><strong>La Sistematización no nombra la distancia recorrida</strong>, que es el contenido central de la primera mitad.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><p><strong>El texto de la bala dice que la integral entre \(t_2\) y \(t_3\) es negativa "ya que \(a &lt; 0\), \(v_1 &lt; 0\) y \(v_2 &lt; 0\)".</strong> El dibujo dice \(v_1 &gt; 0\) y \(v_2 = 0\). La razón es que entre \(t_2\) y \(t_3\) la velocidad es negativa.</p></li>
+<li><p><strong>El gráfico de la bala no calza con el dibujo.</strong> Con aceleración constante, los dos triángulos tienen la misma pendiente, y para que sus áreas sean 10 y 7 la base del segundo debe ser \(\sqrt{0.7} \approx 0.84\) veces la del primero. En el gráfico es 0.96 veces, y las áreas se ven casi iguales.</p></li>
+<li><p><strong>Embalse, dato copiado.</strong> La tabla de la pregunta 2 repite 8962 en el 19 de julio; el dato es 10 875, como en la pregunta 1 y en el primer trapecio.</p></li>
+<li><p><strong>Embalse, claves de la pregunta 4.</strong> Tres semisumas y tres áreas están mal calculadas:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tramo</th>
+<th>Semisuma de la clave</th>
+<th>Correcta</th>
+<th>Área de la clave</th>
+<th>Correcta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21 a 22 de julio</td>
+<td>6171</td>
+<td>6171</td>
+<td>8 882 640</td>
+<td>8 886 240</td>
+</tr>
+<tr>
+<td>23 a 24 de julio</td>
+<td>5309.5</td>
+<td>5336.5</td>
+<td>7 645 680</td>
+<td>7 684 560</td>
+</tr>
+<tr>
+<td>24 a 25 de julio</td>
+<td>4306</td>
+<td>4333</td>
+<td>6 200 640</td>
+<td>6 239 520</td>
+</tr>
+<tr>
+<td>25 a 26 de julio</td>
+<td>4802.05</td>
+<td>4802.5</td>
+<td>6 915 600</td>
+<td>6 915 600</td>
+</tr>
+</tbody>
+</table></div></li>
+<li><p><strong>Embalse, claves de la pregunta 5.</strong> "Durante los 9 días" da 71 558 640 \(\text{m}^3\), que no es ni la suma de las áreas de la clave (71 555 040) ni el valor correcto, 71 636 400. "Los 3 últimos días" da 20 761 920, que suma tres trapecios con dos áreas erróneas: con los datos, los tres últimos trapecios suman 20 839 680. Además, "los 3 últimos días" admite dos lecturas: los tres últimos trapecios (23 a 26 de julio) o los tres últimos días medidos (24 a 26 de julio, dos trapecios, 13 155 120). Y 9 mediciones diarias abarcan 8 días, no 9.</p></li>
+<li><p><strong>Embalse, unidades.</strong> El texto y el encabezado de la tabla dicen que \(h = 1440\) segundos; son minutos.</p></li>
+<li><p><strong>Parque eólico.</strong> El gráfico termina a las 23 horas y la pregunta pide la energía de "un día completo". La aproximación por exceso (74 cuadrados, 1480 MWh) cubre hasta las 24 horas y la por defecto (48 cuadrados, 960 MWh) llega a las 22 horas. Uniendo los puntos con segmentos entre 0 y 23 horas, la energía es unos 1247 MWh.</p></li>
+<li><p><strong>Parque eólico, V/F.</strong> La afirmación "entre las 6 y las 12 h se produce entre 280 y 300 MWh" es falsa (unos 320 MWh), pero las aproximaciones de la imagen la acotan entre 260 y 340, así que el estudiante no puede decidirlo con lo que se le muestra.</p></li>
+<li><p><strong>Diálisis, claves.</strong> En el arrastre y en la alternativa (c) de la pregunta 4, "cambio neto de la cantidad de urea en la sangre" es la clave; es la urea eliminada. La alternativa (a) llama a \(f\) "razón de cambio de la cantidad de urea en la sangre", que es \(-f\). La pregunta 4 es de varias respuestas en el guion y está montada como selección múltiple en Moodle.</p></li>
+<li><p><strong>Redacción y notación.</strong> LaTeX roto (<code>\f(t)\)</code>, <code>\int_{0}^10</code>, <code>[MW\)</code>); "el el yo-yo"; "Esto en física, esto se conoce"; "buscamos obtenemos"; "la cuál"; decimales con coma (9918,5); Toma nota marcada como cuestionario en el guion y página en Moodle.</p></li>
+<li><p>Se verificaron y están correctas: la ciclista (15, 200, 140 y 355 m), las posiciones de la bala (10, −7, 3, 17), las tarjetas, el conteo de cuadrados (48 y 74), las V/F 1 y 3, los tiempos en minutos, el estanque (1800 litros) y el Ticket.</p></li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el gráfico de la ciclista, que se reutiliza; el dibujo del cañón y el gráfico de la bala, que se rehacen con el modelo \(v(t) = 20 - 10t\), en la paleta MatCon; el gráfico del parque eólico y la imagen de las aproximaciones; los gráficos del embalse (puntos, poligonal, trapecios), que se rehacen con el dato del 19 de julio corregido; la figura del trapecio con \(b\), \(B\) y \(h\).</li>
+<li><strong>Esquema de desplazamiento y distancia</strong> (IPD 1 del guion): se conserva para la cápsula del paso 5.</li>
+<li><strong>GeoGebra:</strong> no hay. Un recurso con un punto que recorre el gráfico de \(v(t) = 20 - 10t\) y muestra, al lado, la bala subiendo y bajando, ayuda en el paso 4.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la ciclista como Activación; la bala, con un modelo; la Toma nota de cambio neto y su tabla de unidades; la unidad del parque eólico y la pregunta de qué magnitud mide; la unidad del eje del embalse, la conversión a minutos y la suma de trapecios, abreviada y con los datos corregidos; la diálisis, con el sentido del cambio corregido; el estanque; el Ticket.</li>
+<li><strong>Sale:</strong> el yo-yo; el conteo de cuadrados del parque eólico, su estrategia abierta y su V/F; la estrategia abierta del embalse; la pregunta de la potencia máxima; el movimiento uniformemente acelerado con \(v(t) = at\) como ejemplo general, que el modelo de la bala reemplaza; "la distancia más corta entre dos posiciones".</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>La idea 5 de la ruta</strong> dice que, si la potencia del parque eólico viene dada por un modelo, la energía se calcula con una antiderivada. El curso implementado no tiene ese modelo. Las opciones son inventar uno, o dejar el cálculo con antiderivada en contexto al estanque de la Práctica (\(200 - 4t\)) y a la bala, y sacar esa frase de la ruta.</li>
+<li><strong>Cuánto del embalse queda.</strong> La lectura propone conservar la conversión de días a minutos, que es lo único nuevo respecto de la L4 del Tema 1, y entregar casi todos los trapecios calculados. Si no cabe, el embalse pasa entero a la ejercitación (L4 del Tema 3).</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

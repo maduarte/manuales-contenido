@@ -1,0 +1,302 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U1 A3 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U1 A3 L1 · ¿Qué es la inversa de una función?</h1>
+<p class="lead">Lección 1 de la Actividad 3 de la Unidad 1 del curso implementado, base de U1T3L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-qué-es-la-inversa-de-una-función"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U1.html#U1T3L1"><i></i>Propuesta nueva · U1T3L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U1_A3_Clase 1: Inversa</code>; copia ajustada <code>Copia de LDI_U1_A3_Clase 1: Inversa</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Al finalizar esta clase, comprenderás la noción de función inversa, particularmente para el caso de funciones lineales, y podrás representarlas a través de su expresión algebraica y su gráfico. Además, podrás utilizar la inversa de funciones lineales para resolver problemas contextuales, interpretando su significado.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Resolver problemas en que se conoce el valor de una función afín y se busca el valor de la variable que lo produce; escribir la función inversa con su dominio, su recorrido y su fórmula; distinguir \(D^{-1}(d)\) de \(\frac{1}{D(d)}\); comprobar que componer una función con su inversa devuelve la entrada; y obtener el gráfico de la inversa reflejando el de la función respecto de la recta \(y = x\).</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. Corresponde a U1T3L1 de la ruta nueva, "Problema inverso". Abre el Tema 3 dando vuelta la pregunta de una función: se conoce el resultado y se busca la entrada.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li>Reconoce un <strong>problema inverso</strong>: se conoce un valor del recorrido de una función y se busca el valor del dominio que lo produce, su preimagen. Lo resuelve en una tabla, en un gráfico y despejando en la fórmula.</li>
+<li>Describe la <strong>función inversa</strong> \(D^{-1}\) como la máquina que recibe una distancia y entrega el tiempo en que el auto la alcanza. Sabe que su dominio es el recorrido de \(D\) y que su recorrido es el dominio de \(D\), y que solo acepta las distancias que el auto recorre.</li>
+<li>Escribe la fórmula de la inversa de una función afín con dos pasos: plantear \(y = f(x)\) y despejar \(x\). Para \(f(x) = mx + b\) con \(m \neq 0\), obtiene \(f^{-1}(y) = \frac{y - b}{m}\). Sabe que el nombre de la variable no cambia la función: \(f^{-1}(y)\), \(f^{-1}(u)\) y \(f^{-1}(x)\) son la misma regla.</li>
+<li>Lee \(D^{-1}(100)\) como "el tiempo en que el auto lleva 100 km recorridos", unos 66.7 minutos. Ya no lo confunde con \(\frac{1}{D(100)} = \frac{1}{150}\): en \(f^{-1}\), el \(-1\) es parte del nombre de la función y no un exponente.</li>
+<li>Comprueba con la composición que la inversa deshace a la función: \(D^{-1}(D(t)) = t\) y \(D(D^{-1}(d)) = d\).</li>
+<li>Obtiene el gráfico de \(f^{-1}\) reflejando el de \(f\) respecto de la recta \(y = x\), y lo justifica: si el punto \((a, b)\) está en el gráfico de \(f\), entonces \(b = f(a)\), \(a = f^{-1}(b)\) y el punto \((b, a)\) está en el gráfico de \(f^{-1}\).</li>
+<li>Sabe que toda función afín con \(m \neq 0\) tiene inversa, también cuando su dominio es un intervalo \([a, b]\), y que con \(m = 0\) no la tiene, porque todos los valores del dominio dan el mismo resultado.</li>
+</ul>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La inversa de la exponencial, el logaritmo, y la definición general de función inversa: L2 del Tema 3.</li>
+<li>Qué condición necesita una función para tener inversa (inyectividad) y cómo restringir el dominio cuando no la cumple: L3 del Tema 3.</li>
+<li>Problemas inversos en otros contextos: L4 del Tema 3. Ejercitación: L5 del Tema 3.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> La función por tramos del Recordemos actual: \(f(x) = -0.4x + 7\) si \(0 \le x &lt; 5\) y \(f(x) = 10 - x\) si \(5 \le x \le 10\), en un gráfico de GeoGebra. El estudiante lee su dominio, \([0, 10]\), y busca preimágenes: de 2 es 8, de 6 es 2.5 y de 1 es 9. Se recupera el globo de U1T2L4, donde se buscó el minuto en que la presión llega a 400 mbar: ya era buscar una preimagen. Se recupera también la composición como cadena de máquinas (U1T2L1).</li>
+<li><strong>Contexto.</strong> Un auto viaja de Temuco a Concepción, 292.5 km, a 90 km/h. El gráfico muestra la distancia recorrida \(D(t)\), en km, según el tiempo \(t\), en minutos. El estudiante lee cuánto tarda en llegar (195 minutos) y completa una tabla de tiempos para las distancias 75, 120, 210 y 292.5 km (50, 80, 140 y 195 minutos). Pregunta que abre: dada una distancia, ¿cuándo la alcanza el auto?</li>
+<li><strong>Construcción, el problema inverso.</strong> Se nombra el problema inverso y se dibuja la máquina M, con entrada "distancia recorrida" y salida "tiempo". El estudiante da una distancia que no es entrada válida (350 km, o una negativa) y concluye que M acepta exactamente el recorrido de \(D\), \([0, 292.5]\). M es una función: a cada distancia le asigna un solo tiempo.</li>
+<li><strong>Construcción, la inversa.</strong> Una cápsula nombra la función inversa \(D^{-1}\), con el ejemplo \(D^{-1}(120) = 80\). El estudiante escribe su dominio, \([0, 292.5]\), y su recorrido, \([0, 195]\), y obtiene su fórmula: de \(d = 1.5t\) despeja \(t\), así que \(D^{-1}(d) = \frac{d}{1.5} = \frac{2}{3}d\).</li>
+<li><strong>Construcción, obstáculo.</strong> Un diálogo pone en juego la notación. Un personaje calcula \(D^{-1}(100)\) como \(\frac{1}{D(100)}\), porque "elevado a menos uno es dar vuelta la fracción", como en \(2^{-1} = \frac{1}{2}\), y obtiene \(\frac{1}{150}\). El otro le pregunta qué significa ese número en el viaje: \(D(100) = 150\) usa 100 como un tiempo, y \(\frac{1}{150}\) no es un tiempo ni una distancia. \(D^{-1}(100)\) es el tiempo en que el auto lleva 100 km, y la tabla o la fórmula lo dan: unos 66.7 minutos. Se comprueba en el gráfico, leyendo desde el eje vertical.</li>
+<li><strong>Construcción, la composición.</strong> Con las máquinas de U1T2L1 en cadena, el estudiante comprueba que \(D^{-1}(D(80)) = D^{-1}(120) = 80\) y que \(D(D^{-1}(d)) = d\). Una pregunta muestra que \(f^{-1}(u)\), \(f^{-1}(z)\) y \(f^{-1}(x)\) son la misma regla con otro nombre de variable, para poder graficar \(y = f^{-1}(x)\).</li>
+<li><strong>Construcción, el gráfico.</strong> Con \(f(x) = 2x + 3\), sin contexto, el estudiante grafica en GeoGebra \(f\), \(f^{-1}\) y la recta \(y = x\), y describe la simetría. Una cápsula la justifica con el punto \((a, b)\) y su reflejo \((b, a)\). El gráfico se hace sin contexto porque en el del auto los ejes tienen unidades distintas, minutos y kilómetros.</li>
+<li><strong>Construcción, todas las afines.</strong> Una cápsula generaliza: toda función afín con \(m \neq 0\) tiene inversa, \(f^{-1}(y) = \frac{y - b}{m}\), también restringida a un intervalo; el dominio de la inversa es el intervalo de extremos \(f(a)\) y \(f(b)\). Con \(m = 0\) el gráfico es una recta horizontal y no hay inversa.</li>
+<li><strong>Sistematización.</strong> Diapositivas con el problema inverso, la función inversa con su dominio y su recorrido, la estrategia de dos pasos, la lectura de \(f^{-1}(y)\), la composición y el reflejo.</li>
+<li><strong>Práctica.</strong> \(f(x) = 2x + 3\): por qué siempre se puede resolver su problema inverso, la preimagen de 3 (es 0) y la fórmula de \(f^{-1}\). \(g(x) = 5x - 1\): la fórmula de \(g^{-1}\), \(g^{-1}(x) = \frac{x + 1}{5}\), comprobada componiendo. Un caso con dominio restringido.</li>
+<li><strong>Ticket.</strong> La inversa de \(f(x) = 4 - 2x\), que es \(f^{-1}(x) = \frac{4 - x}{2}\); elegir el gráfico de \(f^{-1}\) entre cuatro, con el gráfico de \(f(x) = -4x + 2\) a la vista; y una pregunta que distinga \(f^{-1}(5)\) de \(\frac{1}{f(5)}\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>Llega a todo lo que pide la ruta salvo el obstáculo: problema inverso, inversa con dominio y recorrido, fórmula por despeje, composición y reflejo. Le sobra extensión: 27 preguntas en Moodle, tres de ellas para subir archivos de GeoGebra, y el guion anota antes del cierre "Yo cerraría la clase acá por el tiempo". El reflejo se afirma sin justificarlo; la justificación llega en la L3.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Recuerda el globo de la clase anterior; la función por tramos en GeoGebra: dominio y tres preimágenes</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Analizando una situación</td>
+<td>Auto a Concepción: tiempo de llegada, tabla de tiempos; se nombra el problema inverso; máquina M; entradas válidas; ¿M es función?</td>
+<td>5</td>
+<td>Contexto y Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: máquina inversa</td>
+<td>Define \(D^{-1}\), con \(D^{-1}(120) = 80\); dominio de \(D^{-1}\) igual al recorrido de \(D\)</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (1)</td>
+<td>Si \(D(t) = x\), ¿qué es \(D^{-1}(x)\)?; ordenar los pasos del despeje; graficar \(D^{-1}\) y subir el archivo; recorrido de \(D^{-1}\)</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (2)</td>
+<td>\(f(x) = 2x + 3\): por qué tiene inversa, dominio, despeje, preimagen de 3, cambio de variable, las dos composiciones, gráfico con \(y = x\); \(g(x) = 5x - 1\): fórmula y gráfico</td>
+<td>12</td>
+<td>Construcción y Práctica</td>
+</tr>
+<tr>
+<td>Toma nota: inversa de la función lineal (video en el guion)</td>
+<td>Toda afín con \(m \neq 0\) tiene inversa, también en un intervalo; estrategia de dos pasos; cambio de variable; reflejo en \(y = x\)</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>2 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Inversa de \(4 - 2x\); gráfico de la inversa de \(-4x + 2\)</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> La lección avanza sin un camino fallido. La confusión entre \(f^{-1}(y)\) y \(\frac{1}{f(y)}\) es la que el equipo previó: la L2 la usa como distractor en su Recordemos (\(\frac{1}{\frac{1}{4}x - 3}\), \(x = \frac{1}{f(y)}\)), pero ninguna lección la trabaja.</li>
+<li><strong>El reflejo se afirma sin razón.</strong> Las preguntas 8 y 11 piden "identificar alguna simetría" y la Toma nota la enuncia. La justificación con \((a, b)\) y \((b, a)\) está en la Toma nota 3.3 de la L3, donde llega tarde.</li>
+<li><strong>La segunda Práctica construye contenido.</strong> Sus 12 preguntas presentan la estrategia de despeje general, el cambio de nombre de la variable, la composición con la inversa y el reflejo, que después formaliza la Toma nota. Quedan pocas preguntas de práctica propiamente dicha.</li>
+<li><strong>El Recordemos supone la lección del globo del curso implementado</strong> ("ajustamos un modelo lineal que describe la presión"). En la ruta nueva, U1T2L4 modela la presión con una exponencial y la altura con una afín.</li>
+<li><strong>Léxico.</strong> El curso llama "función lineal" a \(mx + b\); la ruta nueva dice "función afín". "Pre-imagen" se escribe con guion aquí y sin guion en la L2 y la L3. La Toma nota 1.3 usa \(x\) para la distancia en \(D^{-1}(x)\), y la 1.4 vuelve a usarla en "si \(D(t) = x\)": conviene \(D^{-1}(d)\).</li>
+<li><strong>Decisión 17.</strong> Tres preguntas piden subir un archivo de GeoGebra, que corrige el docente.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Dirección del viaje.</strong> La Toma nota 1.3 habla del "viaje de Concepción a Temuco"; el problema es de Temuco a Concepción.</li>
+<li><strong>Exploremos de la pregunta 4.</strong> Dice que la distancia debe ser "menor que" 292.5 km; es "menor o igual", como dice la Toma nota. En el guion original el ejemplo de distancia imposible era 250 km, que el auto sí recorre; la copia ajustada y Moodle lo cambiaron a 350.</li>
+<li><strong>Guion y Moodle.</strong> El guion original repite la alternativa a) de la pregunta 5; la copia ajustada y Moodle la corrigen. La Toma nota 1.6 era un video; Moodle tiene su texto.</li>
+<li><strong>Toma nota 1.6.</strong> "Su recorrido es solo un punto" (es un solo número); "Esto funciona bien al considerar el dominio natural de \(f\)" sugiere que el reflejo falla con el dominio restringido, y no falla.</li>
+<li><strong>Redacción y notación.</strong> "Justifica porqué" (es "por qué"); "kms" (es km); LaTeX roto en el Ticket de Moodle (<code>\\(f(x)=4-2x\\.)`) y en la Toma nota 1.3 del guion (`\([0, 292.5]\)\</code>); decimales con coma (292,5; 2,5).</li>
+<li>Se verificaron y están correctas: el dominio \([0, 10]\) y las preimágenes 8, 2.5 y 9 del Recordemos (con la función del recurso de Desmos <code>5ws1qstkfj</code>); el tiempo de llegada, 195; la tabla, 50, 80, 140 y 195; \(D^{-1}(120) = 80\); el recorrido de \(D^{-1}\), \([0, 195]\); la alternativa 3 del Ticket, que es el gráfico de \(\frac{2 - x}{4}\).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>etj7zkmn</code>, la función por tramos del Recordemos, y <code>sjtgfnuj</code>, el gráfico de \(D(t) = 1.5t\) para \(0 \le t \le 195\). Se reutilizan. Hace falta uno con \(f\), \(f^{-1}\) y \(y = x\) que muestre un punto \((a, b)\) y su reflejo.</li>
+<li><strong>Imágenes:</strong> la máquina M (<code>153f6f2b2b3f</code>), el gráfico de \(D\) (<code>a616d73679b8</code>), los tres gráficos de la Toma nota 1.6 (<code>7a8ebbb60dcb</code>, <code>4e475af37fed</code>, <code>15d767e31e15</code>) y los cinco del Ticket. Se reutilizan, redibujados en la paleta MatCon.</li>
+<li><strong>Video.</strong> La Toma nota 1.6 narraba la inversa de la función afín sobre los mismos gráficos. No se reutiliza (decisión 5 del plan); su texto ya está en Moodle.</li>
+<li>No hay personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la función por tramos del Recordemos; el auto a Concepción con su gráfico, su tabla y la máquina M; la Toma nota 1.3, corregida; la pregunta "si \(D(t) = x\), ¿qué es \(D^{-1}(x)\)?", reescrita con \(d\); el ordenamiento de los pasos del despeje; las preguntas de \(f(x) = 2x + 3\) y \(g(x) = 5x - 1\), repartidas entre la Construcción y la Práctica; la Toma nota 1.6, con "afín"; el Ticket.</li>
+<li><strong>Sale:</strong> "modelo lineal" en el Recordemos; graficar \(D^{-1}\) y subir el archivo; la pregunta de \(f^{-1}(z)\) como pregunta aparte, que se funde con la de \(f^{-1}(u)\) y \(f^{-1}(x)\); la frase sobre el dominio natural en la Toma nota 1.6; el video.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si se suben archivos de GeoGebra</strong> (decisión 17). Sin entrega, el gráfico de \(f\) y \(f^{-1}\) puede pedirse como pregunta de alternativas.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

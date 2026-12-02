@@ -1,0 +1,311 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A2 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A2 L1 · Límite en un punto</h1>
+<p class="lead">Lección 1 de la Actividad 2 de la Unidad 2 del curso implementado, base de U2T3L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-límite-en-un-punto"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T3L1"><i></i>Propuesta nueva · U2T3L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A2_Lección1</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Estudiar el comportamiento de funciones cuando \(x\) tiende a un número en el que la función no está definida.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Reconocer en tablas y gráficos que los valores de una función pueden acercarse tanto como se quiera a un número cuando \(x\) se acerca a \(a\), aunque la función no esté definida en \(a\); leer esa cercanía con un número elegido; y anotarla como \(\lim_{x \to a} f(x) = L\).</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. La clase traslada al límite en un punto la frase que el Tema 1 usó para el límite al infinito, y la motiva con la pendiente de la tangente.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe que la pendiente de una curva en un punto se aproxima con pendientes de rectas secantes, y que la pendiente de la secante entre \((1, f(1))\) y \((x, f(x))\) es una función \(m(x)\) que no está definida en \(x = 1\).</p>
+<p>Describe lo que hacen los valores de \(m(x)\) cerca de 1 con la frase del tema:</p>
+<blockquote>
+<p>Cuando \(x\) está suficientemente cerca de 1, sin ser 1, todos los valores de \(m(x)\) quedan tan cerca de 0.4 como queramos.</p>
+</blockquote>
+<p>La reconoce en una tabla con valores de \(x\) a los dos lados de 1 y en el gráfico de \(m(x)\), que tiene un hueco en \(x = 1\). La anota \(\lim_{x \to 1} m(x) = 0.4\) y la lee "el límite de \(m(x)\) cuando \(x\) tiende a 1 es 0.4", o "\(m(x)\) tiende a 0.4" o "converge a 0.4".</p>
+<p>Lee la cercanía con un número elegido: si \(x\) está entre 0.999 y 1.001, sin ser 1, los valores de \(m(x)\) quedan entre 0.3992 y 0.4008, a menos de 0.001 de 0.4.</p>
+<p>Ya no comete dos errores:</p>
+<ul>
+<li><strong>Concluir que no hay pendiente en el punto porque \(m(1)\) no se puede calcular.</strong> El límite mira lo que pasa cerca de 1, no en 1.</li>
+<li><strong>Buscar el límite en los decimales que se repiten.</strong> Con valores como 0.4008 por la izquierda y 0.3992 por la derecha, ningún decimal queda fijo y el límite es 0.4.</li>
+</ul>
+<p>Sabe además que, cuando la función está definida en el número, el límite puede coincidir con su valor, como \(\lim_{x \to 2} \sqrt{x} = \sqrt{2}\).</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Los límites por la izquierda y por la derecha, con su notación: L2.</li>
+<li>Cuándo existe el límite, y que no depende del valor de la función en el número: L3.</li>
+<li>Los valores que divergen cerca de un número y la asíntota vertical: L4.</li>
+<li>Calcular el límite simplificando la fórmula (para \(x \neq 1\), \(m(x) = 1.2 - 0.8x\)): L5.</li>
+<li>La pendiente de la tangente con el nombre de derivada: U3T1L1 y U3T1L2.</li>
+<li>La definición con distancias del límite en un punto sale del curso (A2 L7, decisión 5).</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> La pendiente de una recta con dos de sus puntos y la recta secante a una curva, con \(f(x) = 4 - x^2\) entre \(x = -1\) y \(x = 2\) (pendiente −1). Se recuerda que una fracción no está definida donde su denominador vale 0. Se recupera la frase del Tema 1 para \(x \to \infty\).</li>
+<li><strong>Contexto.</strong> El camino sobre una colina, \(f(x) = 2x - 0.8x^2\). Para saber si un auto puede subirla hay que conocer su pendiente en el punto donde \(x = 1\), y una recta necesita dos puntos. Lo que contaba el video va como texto e imágenes: la tangente en el punto y qué significa una pendiente (subir 0.4 por cada unidad de avance).</li>
+<li><strong>Construcción, secantes.</strong> Con un recurso donde el punto \(P\) se mueve sobre la curva, el estudiante lee la pendiente de la secante \(PQ\) para \(x\) = 0.5, 0.8, 1.2 y 1.5 (0.8, 0.56, 0.24 y 0) y ve que la secante se parece cada vez más a una recta, la tangente en \(Q\). Una pregunta abierta: ¿hay secante cuando \(P = Q\)?</li>
+<li><strong>Construcción, la función pendiente.</strong> La pendiente de la secante se escribe como función, \(m(x) = \frac{f(x) - f(1)}{x - 1}\), sin simplificar. No está definida en \(x = 1\): su gráfico tiene un hueco.</li>
+<li><strong>Construcción, obstáculo.</strong> Un personaje concluye que en \(x = 1\) no hay pendiente, porque \(m(1)\) da \(\frac{0}{0}\). Otro propone mirar los valores de \(m(x)\) cerca de 1. La tabla para \(x\) = 0.9, 0.99, 0.999, 1.001, 1.01 y 1.1 da 0.48, 0.408, 0.4008, 0.3992, 0.392 y 0.32: los valores se acercan a 0.4 por los dos lados. La pendiente de la tangente es 0.4.</li>
+<li><strong>Construcción, número elegido.</strong> ¿Qué tan cerca de 1 hay que tomar \(x\) para que \(m(x)\) quede a menos de 0.001 de 0.4? Con la tabla: basta tomar \(x\) entre 0.999 y 1.001, sin ser 1.</li>
+<li><strong>Construcción, los decimales no deciden.</strong> Una pregunta retoma la tabla: a la izquierda los valores empiezan con 0.4 y a la derecha con 0.3, así que ningún decimal queda fijo, y el límite es 0.4. Lo que cuenta es la distancia a 0.4, no los decimales que se repiten.</li>
+<li><strong>Construcción, notación.</strong> Una cápsula escribe la frase del tema para cualquier función y cualquier número \(a\), la notación \(\lim_{x \to a} f(x) = L\), sus lecturas ("tiende a", "converge a") y que la pendiente de la tangente en \(x = 1\) es \(\lim_{x \to 1} m(x)\).</li>
+<li><strong>Sistematización.</strong> Diapositivas con la secante y la tangente, la frase, la notación y la lectura con un número elegido.</li>
+<li><strong>Práctica.</strong> La pendiente de la colina en \(x = 2\), con una tabla de la nueva función pendiente: sus valores se acercan a −1.2, y el signo dice que ahí el camino baja. Después \(\sqrt{x}\) cerca de 2, con las afirmaciones verdadero o falso actuales: está definida en 2 y su límite es \(\sqrt{2}\).</li>
+<li><strong>Ticket.</strong> El logaritmo en base 10 cerca de 3, con tabla y límite (0.4771), más una pregunta con número elegido: si \(x\) está entre 2.999 y 3.001, ¿quedan los valores a menos de 0.001 del límite?</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase tiene un buen problema y un buen orden: de las secantes a la función pendiente, al hueco y a la tabla. La definición, en cambio, descansa en que "más decimales van quedando fijos", el límite que se calcula es un número sin forma cerrada (0.4011953…) y nunca se dice cuál es la pendiente buscada. La Práctica y el Ticket usan funciones definidas en el número, así que se responden evaluando.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Pendiente de una recta, secante; pendiente de una secante a \(4 - x^2\); dónde no están definidas dos funciones racionales</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación (video en el guion)</td>
+<td>La colina, el auto, la pendiente de la tangente, el problema de tener un solo punto</td>
+<td>—</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Analizando la situación</td>
+<td>Recurso con la secante móvil: cuatro pendientes; la secante se acerca a la tangente; ¿secante cuando \(P = Q\)?; qué pasa con la pendiente</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Abordando un problema</td>
+<td>La función \(m(x)\), su hueco en 1; tabla de 10 valores; decimales que coinciden; intervalo para \(m(x)\); tres afirmaciones; el límite \(L\)</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: límite cuando \(x\) tiende a un punto</td>
+<td>Definición por los decimales que quedan fijos; "tiende" y "converge"</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Tabla de \(\sqrt{x}\) cerca de 2; tres afirmaciones; cápsula: en polinomios, racionales y raíces, el límite es el valor</td>
+<td>2</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables sobre límite, convergencia y tangente</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Tabla de \(\log x\) cerca de 3 y el límite</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La definición descansa en los decimales que quedan fijos.</strong> La Toma nota, las preguntas 3 a 6 de la Construcción, el ¿Qué aprendimos? y la Práctica dicen que el límite es el número que se forma cuando "más decimales van quedando fijos". El criterio falla cuando el límite tiene pocos decimales: con valores como 1.99 y 2.01, ningún decimal queda fijo y el límite es 2. La frase "tan cerca como queramos" aparece una sola vez, aplicada a \(x\) y no a los valores.</li>
+<li><strong>La pendiente buscada nunca se dice.</strong> La curva es \(f(x) = \frac{\sqrt{2}}{1.41}\left(1 - (2\sqrt{x} - 2.2)^2\right)\) y el límite es \(0.4 \cdot \frac{\sqrt{2}}{1.41} = 0.4011953\ldots\). La pregunta 6 lo llama "un número \(L\)" y la clase termina sin responder si el auto sube la colina.</li>
+<li><strong>No hay obstáculo.</strong> La pregunta 4 explica por qué \(m(1)\) no existe, y la clase pasa directo a la tabla. El error esperable, concluir que no hay pendiente, no aparece.</li>
+<li><strong>El argumento del intervalo pide más que la clase.</strong> La pregunta 5 encierra \(m(x)\) entre dos valores porque "\(m(x)\) es decreciente en todo su dominio", un hecho que el estudiante no tiene cómo verificar.</li>
+<li><strong>Léxico de la dirección.</strong> La pregunta 4 dice que \(m(x)\) "decrece a medida que \(x\) se aproxima a 1 por la izquierda" y "crece" por la derecha. Las dos lecturas dependen del sentido en que se recorre \(x\), que es el obstáculo de la L2 del Tema 1.</li>
+<li><strong>La Práctica y el Ticket no miden el límite.</strong> \(\sqrt{x}\) en 2 y \(\log x\) en 3 están definidas en el número, así que el estudiante responde evaluando, sin mirar la tabla. La clave del Ticket es \(\log 3\).</li>
+<li><strong>La cápsula de la Práctica adelanta una regla.</strong> "Para polinomios, racionales o raíces, el límite es el valor" es la idea 1 de la L5, y su razón llega con la continuidad, en el Tema 4.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Las claves de la tabla no son las del recurso que la acompaña.</strong> Los recursos <code>zczakywm</code> y <code>m52wwdrp</code> usan la curva escalada por \(\frac{\sqrt{2}}{1.41}\), y las claves de la tabla salen de ella (0.4122837 en \(x = 0.99\)). El recurso <code>ypvmvrwu</code>, que el guion pone junto a la tabla, usa la curva sin escalar, \(1 - (2\sqrt{x} - 2.2)^2\), y muestra 0.4110553 en \(x = 0.99\) y 0.3890547 en \(x = 1.01\), con límite 0.4. El estudiante que copia del recurso no coincide con la clave. Hay que verificar la tolerancia de Moodle.</li>
+<li><strong>Claves de la Práctica con dos criterios.</strong> La consigna pide "las 7 primeras cifras decimales". La clave de \(\sqrt{1.99}\) está redondeada (1.4106736; las 7 primeras cifras son 1.4106735), y las de \(\sqrt{2.00001}\) y \(\sqrt{2.001}\) están truncadas (1.4142170 y 1.4145670; redondeadas serían 1.4142171 y 1.4145671). El Ticket trunca en todas.</li>
+<li><strong>El Ticket no dice la base.</strong> La clave es \(\log_{10} 3 = 0.4771\); en GeoGebra <code>log(3)</code> da el logaritmo natural, 1.0986, y el de base 10 es <code>lg(3)</code>. Moodle omite además la instrucción de registrar 7 cifras.</li>
+<li><strong>Intervalo de la pregunta 5.</strong> \(m(0.999999) = 0.40119644\), que queda fuera del intervalo de la clave, \([0.4011942, 0.4011964]\), por el redondeo del extremo.</li>
+<li><strong>Guion y Moodle.</strong> La numeración visible no coincide con la del guion: en Moodle la segunda pregunta de la Construcción lleva el número 3 y la sexta, el 7. El guion numera 2 la primera pregunta del componente.</li>
+<li><strong>Redacción y notación.</strong> "\(x_2 - x1\)" sin subíndice en la fórmula de la pendiente; "\(m(x\)" sin cerrar varias veces; el encabezado de la tabla con LaTeX roto (<code>\m(x\)</code>, <code>x)\</code>); en la pregunta 5, el segundo extremo se llama \(x\) y no \(x_2\); decimales con coma; "Práctica lo aprendido".</li>
+<li>Se verificaron y están correctas las claves del Recordemos, las cuatro pendientes de la secante (con la curva escalada), las tres afirmaciones de la pregunta 6 y el Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>zczakywm</code> (secante móvil), <code>m52wwdrp</code> (la curva y el gráfico de \(m(x)\) lado a lado) y <code>ypvmvrwu</code> (valores de \(m(x)\) con 7 decimales). Se reutilizan los tres con la curva \(2x - 0.8x^2\), la misma en los tres.</li>
+<li><strong>Imágenes:</strong> <code>U2_A2_Clase1_Imagen1</code> a <code>Imagen17</code>: rectas y secantes del Recordemos, la colina, el punto, la tangente, el triángulo de pendiente, el hueco de \(m(x)\) y el esquema de decimales. Se reutilizan redibujadas con la nueva curva, salvo el esquema de decimales y el intervalo de la pregunta 5, que salen. Hace falta dibujar el auto (IPD del guion).</li>
+<li><strong>Videos.</strong> El de la situación contaba el problema de la colina con las imágenes en secuencia: curva, punto, tangente, triángulo de pendiente y la necesidad de dos puntos. El del Exploremos de la pregunta 2 mostraba la secante girando hasta la tangente. No se reutilizan (decisión 5); pasan al Contexto como texto e imágenes, y el segundo lo hace el recurso <code>zczakywm</code>.</li>
+<li>No hay personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos de pendiente y secante; el problema de la colina; las preguntas de la secante móvil, con las cuatro pendientes recalculadas; la pregunta de \(P = Q\); la función \(m(x)\) con su hueco; la tabla, con valores a los dos lados de 1; la tabla de \(\sqrt{x}\) y sus afirmaciones; el Ticket con la base declarada.</li>
+<li><strong>Sale:</strong> la curva escalada por \(\frac{\sqrt{2}}{1.41}\); el criterio de los decimales que quedan fijos, en la Toma nota, en las preguntas y en el esquema; el intervalo de la pregunta 5 y su argumento de monotonía; la cápsula de la Práctica sobre polinomios, racionales y raíces, que pasa a la L5; los videos.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Calculadora</strong> (decisión 20). La tabla de \(\sqrt{x}\) y el Ticket piden 7 decimales con calculadora. Con la curva nueva, la tabla de \(m(x)\) se puede llenar con GeoGebra o a mano, porque sus valores tienen pocos decimales.</li>
+<li><strong>La pendiente como inclinación real.</strong> Una pendiente de 0.4 es una subida de 40 %, más empinada que cualquier camino pavimentado. Si se quiere que el auto pueda subir, conviene decir que el dibujo no está a escala o cambiar el auto por una persona que camina.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

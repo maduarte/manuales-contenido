@@ -1,0 +1,285 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A3 L05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A3 L5 · Practicando con problemas de optimización</h1>
+<p class="lead">Lección 5 de la Actividad 3 de la Unidad 3 del curso implementado, base de U3T3L5 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-5-practicando-con-problemas-de-optimización"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T3L5"><i></i>Propuesta nueva · U3T3L5</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A3_Lección5_Optimización2</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Resolver problemas de optimización en contextos generales.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Resolver problemas de optimización en situaciones de negocios y de diseño, eligiendo las variables, comparando dos modelos del mismo problema, interpretando el resultado en el contexto, y resolver un problema con los costos como parámetros para comparar ofertas.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Clase de práctica del tema, de nivel de aplicación (U3T3L5 en la ruta). No introduce contenido nuevo: aplica las etapas de la L4 en tres situaciones que agregan, cada una, un juicio que los problemas geométricos no pedían.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante resuelve problemas de optimización fuera de la geometría y además:</p>
+<ul>
+<li><strong>Interpreta el resultado de un modelo continuo en una situación discreta.</strong> En el edificio de 175 departamentos, el ingreso máximo del modelo se alcanza con 137.5 departamentos arrendados, un número que no existe; los dos enteros vecinos, 137 y 138, dan el mismo ingreso, $66 171 000.</li>
+<li><strong>Sabe que la elección de las variables cambia el trabajo y no la respuesta.</strong> En la hoja con márgenes, tomando como variables las medidas de la zona de impresión o las de la hoja, llega a la misma hoja de 9 × 18 cm.</li>
+<li><strong>Reconoce un problema en un intervalo abierto.</strong> En la hoja, el dominio es \(]0, \infty[\) y el teorema de la L2 no asegura un mínimo. Lo justifica con el signo de la derivada: el área decrece hasta el número crítico y crece después.</li>
+<li><strong>Resuelve un problema con parámetros.</strong> En la tubería, el costo por kilómetro por el borde del campo es \(a\) y por el campo es \(b\). El número crítico es \(x = \frac{4a}{\sqrt{b^2 - a^2}}\), y queda dentro de \([0, 4]\) cuando \(b \ge \sqrt{2}\,a\). Con eso compara tres ofertas sin resolver tres veces, y reconoce que en una de ellas el mínimo está en un borde.</li>
+</ul>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Ejercicios de estudio de funciones y de optimización sin la lección que los respalda: la ejercitación del tema (U3T3L6).</li>
+<li>Evaluar si un modelo ajustado a datos sirve para decidir: la decisión abierta 5 de la ruta (las paltas) lo situaría en esta práctica.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El Recordemos actual: función objetivo, restricción, dominio y una sola variable, con desplegables.</li>
+<li><strong>Sin Contexto propio.</strong> Cada situación trae su enunciado; la práctica no necesita un relato común.</li>
+<li><strong>Práctica, el edificio.</strong> 175 departamentos se arriendan todos a $350 000; cada $14 000 de aumento deja 4 vacíos. Con \(x\) el aumento y \(y\) los departamentos arrendados, \(y = 175 - \frac{x}{3500}\) e \(I(x) = (350\,000 + x)\left(175 - \frac{x}{3500}\right)\) en \([0, 612\,500]\). El número crítico es \(x = 131\,250\): un arriendo de $481 250 y un ingreso de $66 171 875, con 137.5 departamentos. Se pregunta cuántos departamentos conviene arrendar: con 137 o 138 (aumentos de $133 000 o $129 500) el ingreso es $66 171 000.</li>
+<li><strong>Práctica, la hoja.</strong> 50 cm² de impresión con márgenes de 4 cm arriba y abajo y 2 cm a los lados. Primero se elige entre cuatro esquemas los dos correctos. Con \(x\) e \(y\) las medidas de la zona de impresión, el área de la hoja es \(A(x) = (x + 4)\left(\frac{50}{x} + 8\right) = 8x + \frac{200}{x} + 82\), en \(]0, \infty[\); \(A'(x) = 8 - \frac{200}{x^2}\) vale 0 en \(x = 5\), es negativa antes y positiva después: la hoja mide 9 × 18 cm y tiene 162 cm². Con \(x\) e \(y\) las medidas de la hoja, \(A(x) = x\left(\frac{50}{x - 4} + 8\right)\) en \(]4, \infty[\) da la misma hoja, con más trabajo algebraico.</li>
+<li><strong>Práctica, la tubería.</strong> Con los costos de 20 000 y 40 000 dólares por kilómetro, el número crítico \(\frac{4\sqrt{3}}{3} \approx 2.31\) km da el mínimo, unos 218 564 dólares. Con 22 000 y 28 000, el número crítico (unos 5.08 km) queda fuera de \([0, 4]\) y el mínimo está en el borde \(x = 4\), unos 158 392 dólares: la tubería cruza el campo en diagonal. Con los costos como parámetros, \(C(x) = a(4 - x) + b\sqrt{16 + x^2}\), se obtiene el número crítico general y la condición \(b \ge \sqrt{2}\,a\). Las tres empresas se comparan con esa condición y GeoGebra lo comprueba: A (crítico en 2.56 km, 215 453 dólares), B (1.41 km, 214 392 dólares) y C (el cociente \(\frac{35\,000}{25\,000} = 1.4\) es menor que \(\sqrt{2}\), así que el mínimo está en el borde, 197 990 dólares). C es la más barata.</li>
+<li><strong>Ticket.</strong> El V/F actual sobre las etapas, más una pregunta que use el resultado de la tubería: para unos costos \(a\) y \(b\) dados, ¿el mínimo está en el número crítico o en el borde?</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase elige bien sus tres situaciones, y cada una agrega algo: la interpretación de un resultado no entero, la comparación de dos modelos y los costos como parámetros. Fallan las claves numéricas del edificio, la hoja se resuelve con un video que Moodle no muestra, y la tubería compara las ofertas con un deslizador en vez de usar los parámetros.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Función objetivo, restricción, dominio, una variable</td>
+<td>4 huecos</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (5.2)</td>
+<td>El edificio: ingreso máximo y departamentos arrendados</td>
+<td>10</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (5.3)</td>
+<td>La hoja con márgenes: esquemas, dos representaciones, trabajo en grupo con GeoGebra</td>
+<td>5</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (5.4)</td>
+<td>La tubería: costos fijos, costos nuevos, costos \(a\) y \(b\), tres empresas</td>
+<td>6</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Las etapas, con desplegables</td>
+<td>4 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>V/F sobre las etapas</td>
+<td>5</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El caso de la hoja no tiene cierre en Moodle.</strong> El guion resolvía la primera representación en un video (función objetivo, dominio abierto, gráfico con asíntota vertical en 0, mínimo en \(x = 5\)); Moodle muestra solo el arrastre de las dimensiones. El video no se reutiliza (decisión 5 del plan) y su contenido tiene que pasar a una retroalimentación escrita.</li>
+<li><strong>El dominio abierto contradice la L2.</strong> La Toma nota de la L2 dice que fuera del intervalo cerrado "no lo abordaremos", y la hoja es exactamente ese caso. La clase lo resuelve mirando el gráfico en GeoGebra; el signo de la derivada lo justifica sin gráfico.</li>
+<li><strong>Los parámetros no se usan.</strong> La tubería escribe \(C(x) = a(4 - x) + b\sqrt{16 + x^2}\) y después compara las empresas moviendo deslizadores y usando <code>Mínimo</code>, es decir, resolviendo tres veces. La ruta pide resolver con los parámetros. La condición \(b \ge \sqrt{2}\,a\) explica por qué la empresa más barata tiene el mínimo en el borde.</li>
+<li><strong>Léxico.</strong> La tubería va "por el borde del campo", y en la unidad "borde" es la punta de un intervalo; el borde \(x = 4\) del intervalo coincide con el caso en que la tubería no usa ese tramo. "Ingresos" y "ganancias" se usan como sinónimos en el edificio.</li>
+<li><strong>La intuición del edificio no se pide.</strong> La clase no pregunta, antes de calcular, si conviene subir el arriendo, que es lo que hace interesante el problema.</li>
+<li><strong>El Ticket mide definiciones</strong>, no resolución: cinco V/F sobre las etapas.</li>
+<li><strong>Trabajo manuscrito y en grupo.</strong> Once preguntas piden subir una foto, un archivo de GeoGebra o escribir en un recuadro (decisión 17).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Edificio, clave de la pregunta 8.</strong> Moodle acepta solo 131 500 (y 131,500 o 131.500). El número crítico es 131 250, como dice la clave de la pregunta 6. La tabla de la retroalimentación de la pregunta 7 escribe 131 500 en la fila del máximo, con el valor de \(I(131\,250) = 66\,171\,875\). Está en el guion y en Moodle.</li>
+<li><strong>Edificio, pregunta 9.</strong> Con 131 500, la retroalimentación obtiene 137.4 departamentos. Con 131 250 son exactamente 137.5, y por eso 137 y 138 empatan.</li>
+<li><strong>Edificio, pregunta 10.</strong> Los ingresos con 137 y 138 departamentos son $66 171 000, no $67 171 000.</li>
+<li><strong>Edificio, pregunta 1.</strong> Las alternativas c y d son iguales (\(350 \cdot 140\,000\)).</li>
+<li><strong>Tubería, retroalimentación de las preguntas 3 y 4.</strong> Dice que la función "se desea maximizar"; se minimiza.</li>
+<li><strong>Redacción y notación.</strong> "clasificarlos extremos"; "es número decimal"; "validarla pregunta"; decimales con coma (137,4; 2,56; 1,41); en el guion, el encabezado dice 1 video y los componentes se llaman "Lección 3.x"; "Junto a tus compañeros resuelve" sin coma.</li>
+<li>Se verificaron y están correctas las demás claves: \(I(0) = 61\,250\,000\) y el dominio \([0, 612\,500]\); los dos esquemas correctos de la hoja y sus dimensiones, 9 × 18 cm; en la tubería, \(C(0) = 240\,000\), \(C(\frac{4\sqrt{3}}{3}) = 80\,000(1 + \sqrt{3}) \approx 218\,564\), \(C(4) = 160\,000\sqrt{2} \approx 226\,274\), el número crítico \(\frac{44\sqrt{3}}{15}\) fuera del intervalo, \(C(4) = 112\,000\sqrt{2} \approx 158\,392\), y los mínimos de las tres empresas.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>wtgkhhd6</code> (la función de costo con deslizadores para \(a\) y \(b\)). Se reutiliza para comprobar, después del cálculo con parámetros.</li>
+<li><strong>Imágenes:</strong> el gráfico del ingreso (<code>2b972ed581c7</code>); los cuatro esquemas de la hoja, dibujados a mano sobre cuaderno (<code>1fceb56e4c29</code>, <code>cfe43cbdff4f</code>, <code>1df6606b45aa</code>, <code>c844d4f25bd6</code>); la ilustración de las plantas y el campo de cultivo (<code>87ca674ded9a</code>). Se reutilizan.</li>
+<li><strong>Tarjetas arrastrables</strong> con las medidas de la hoja (1, 2, 4, 5, 8, 9, 10 y 18 cm). Se reutilizan.</li>
+<li><strong>Video.</strong> Resolvía la hoja con la primera representación: el área \((x + 4)(y + 8)\) con \(xy = 50\), el dominio abierto, el gráfico con la asíntota vertical en 0 y el mínimo en \(x = 5\). No se reutiliza (decisión 5 del plan); pasa a la retroalimentación escrita.</li>
+<li>No hay personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; el edificio, con las claves corregidas; la hoja, con sus dos representaciones; la tubería, con los dos juegos de costos, los parámetros y las tres empresas; el V/F del Ticket.</li>
+<li><strong>Sale:</strong> el video de la hoja; la comparación de empresas solo con deslizadores; los archivos de GeoGebra que se suben; "por el borde del campo", que pasa a "por la orilla del campo" o "junto al camino".</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El largo.</strong> Son tres problemas completos, cada uno de 5 a 10 preguntas. Si no caben en una clase, la segunda representación de la hoja puede pasar a la ejercitación (U3T3L6) sin que la clase pierda la comparación de modelos, que puede hacerse con una pregunta: ¿qué cambia en la función objetivo y qué se mantiene en la respuesta?</li>
+<li><strong>Las paltas.</strong> La decisión abierta 5 de la ruta propone llevar aquí el ciclo de modelamiento de las paltas (ingreso máximo con un precio ajustado a datos). Si entra, reemplaza al edificio, que trabaja el mismo tipo de función.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

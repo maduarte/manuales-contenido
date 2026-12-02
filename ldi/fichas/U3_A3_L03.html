@@ -1,0 +1,317 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A3 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A3 L3 · Concavidad y criterio de la segunda derivada</h1>
+<p class="lead">Lección 3 de la Actividad 3 de la Unidad 3 del curso implementado, base de U3T3L3 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-concavidad-y-criterio-de-la-segunda-derivada"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T3L3"><i></i>Propuesta nueva · U3T3L3</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A3_Lección3_ Concavidad y criterio de la segunda derivada</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Utilizar la segunda derivada para determinar la concavidad de una función y clasificar extremos locales.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Determinar dónde una función es cóncava hacia arriba o hacia abajo con el signo de su segunda derivada, encontrar sus puntos de inflexión comprobando que la concavidad cambia, y clasificar extremos locales con el criterio de la segunda derivada.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo, con una aplicación al cierre. Usa la derivada de la derivada para describir la forma del gráfico, y la conecta con la L1 en el criterio de la segunda derivada.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe qué es la concavidad:</p>
+<ul>
+<li><strong>Cóncava hacia arriba en un intervalo:</strong> la pendiente de la tangente crece en ese intervalo, es decir, \(f'\) es creciente.</li>
+<li><strong>Cóncava hacia abajo en un intervalo:</strong> la pendiente de la tangente decrece, es decir, \(f'\) es decreciente.</li>
+</ul>
+<p>Como \(f''\) es la derivada de \(f'\), si \(f'' &gt; 0\) en un intervalo la función es cóncava hacia arriba, y si \(f'' &lt; 0\), cóncava hacia abajo. Lee la concavidad en el gráfico de \(f\), en el de \(f'\) (dónde crece o decrece) y en el signo de \(f''\).</p>
+<p>Un <strong>punto de inflexión</strong> es un punto del gráfico donde cambia la concavidad. Los encuentra buscando los números donde \(f''\) vale 0 o no existe y comprobando con una tabla de signos que \(f''\) cambia de signo. Ya no concluye que donde \(f'' = 0\) hay un punto de inflexión: \(x^4\) tiene \(f''(0) = 0\) y es cóncava hacia arriba a los dos lados. Sabe también que puede haber inflexión donde \(f''\) no existe, como \(\sqrt[3]{x}\) en 0.</p>
+<p>Clasifica un número crítico \(c\) con \(f'(c) = 0\) con el <strong>criterio de la segunda derivada</strong>: si \(f''(c) &gt; 0\), hay un mínimo local; si \(f''(c) &lt; 0\), un máximo local; si \(f''(c) = 0\), el criterio no decide, y vuelve al cambio de signo de \(f'\) de la L1 (\(x^4\), \(-x^4\) y \(x^3\) tienen los tres \(f''(0) = 0\), con un mínimo, un máximo y ningún extremo).</p>
+<p>En un modelo logístico de una epidemia interpreta el punto de inflexión: es el día en que los contagios acumulados pasan de crecer cada vez más rápido a crecer cada vez más lento, el día con más contagios diarios.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La segunda derivada como aceleración: el proyecto de la unidad (U3P).</li>
+<li>El estudio completo de una función (crecimiento, extremos, concavidad e inflexión) en un mismo ejercicio: la ejercitación del tema (U3T3L6).</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El Recordemos actual, sin el "si y solo si": signo de \(f'\) y crecimiento, y los números críticos de \(f(x) = x^3 - 3x^2 + 2\) (máximo local en 0, mínimo local en 2) con su tabla de signos.</li>
+<li><strong>Sin Contexto inicial.</strong> La clase parte de gráficos y polinomios (decisión 2 del plan); la epidemia entra al cierre de la Construcción, como propone la ruta.</li>
+<li><strong>Construcción, la forma del gráfico.</strong> \(x^2\), \(-x^2\) y \(x\): cuál se curva hacia arriba, cuál hacia abajo y cuál no se curva. Después, dos gráficos donde se leen los intervalos de cada concavidad.</li>
+<li><strong>Construcción, la pendiente de la tangente.</strong> Para \(x^2\), la tabla de \(f'(x) = 2x\) de −3 a 3 (−6 a 6): la pendiente crece. Para \(-x^2\), decrece. Con el recurso de la tangente móvil sobre una cúbica, la pendiente crece en el tramo cóncavo hacia arriba y decrece en el otro. Se nombra la definición: cóncava hacia arriba cuando la pendiente de la tangente crece.</li>
+<li><strong>Construcción, la segunda derivada.</strong> \(f''\) es la derivada de \(f'\): si es positiva, \(f'\) crece. Con \(x^3\) (\(f'' = 6x\)) y con el gráfico de una derivada \(f'\), el estudiante lee la concavidad de \(f\).</li>
+<li><strong>Construcción, puntos de inflexión.</strong> \(f(x) = x^4 - 6x^2\) tiene puntos de inflexión en \((-1, -5)\) y \((1, -5)\), y \(f''(x) = 12(x^2 - 1)\) vale 0 en −1 y 1. \(\sqrt[3]{x}\) tiene un punto de inflexión en \((0, 0)\), donde \(f''(x) = -\frac{2}{9}x^{-\frac{5}{3}}\) no existe.</li>
+<li><strong>Construcción, obstáculo.</strong> Una pregunta de anticipación: \(f(x) = x^4\) tiene \(f''(x) = 12x^2\), que vale 0 en 0; ¿tiene un punto de inflexión ahí? Un diálogo pone el error en boca de un personaje, que generaliza desde \(x^4 - 6x^2\); el otro hace la tabla de signos de \(12x^2\), positiva a los dos lados. Se cierra con \(3x^5 - 10x^4 + 10x^3\): \(f''(x) = 60x(x-1)^2\) vale 0 en 0 y en 1, y solo en 0 hay punto de inflexión, \((0, 0)\).</li>
+<li><strong>Construcción, cápsula.</strong> Concavidad, segunda derivada, punto de inflexión y procedimiento: calcular \(f''\), encontrar dónde vale 0 o no existe, estudiar su signo y concluir.</li>
+<li><strong>Construcción, criterio de la segunda derivada.</strong> Entre tres gráficos con un número crítico, el que tiene \(f''(c) &gt; 0\); de ahí, mínimo local con \(f''(c) &gt; 0\) y máximo local con \(f''(c) &lt; 0\). Los tres casos con \(f''(0) = 0\) (\(x^4\), \(-x^4\) y \(x^3\)) muestran que el criterio no decide.</li>
+<li><strong>Construcción, la epidemia.</strong> El modelo de los contagios acumulados de ébola en Sierra Leona, \(f(x) = \frac{13\,420}{1 + 107e^{-0.0233x}}\), con \(x\) en días desde el 1 de mayo de 2014. ¿Qué día la cantidad de contagios diarios deja de aumentar? Es el punto de inflexión: con GeoGebra, \(f''\) cambia de signo en \(x = \frac{\ln 107}{0.0233} \approx 200.6\) días.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la definición de concavidad, la segunda derivada, los puntos de inflexión con \(x^4\) como contraejemplo, y el criterio con sus tres casos.</li>
+<li><strong>Práctica.</strong> La parábola \(ax^2 + bx + c\), con \(f'' = 2a\) constante, que conecta con el vértice de la L1; \(g(x) = x^3 - 6x^2\) (inflexión en 2, máximo local en 0 y mínimo local en 4 con el criterio); \(h(x) = x^4 - 6x^3\) (inflexiones en 0 y 3); \(f(x) = x^3 - 12x\) (máximo local en −2, mínimo local en 2).</li>
+<li><strong>Ticket.</strong> El actual: la tabla de signos de \(s''\) de un polinomio y \(s'(-1) = s'(3) = 0\): inflexión en 1, máximo local en −1 y mínimo local en 3.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase recorre todo lo que pide la ruta salvo la epidemia, que está en la L1 de la Actividad 4. Construye la concavidad dos veces, primero con secantes y tangentes, después con el crecimiento de \(f'\), y tiene diez componentes con unas 44 preguntas. El caso de \(x^4\) aparece como ejemplo ya explicado, no como error, y hay tres afirmaciones matemáticas falsas.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Signo de \(f'\) y crecimiento; números críticos y clasificación de \(x^3 - 3x^2 + 2\)</td>
+<td>4</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.2)</td>
+<td>Forma de \(x^2\), \(-x^2\) y \(x\); intervalos de concavidad en dos gráficos; secante bajo o sobre el gráfico; tangente sobre o bajo el gráfico</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.3)</td>
+<td>Tabla de \(f'\) para \(x^2\); \(f'\) creciente y decreciente; \(x^3\); concavidad desde el gráfico de \(f'\); \(f''\)</td>
+<td>8</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Signo de \(f''\) y concavidad</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.5)</td>
+<td>Puntos de inflexión de \(x^4 - 6x^2\); \(x^{\frac{1}{3}}\); \(x^4\); \(3x^5 - 10x^4 + 10x^3\)</td>
+<td>12</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (3.6)</td>
+<td>La parábola; \(x^3 - 6x^2\); procedimiento; \(x^4 - 6x^3\)</td>
+<td>6</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.7)</td>
+<td>Elegir el gráfico con \(f''(c) &gt; 0\); criterio de la segunda derivada</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (3.8)</td>
+<td>Criterio en \(x^3 - 12x\) y \(x^3 - 6x^2\)</td>
+<td>4</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>6 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Concavidad, inflexión y extremos de \(s\) desde la tabla de \(s''\)</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>Dos construcciones de la concavidad.</strong> La primera (3.2) la caracteriza con la secante, que queda bajo o sobre el gráfico, y con la tangente, que queda sobre o bajo él; la segunda (3.3) la define con el crecimiento de \(f'\), que es la que usa el resto de la clase y la que pide la ruta. La primera ocupa un componente y dos recursos, y no se vuelve a usar.</li>
+<li><strong>El obstáculo de \(x^4\) no se pone en juego.</strong> La clase enuncia primero que \(f''(c) = 0\) no asegura inflexión y después muestra \(x^4\) como ejemplo. Nadie sostiene el error.</li>
+<li><strong>El criterio de la segunda derivada se presenta casi al final</strong>, en un componente de dos preguntas, y su tercer caso (\(f''(c) = 0\)) no tiene ejemplo: no se ve que el criterio pueda no decidir.</li>
+<li><strong>Falta la epidemia</strong>, que la ruta pone al cierre de esta lección. Está en la L1 de la Actividad 4 (U3 A4 L1, componente 1.7), con el modelo de ébola en Sierra Leona.</li>
+<li><strong>El procedimiento de la Práctica 3.6 omite un caso.</strong> Su paso 2 dice "determinar los valores de \(x\) donde \(f''(x) = 0\)", y la Construcción acaba de mostrar con \(\sqrt[3]{x}\) una inflexión donde \(f''\) no existe.</li>
+<li><strong>"Punto silla"</strong> se define en el Recordemos y aparece como distractor en la Sistematización (ver la ficha de la L1).</li>
+<li><strong>"Cóncava" tiene dos estatus.</strong> La cápsula de 3.3 dice que la concavidad se "define" con la segunda derivada, y la Toma nota la presenta como una consecuencia del análisis gráfico.</li>
+<li><strong>Trabajo manuscrito.</strong> Seis preguntas piden subir una foto o escribir en un recuadro sin respuesta esperada visible (decisión 17).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Recordemos, pregunta 1.</strong> "Una función derivable es estrictamente creciente en un intervalo si y solo si su derivada es positiva en dicho intervalo." Es falso: \(x^3\) es estrictamente creciente y \(f'(0) = 0\). Vale solo una dirección: si \(f' &gt; 0\) en el intervalo, \(f\) es estrictamente creciente.</li>
+<li><strong>Retroalimentación de 3.2, pregunta 5.</strong> La frase que presenta el recurso de la secante dice que, si \(f\) es cóncava hacia abajo en \(]c, d[\), la secante "está por encima" del gráfico y la tangente "está por debajo". Las dos están invertidas: en ese intervalo la secante queda bajo el gráfico y la tangente sobre él, como dice la misma retroalimentación unas líneas antes. Está en el guion y en Moodle.</li>
+<li><strong>3.5 pregunta 2.</strong> Escribe dos veces \(P_1 = (-1, 5)\); es \((-1, -5)\), como dice la frase anterior. Está en el guion y en Moodle.</li>
+<li><strong>3.5 pregunta 8.</strong> El encabezado de la tabla dice "\(g(x)\) es cóncava hacia…" y la función es \(f(x) = x^4\).</li>
+<li><strong>3.7.</strong> "El punto \(f(c)\)" (es el valor, el punto es \((c, f(c))\)); "punto crítico" por "número crítico"; "\((c,f(c)\)" sin cerrar.</li>
+<li><strong>Redacción.</strong> "Derivada dos veces" por "Deriva dos veces", en dos enunciados de la Práctica; "habrían tres intervalos" por "habría"; "en torno a" escrito "entorno"; "Concavidad " con espacio en un encabezado.</li>
+<li>Se verificaron y están correctas las demás claves: la tabla de signos del Recordemos; los intervalos de concavidad de los dos gráficos de 3.2 (−4, −1 y 2) y del gráfico de \(f'\) de 3.3 (−3, 0, 2 y 5); la tabla de \(f'(x) = 2x\); \(f''(x) = 12(x^2 - 1)\); \(g''(x) = -\frac{2}{9}x^{-\frac{5}{3}}\) y sus signos; \(f''(x) = 60x(x-1)^2\) y la única inflexión en 0; las Prácticas 3.6 y 3.8; el Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> el recurso de la tangente móvil sobre una cúbica con los tramos de cada concavidad, el de la tabla de \(f'\) para \(x^2\) y \(-x^2\), el del gráfico de \(f'\) de 3.3 y el de la Toma nota (<code>bbrbxawp</code>, concavidad, crecimiento de \(f'\) y signo de \(f''\)). Se reutilizan. Los de la secante (<code>mu2qatp9</code>, <code>twmfmeuc</code>) salen con la caracterización geométrica.</li>
+<li><strong>Imágenes:</strong> \(x^2\), \(-x^2\) y \(x\); los dos gráficos de 3.2 (<code>f62b03473c74</code>, <code>eaa582dd8be0</code>); el gráfico de \(f'\) (<code>9e7ee1f16ad8</code>); \(x^4 - 6x^2\) (<code>c87b5c4c165f</code>); \(x^{\frac{1}{3}}\) (<code>e19036ea2a85</code>); \(x^4\) con sus derivadas (<code>9e61cd791006</code>); los tres gráficos de 3.7. Se reutilizan, redibujados en la paleta MatCon. De U3 A4 L1 se traen el gráfico de los contagios y el del modelo con su inflexión.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos, sin el "si y solo si"; las preguntas 1 a 3 de 3.2; toda la 3.3; la Toma nota; la 3.5, con \(x^4\) como obstáculo; la parábola, \(x^3 - 6x^2\) y \(x^4 - 6x^3\) de la 3.6; la 3.7 y la 3.8; el Ticket.</li>
+<li><strong>Sale:</strong> las preguntas 4 y 5 de 3.2 (secante y tangente) con sus recursos; "punto silla"; el "si y solo si". Entra la epidemia, desde U3 A4 L1.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si la caracterización con secante y tangente se conserva.</strong> La ficha propone sacarla: la ruta define la concavidad con la pendiente de la tangente y la clase ya es larga. Si se quiere conservar como imagen, va en la cápsula, no en preguntas.</li>
+<li><strong>La epidemia en esta lección.</strong> La ruta la trae desde U3 A4 L1, que en la ruta nueva es la L4 del Tema 2. La ficha de esa lección tiene que registrar que el componente 1.7 sale de ahí.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

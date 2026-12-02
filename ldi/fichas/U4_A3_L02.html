@@ -1,0 +1,312 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U4 A3 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U4 A3 L2 · Volumen</h1>
+<p class="lead">Lección 2 de la Actividad 3 de la Unidad 4 del curso implementado, base de U4T3L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-volumen"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U4.html#U4T3L2"><i></i>Propuesta nueva · U4T3L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U4_A3_Clase 2_Volumen</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Utilizar integrales para calcular el volumen de cuerpos geométricos.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular el volumen de un cuerpo sumando rebanadas de sección constante, primero con las áreas de secciones medidas y después con \(V = \int_a^b A(x)\,dx\), y calcular volúmenes de sólidos de revolución con \(V = \pi \int_a^b \left(f(x)\right)^2 dx\).</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de aplicación. Es la lección U4T3L2 de la ruta nueva: lleva la idea de las sumas de Riemann (Tema 1, L3) del área al volumen.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe que el volumen de un <strong>cuerpo de sección constante</strong> es el área de su sección por su largo, y lo usa para estimar el volumen de un cuerpo cualquiera:</p>
+<ul>
+<li><strong>Con secciones medidas (tabla):</strong> corta el cuerpo en rebanadas del mismo grosor, cambia cada rebanada por un cuerpo de sección constante y suma. Con las 11 secciones de un órgano tomadas cada 1.5 cm, el volumen es unos \((0 + 28 + 58 + \dots + 27) \cdot 1.5 = 684\) cm³.</li>
+<li><strong>Con el área de la sección como función (expresión):</strong> si \(A(x)\) es el área de la sección en \(x\), entre \(a\) y \(b\), las sumas \(\sum A(x_k^*)\,\Delta x\) son sumas de Riemann de \(A\), y el volumen es \(V = \int_a^b A(x)\,dx\).</li>
+</ul>
+<p>Ya no da la suma de las áreas de las secciones como el volumen: sabe que cada área se multiplica por el grosor, y que cm² por cm da cm³.</p>
+<p>Encuentra \(A(x)\) en cuerpos conocidos y comprueba sus fórmulas: el cilindro, con \(A(x) = \pi r^2\) constante, da \(\pi r^2 h\); la pirámide de base cuadrada de lado \(L\) y altura \(h\), con el vértice en el origen, tiene secciones cuadradas de lado \(\frac{Lx}{h}\), y da \(\frac{L^2 h}{3}\).</p>
+<p>Reconoce un <strong>sólido de revolución</strong>: el cuerpo que forma la región bajo \(f\), entre \(a\) y \(b\), al girar en torno al eje \(x\). Cada sección es un círculo de radio \(f(x)\), así que \(V = \pi \int_a^b \left(f(x)\right)^2 dx\). Con esa fórmula obtiene el volumen del cono (\(f(x) = \frac{r}{h}x\) entre 0 y \(h\) da \(\frac{\pi r^2 h}{3}\)) y el del sólido que genera \(\sqrt{x}\) entre 0 y 4 (\(8\pi\)). Ya no integra \(f\) sin elevarla al cuadrado.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>El volumen de la esfera: L4 del Tema 3 (ejercitación).</li>
+<li>Volúmenes a partir de una función ajustada a datos (el bernegal): L3 del Tema 3.</li>
+<li>Girar en torno al eje \(y\) (el agua que gira en un recipiente): L4 del Tema 3, como problema guiado.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El túnel de la L5 del Tema 2 es un cuerpo de sección constante: su volumen es el área de su sección por su largo. Se recuerda con el cilindro y tres prismas: el área de la base por la altura.</li>
+<li><strong>Contexto.</strong> Una tomografía corta un órgano de 15 cm de largo y entrega el área de 11 secciones, una cada 1.5 cm. Pregunta: ¿cuál es el volumen del órgano?</li>
+<li><strong>Construcción, obstáculo.</strong> Se pide una primera estimación con la tabla. Lo esperable es sumar las áreas: 456. Un diálogo lo pone en juego: un personaje da 456 como el volumen; el otro pregunta en qué unidad queda, y la respuesta es cm², un área. La suma no depende del grosor: si las secciones se tomaran cada 3 cm, el órgano sería más largo y la suma no lo diría.</li>
+<li><strong>Construcción, rebanadas de sección constante.</strong> Cada rebanada de 1.5 cm se cambia por un cuerpo de sección constante, con la sección de su borde izquierdo. Su volumen es esa área por 1.5, en cm³. La suma da 684 cm³. Una pregunta compara con el borde derecho: da lo mismo, porque las secciones de las dos puntas del órgano tienen área 0.</li>
+<li><strong>Construcción, de la suma a la integral.</strong> Un pan de sección variable, ubicado sobre el eje \(x\) entre \(a\) y \(b\), se corta en \(n\) rebanadas de grosor \(\Delta x\). La suma de los volúmenes de las rebanadas es \(\sum_{k=1}^n A(x_k^*)\,\Delta x\), una suma de Riemann de \(A\) (Tema 1, L3). Con rebanadas cada vez más delgadas, tiende a \(V = \int_a^b A(x)\,dx\). Una cápsula lo enuncia.</li>
+<li><strong>Construcción, comprobación con cuerpos conocidos.</strong> El cilindro: \(A(x) = \pi r^2\) constante, y la integral entre 0 y \(h\) da \(\pi r^2 h\). La pirámide: con el vértice en el origen y el eje sobre el eje \(x\), los triángulos semejantes dan que el lado de la sección en \(x\) es \(\frac{Lx}{h}\), así que \(A(x) = \frac{L^2 x^2}{h^2}\) y \(V = \frac{L^2 h}{3}\). Las alternativas de los bordes de la integral (\(\int_0^L\) o \(\int_0^h\)) se conservan: confunden el lado de la base con la altura.</li>
+<li><strong>Construcción, sólidos de revolución.</strong> Con GeoGebra, la región bajo \(f\) gira en torno al eje \(x\). La sección en \(x\) es un círculo de radio \(f(x)\), su área es \(\pi \left(f(x)\right)^2\), y \(V = \pi \int_a^b \left(f(x)\right)^2 dx\). El cono: la región bajo \(f(x) = \frac{r}{h}x\) entre 0 y \(h\) es un triángulo, y da \(\frac{\pi r^2 h}{3}\).</li>
+<li><strong>Construcción, observación.</strong> Una cápsula: el cono y la pirámide dan un tercio del área de la base por la altura. En los dos, la sección en \(x\) es la base achicada en la razón \(\frac{x}{h}\), y su área es el área de la base por \(\left(\frac{x}{h}\right)^2\).</li>
+<li><strong>Sistematización.</strong> Diapositivas con el volumen de un cuerpo de sección constante, las rebanadas, \(V = \int_a^b A(x)\,dx\), el sólido de revolución y su fórmula.</li>
+<li><strong>Práctica.</strong> El sólido que genera \(\sqrt{x}\) entre 0 y 4 (\(8\pi\)); el que genera \(2x + 1\) entre 0 y 10, que hoy está en la Activación de la L3 (\(\frac{4630\pi}{3}\)), con las alternativas de cuadrar mal (\(2x + 1\), \(2x^2 + 1\), \((2x + 1)^3\)); y una pregunta que pide la región que, al girar, forma un cuerpo dado.</li>
+<li><strong>Ticket.</strong> El sólido que genera \(f(x) = x - 2x^3 + 1\) entre −1 y 1, con el cuadrado desarrollado y entregado: elegir la integral y su valor, \(\frac{232\pi}{105}\).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La secuencia sirve: del órgano a las rebanadas, de las rebanadas a la integral, la comprobación con cuerpos conocidos y los sólidos de revolución. Faltan un obstáculo, porque el órgano entrega la fórmula de la estimación ya escrita, y un orden de componentes: la pirámide y la esfera van en "Practica lo aprendido" entre dos "Aprendamos juntos", y la Sistematización tiene un solo hueco. El Ticket tiene todas las alternativas sin \(\pi\).</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Cuerpos cilíndricos rectos; GeoGebra de extrusión; asociar cuatro cuerpos con su volumen</td>
+<td>4 huecos</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Abordando un problema</td>
+<td>Órgano: tomografía, tabla de 11 secciones, rebanadas cilíndricas; calcular 684</td>
+<td>1</td>
+<td>Contexto y Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1)</td>
+<td>Pan rebanado; "partición"; suma \(\sum A(x_k^*)\Delta x\); límite; \(\int_a^b A(x)\,dx\); cilindro</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (1)</td>
+<td>Pirámide de base cuadrada</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (2)</td>
+<td>Esfera con el teorema de Euclides</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2)</td>
+<td>Sólido de revolución; \(V = \pi \int_a^b (f(x))^2 dx\)</td>
+<td>3</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (3)</td>
+<td>Cono</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (4)</td>
+<td>Sólido de \(\sqrt{x}\)</td>
+<td>2</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Volumen por secciones y de revolución; un hueco (el eje)</td>
+<td>1 hueco</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Sólido de \(x - 2x^3 + 1\)</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> El texto escribe \(V \approx (0 + 28 + 58 + \dots + 27) \cdot 1.5\) antes de la pregunta, y el estudiante solo suma y multiplica. Nunca decide multiplicar por el grosor.</li>
+<li><strong>Tres "Practica lo aprendido" construyen contenido nuevo</strong> (pirámide, esfera, cono), y la Práctica de verdad es una sola función. La clase dura mucho: diez componentes y cuatro subidas de desarrollo escrito a mano.</li>
+<li><strong>La esfera pide el teorema de Euclides</strong>, que el estudiante no ve desde 2° medio. La ruta la pasa a la ejercitación. Con la esfera centrada en el origen, el teorema de Pitágoras da \(A(x) = \pi(r^2 - x^2)\) entre \(-r\) y \(r\), sin Euclides.</li>
+<li><strong>La cápsula de observación del cono y la pirámide</strong> invita a "reflexionar y demostrar" para qué secciones se cumple el tercio, y nadie vuelve sobre eso. Es una observación que cabe en tres líneas (paso 8).</li>
+<li><strong>Léxico.</strong> "Rebanada cilíndrica" y "cuerpo cilíndrico" para cuerpos de sección no circular; la ruta usa "cuerpo de sección constante". "Límites de integración" para los bordes de la integral, cuando la ruta reserva "límite" para el límite del curso. La pregunta de "partición" frente a "disyunción" nombra un término que el curso no usa después.</li>
+<li><strong>La Sistematización</strong> tiene un solo hueco, el eje de giro, y no dice que el volumen por secciones viene de una suma de Riemann.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Ticket: el volumen es \(\frac{232\pi}{105}\), no \(\frac{232}{105}\).</strong> Las tres alternativas omiten \(\pi\), así que la clave (b) es falsa tal como está escrita. El cuadrado entregado y la integral sin \(\pi\) (\(\frac{232}{105}\)) están correctos.</li>
+<li><strong>Órgano: el texto dice que la décima sección mide 26 cm²</strong>; la tabla dice 27, y el cálculo usa 27.</li>
+<li><strong>El Recordemos define el cuerpo cilíndrico recto</strong> como el limitado por dos regiones congruentes y paralelas, que también cumple un cuerpo oblicuo. La animación de GeoGebra, que lo genera desplazando la base en dirección perpendicular, es la que lo define bien.</li>
+<li><strong>Guion y Moodle.</strong> El guion dice "heptágono regular de lado \(f(x)\)" y Moodle "de radio". El guion tiene LaTeX roto en la pirámide (<code>\int_0_h A(x)dx\)</code>, alternativas sin delimitadores). En Moodle, tres imágenes del Recordemos conservan los textos alternativos "Snow", "Forest" y "Mountains".</li>
+<li><strong>Redacción y notación.</strong> "Puros cilindros de mismo ancho" (guion); "selecciona la alternativa que relaciona de manera correcta una relación"; decimales con coma (1,5).</li>
+<li>Se verificaron y están correctas: los 684 cm³ (y 456 como suma de áreas), los cuatro cuerpos del Recordemos, el cilindro, la pirámide (\(\frac{L^2 x^2}{h^2}\) y \(\frac{L^2 h}{3}\)), la esfera (\(2rx - x^2\) y \(\frac{4}{3}\pi r^3\)), el cono (\(\frac{rx}{h}\) y \(\frac{\pi r^2 h}{3}\)) y el sólido de \(\sqrt{x}\) (\(8\pi\)). En el Ticket, \(f\) no toma valores negativos entre −1 y 1: su único cero real es 1.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el órgano, su tomografía y sus rebanadas; el pan, sus rebanadas y la rebanada de sección constante con \(A(x)\), \(\Delta x\) y \(x_k^*\); el cilindro sobre el eje; la pirámide y su esquema de triángulos semejantes; el cono y las cuatro regiones candidatas. Se reutilizan, redibujados en la paleta MatCon. Los cuerpos del Recordemos se reemplazan por el túnel de la L5 del Tema 2 y un cilindro.</li>
+<li><strong>GeoGebra:</strong> <code>j6qpx7kf</code> (la base que se desplaza), <code>n7hcvgqz</code> (región que gira en torno al eje \(x\)), <code>jftvpax5</code> (el cono), <code>e9wsp6eb</code> (\(\sqrt{x}\)), <code>mdhjpdfa</code> (Ticket). <code>gvdmkbfm</code> (la esfera) pasa a la ejercitación.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el órgano y su tabla, sin la fórmula escrita antes de la pregunta; el pan y el paso de la suma a la integral; el cilindro, la pirámide y el cono, con sus subidas reducidas a una; los sólidos de revolución; el sólido de \(\sqrt{x}\); el Ticket, con \(\pi\).</li>
+<li><strong>Sale:</strong> la esfera, a la ejercitación; la pregunta de "partición"; "límites de integración" y "rebanada cilíndrica"; la invitación a demostrar el tercio, que pasa a la cápsula del paso 8.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>La Activación depende de la L5 del Tema 2</strong> (túnel de sección parabólica), que todavía no tiene guion. Si esa lección no deja el volumen de un cuerpo de sección constante, la Activación vuelve al cilindro y los prismas del curso implementado.</li>
+<li><strong>Cuántas demostraciones escritas a mano se piden.</strong> Hoy son cuatro; sin la esfera quedan tres (cilindro, pirámide y cono). Depende de la decisión 17 (trabajo manuscrito en la plataforma). La lectura propone una sola, la pirámide, y las otras dos con alternativas.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

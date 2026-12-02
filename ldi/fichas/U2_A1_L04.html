@@ -139,14 +139,18 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
 <header class="top"><div class="in">
 <p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
-<h1>U2 A1 L4 · Precisando la definición de límite</h1>
+<h1>U2T1L4 · Precisando la definición de límite</h1>
 <p class="lead">Lección 4 de la Actividad 1 de la Unidad 2 del curso implementado, base de U2T1L4 en el curso nuevo.</p>
 </div></header>
 <div class="layout">
-<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#storyboard-base">Storyboard base</a></li><li><a href="#lo-que-hay-hoy">Lo que hay hoy</a></li><li class="sub"><a href="#recursos">Recursos</a></li><li><a href="#adicionales">Adicionales</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
 <main>
 <div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-4-precisando-la-definición-de-límite"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T1L4"><i></i>Propuesta nueva · U2T1L4</a></div><div class="tablewrap"><table>
 <tbody>
+<tr>
+<td>Viene de</td>
+<td>Unidad 2, Actividad 1, Lección 4 del curso implementado (U2 A1 L4)</td>
+</tr>
 <tr>
 <td>Guion de Drive</td>
 <td><code>LDI_U2_A1_Clase 4</code></td>
@@ -157,7 +161,7 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tr>
 <tr>
 <td>Objetivo propuesto</td>
-<td>Escribir con la distancia qué significa que el límite de \(f(x)\) sea \(L\) cuando \(x\) tiende a infinito o a menos infinito, y explicar con contraejemplos por qué no basta que los valores se acerquen cada vez más a \(L\), ni que queden cerca de \(L\) solo en algunos valores de \(x\).</td>
+<td>Encontrar, para una distancia dada, un número desde el cual la distancia entre \(f(x)\) y \(L\) es menor que esa distancia, y reconocer que ese número depende de la distancia; escribir con la distancia qué significa que el límite de \(f(x)\) sea \(L\) cuando \(x\) tiende a infinito o a menos infinito; y explicar con contraejemplos por qué no basta que los valores se acerquen cada vez más a \(L\), ni que la curva entre a la franja alrededor de \(L\).</td>
 </tr>
 <tr>
 <td>Veredicto</td>
@@ -166,163 +170,211 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tbody>
 </table></div>
 <h2 id="qué-logra-la-clase">Qué logra la clase</h2>
-<p>Nivel de precisión: la clase convierte la frase de las Lecciones 1 a 3 ("desde cierto momento, todos los valores de \(f(x)\) quedan tan cerca de \(L\) como queramos") en una definición con distancias. Según la propuesta de decisiones estructurales (decisión 5), es la única del curso.</p>
+<p>Nivel de precisión. La clase convierte la frase de U2T1L1 a U2T1L3 ("desde cierto momento, todos los valores de \(f(x)\) quedan tan cerca de \(L\) como queramos") en una definición con la distancia. Es la única lección del curso que precisa un límite con distancias.</p>
 <h3 id="logro">Logro</h3>
-<p>Al terminar, el estudiante escribe la definición:</p>
-<blockquote>
-<p>Para cada distancia \(d &gt; 0\), por pequeña que sea, hay un número tal que, para todos los \(x\) mayores que ese número, la distancia entre \(f(x)\) y \(L\) es menor que \(d\).</p>
-</blockquote>
-<p>Para \(x \to -\infty\) escribe lo mismo con "todos los \(x\) menores que ese número". Sabe que qué tan cerca está \(f(x)\) de \(L\) se mide con la distancia \(\lvert f(x) - L \rvert\), que nunca es negativa: mientras menor es la distancia, más cerca está.</p>
-<p>Sabe por qué la definición necesita cada una de sus partes:</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>Parte</th>
-<th>Cómo se escribe</th>
-<th>Qué la hace necesaria</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tan cerca como queramos</td>
-<td>Para cada distancia \(d &gt; 0\), la distancia entre \(f(x)\) y \(L\) es menor que \(d\)</td>
-<td>Para \(x &gt; 0\), los valores de \(\frac{x-1}{x}\) se acercan cada vez más a 1 y también a 2. La distancia a 1 es \(\frac{1}{x}\), que queda tan pequeña como queramos; la distancia a 2 es \(1 + \frac{1}{x}\), siempre mayor que 1</td>
-</tr>
-<tr>
-<td>Todos los valores</td>
-<td>Para todos los \(x\) mayores que ese número</td>
-<td>\(\operatorname{sen} x\) vale 1 en infinitos valores de \(x\), tan grandes como se quiera, y entre ellos baja hasta −1: no tiene límite. Es el columpio a ritmo constante de la L3</td>
-</tr>
-<tr>
-<td>El número se busca después de elegir \(d\)</td>
-<td>Hay un número, y ese número depende de \(d\)</td>
-<td>Para \(\frac{x-1}{x}\), "todos los \(x\) mayores que 2" sirve para \(d = 0.5\) y no para \(d = 0.1\): en \(x = 3\) la distancia a 1 es 0.33</td>
-</tr>
-</tbody>
-</table></div>
-<p>Lee la definición en un gráfico: la franja entre las rectas horizontales \(y = L - d\) e \(y = L + d\), y el número desde el cual la curva queda dentro de la franja. Sabe que ese número no es, en general, el primer \(x\) donde la curva entra a la franja: una curva que oscila puede entrar y volver a salir.</p>
-<p>Para \(\frac{x-1}{x}\) encuentra el número para cualquier \(d\): como la distancia es \(\frac{1}{x}\), sirve todo \(x &gt; \frac{1}{d}\). En esta función, cuanto más pequeña es \(d\), mayor es ese número. Probar con algunas distancias permite conjeturar, como probar con algunos puntos; la regla \(x &gt; \frac{1}{d}\) es la que vale para todas.</p>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li>Mide qué tan cerca está \(f(x)\) de \(L\) con la distancia \(\lvert f(x) - L \rvert\), que nunca es negativa: mientras menor es la distancia, más cerca está.</li>
+<li>Para una distancia dada, encuentra un número desde el cual, para todos los \(x\) mayores, la distancia entre \(f(x)\) y \(L\) es menor que esa distancia, en un gráfico con su franja y, en una función sencilla, con la expresión.</li>
+<li>Reconoce que ese número depende de la distancia elegida, y que probar con algunas distancias permite conjeturar y no afirmar.</li>
+<li>Escribe la definición con la distancia, para \(x \to \infty\) y para \(x \to -\infty\).</li>
+<li>Explica con un contraejemplo por qué la definición necesita cada una de sus partes: no basta que los valores se acerquen cada vez más a \(L\), no basta que la curva entre a la franja y no basta que quede cerca de \(L\) en algunos valores de \(x\).</li>
+<li>Ya no toma como número el primer \(x\) donde la curva entra a la franja.</li>
+</ul>
 <h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
 <ul>
-<li>Calcular límites con propiedades y estrategias algebraicas: L5 y L6 de la Actividad 1 del curso implementado.</li>
-<li>El límite en un punto: Actividad 2. Su lección de precisión (A2 L7) sale según la propuesta de decisiones estructurales.</li>
+<li>Leer con un número elegido desde cuándo un modelo queda cerca de su límite: U2T1L7.</li>
+<li>Calcular límites con propiedades y estrategias algebraicas: U2T1L5 y U2T1L6.</li>
+<li>La definición para sucesiones, con una franja alrededor de \(L\): U2T2L3.</li>
+<li>El límite en un punto: U2T3L1, con la frase del curso y la lectura de la cercanía con un número elegido, sin definición con distancias.</li>
 </ul>
-<h3 id="cómo-lo-logra">Cómo lo logra</h3>
-<p>En toda la clase, "cada" o "cualquier" se usa solo para \(d\) y va al comienzo de la frase; "todos" se usa solo para los valores de \(x\). La frase es siempre "la distancia entre \(f(x)\) y \(L\) es menor que \(d\)".</p>
-<ol type="1">
-<li><strong>Activación.</strong> La frase de las Lecciones 1 a 3, la tabla de los seis casos rehecha con la notación del curso, y la distancia en la recta numérica: \(\lvert 0.9 - 1 \rvert = 0.1\) y \(\lvert -2 - 3 \rvert = 5\).</li>
-<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre funciones (decisión 2 del plan).</li>
-<li><strong>Construcción, acercarse cada vez más no basta.</strong> Con \(f(x) = \frac{x-1}{x}\) y \(x\) positivo, una tabla de las distancias a 1 y a 2. Las dos se achican. Un compañero dice que \(f(x)\) también se acerca a 2. ¿Qué parte de la frase del curso descarta el 2? La franja de ancho 0.5 alrededor de 2 lo comprueba: ningún \(x\) positivo deja la curva dentro.</li>
-<li><strong>Construcción, la distancia elegida.</strong> Con el deslizador de \(d\), el estudiante escribe un número desde el cual está seguro de que, para todos los \(x\) mayores, la distancia entre \(f(x)\) y 1 es menor que \(d\), para \(d\) = 0.5, 0.1 y 0.05. No hace falta el menor. La recta que marca el umbral queda oculta hasta que responde, y después sirve para comprobar. Un cuarto caso, \(d = 0.001\), se responde con la tabla del paso 3. Cierra con la regla para cualquier \(d\): \(x &gt; \frac{1}{d}\).</li>
-<li><strong>Construcción, obstáculo: entrar a la franja no basta.</strong> Con \(1 + \frac{\operatorname{sen}(3x)}{x}\) y \(d = 0.3\), un diálogo. Sergio sostiene que basta desde \(x = 0.95\), porque ahí la curva entra a la franja. El otro personaje le muestra que la curva vuelve a salir, y que recién desde 2.81 no sale más. Cierre: el número que sirve es aquel desde el cual la curva queda dentro de la franja. \(\operatorname{sen} x\) y el columpio de la L3 se recuerdan como el caso extremo: entran y salen siempre.</li>
-<li><strong>Construcción, la definición.</strong> Una cápsula escribe la definición con la tabla de sus partes, la ilustra con la franja y agrega la versión para \(x \to -\infty\).</li>
-<li><strong>Sistematización.</strong> Diapositivas con la definición, la franja y los contraejemplos.</li>
-<li><strong>Práctica.</strong> \(2 - 1.2^{-x}\) con \(L = 2\) (umbrales 5.026 y 12.629), con el rótulo del recurso oculto; el columpio frenado de la L3 con \(d = 0.5\) (entra a la franja en \(t \approx 0.58\) y queda dentro desde \(t \approx 9.2\)); y \(2^x\) cuando \(x \to -\infty\), con \(L = 0\): "para todos los \(x\) menores que ___", con \(d\) = 0.1 y 0.01 (umbrales −3.32 y −6.64). Cada respuesta acepta cualquier número más allá del umbral, y una retroalimentación atiende la respuesta "donde entra a la franja".</li>
-<li><strong>Ticket.</strong> Los tres gráficos actuales más un cuarto, cuya curva se acerca a un número que está dentro de la franja dibujada sin ser \(L\). Enunciado: "Selecciona los gráficos en que la curva queda dentro de la franja para todos los \(x\) mayores que un número, y seguiría quedando dentro si la franja se angostara tanto como queramos."</li>
-</ol>
-<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
-<p>La clase tiene la estructura correcta: refuta dos versiones débiles con dos contraejemplos y llega a una definición con la distancia. Fallan el montaje de las claves numéricas, la Sistematización, que conserva una versión refutada, y dos frases que invierten el orden de la definición.</p>
-<h3 id="secuencia">Secuencia</h3>
+<h3 id="storyboard-base">Storyboard base</h3>
+<p><strong>Obstáculo.</strong> El estudiante toma como número el primer \(x\) donde la curva entra a la franja alrededor de \(L\). Lo trae de U2T1L1 y de \(\frac{x-1}{x}\), que crecen siempre: en ellas, la curva no vuelve a salir de la franja una vez que entra.</p>
+<p><strong>Problemática real.</strong></p>
+<ul>
+<li>Desde U2T1L1, el límite se describe con la frase del curso y la cercanía se lee con un número elegido.</li>
+<li>La frase dice "tan cerca como queramos" y "todos los valores", y nunca se ha puesto a prueba.</li>
+<li>¿Qué hay que comprobar para afirmar que el límite de \(f(x)\) es \(L\)? ¿Basta que los valores se acerquen cada vez más a \(L\), o que la curva llegue cerca de \(L\)?</li>
+<li>La lección no tiene contexto: una estudiante y su compañero ponen a prueba la frase con funciones conocidas.</li>
+</ul>
+<p><strong>Datos.</strong></p>
+<ul>
+<li>\(f(x) = \frac{x-1}{x}\), con \(x &gt; 0\). En \(x\) = 10, 100, 1000 y 10 000, \(f(x)\) vale 0.9, 0.99, 0.999 y 0.9999; la distancia a 1 vale 0.1, 0.01, 0.001 y 0.0001; la distancia a 2 vale 1.1, 1.01, 1.001 y 1.0001.</li>
+<li>La distancia a 1 es \(\frac{1}{x}\) y la distancia a 2 es \(1 + \frac{1}{x}\), siempre mayor que 1. Para cada \(d\), sirve todo \(x &gt; \frac{1}{d}\): todos los \(x\) mayores que 2, 10, 20 y 1000 para \(d\) = 0.5, 0.1, 0.05 y 0.001.</li>
+<li>En \(x = 3\), la distancia a 1 es 0.33: "todos los \(x\) mayores que 2" sirve para \(d = 0.5\) y no para \(d = 0.1\).</li>
+<li>Curva que oscila alrededor de 1 cada vez menos, mostrada solo por su gráfico (es el de \(1 + \frac{\operatorname{sen}(3x)}{x}\)). Con \(d = 0.3\) entra a la franja cerca de \(x = 0.95\), sale en 1.17, vuelve a entrar en 1.89, sale en 2.36 y queda dentro desde 2.81.</li>
+<li>Columpio a ritmo constante de U2T1L3, \(1.5\cos(\frac{2\pi}{3}t)\): vale 1.5 en \(t\) = 0, 3, 6, … y −1.5 en \(t\) = 1.5, 4.5, …</li>
+<li>Práctica. \(2 - 1.2^{-x}\), con \(L = 2\): la distancia es menor que 0.4 para todos los \(x\) mayores que 5.03, y menor que 0.1 para todos los \(x\) mayores que 12.63 (los números exactos son 5.0257 y 12.6293).</li>
+<li>Práctica. Columpio frenado de U2T1L3, \(1.5 \cdot 3^{-0.1t}\cos(\frac{2\pi}{3}t)\), con \(L = 0\) y \(d = 0.5\): entra a la franja en \(t \approx 0.58\) y queda dentro desde \(t \approx 9.2\).</li>
+<li>Práctica. \(2^x\) cuando \(x \to -\infty\), con \(L = 0\): la distancia es menor que 0.1 para todos los \(x\) menores que −3.33, y menor que 0.01 para todos los \(x\) menores que −6.65 (los números exactos son −3.322 y −6.644).</li>
+</ul>
+<p><strong>Activación</strong></p>
+<ul>
+<li>Recordemos: la frase del curso de U2T1L1 a U2T1L3 y la tabla de los comportamientos al infinito con su notación, de U2T1L2.</li>
+<li>Recordemos: la distancia entre dos números en la recta numérica es el valor absoluto de su diferencia, como \(\lvert 0.9 - 1 \rvert = 0.1\) y \(\lvert -2 - 3 \rvert = 5\).</li>
+<li>Pregunta: calcular la distancia entre dos números, uno de ellos negativo, y decidir cuál de dos números está más cerca de 1.</li>
+</ul>
+<p><strong>Contexto</strong></p>
+<ul>
+<li>Relato: una estudiante y su compañero quieren escribir la frase del curso de modo que se pueda comprobar. Él cree que basta que los valores se acerquen cada vez más a \(L\).</li>
+<li>Pregunta abierta: ¿qué hay que comprobar para afirmar que el límite de \(f(x)\) es \(L\) cuando \(x\) tiende a infinito? Queda abierta hasta la definición.</li>
+</ul>
+<p><strong>Construcción · Acercarse cada vez más</strong></p>
+<ul>
+<li>Relato: qué tan cerca está \(f(x)\) de \(L\) se mide con la distancia \(\lvert f(x) - L \rvert\).</li>
+<li>Pregunta: con \(x &gt; 0\), completar la tabla de \(\frac{x-1}{x}\) con las distancias a 1 y a 2. Las dos distancias se achican.</li>
+<li>Diálogo, contrapone: el compañero dice que \(f(x)\) se acerca a 1 y también a 2; la estudiante responde que la distancia a 2 nunca queda bajo 1.</li>
+<li>Pregunta: qué parte de la frase del curso descarta el 2.</li>
+</ul>
+<p><strong>Construcción · Distancia elegida</strong></p>
+<ul>
+<li>Relato: en el gráfico, que la distancia entre \(f(x)\) y 1 sea menor que \(d\) es que la curva quede dentro de la franja entre las rectas \(y = 1 - d\) e \(y = 1 + d\).</li>
+<li>Recurso: con el deslizador de \(d\), escribir un número desde el cual, para todos los \(x\) mayores, la distancia entre \(f(x)\) y 1 es menor que \(d\), para \(d\) = 0.5, 0.1 y 0.05. Sirve cualquier número desde el que la curva queda dentro; no hace falta el menor. La recta que marca ese número queda oculta hasta que el estudiante responde, y después sirve para comprobar.</li>
+<li>Pregunta: el mismo trabajo para \(d = 0.001\), que el deslizador no alcanza, con la tabla del primer tramo.</li>
+<li>Pregunta: "todos los \(x\) mayores que 2" sirve para \(d = 0.5\); decidir si sirve para \(d = 0.1\). El número depende de \(d\).</li>
+<li>Pregunta: como la distancia es \(\frac{1}{x}\), escribir el número que sirve para cualquier \(d\): todo \(x &gt; \frac{1}{d}\). En esta función, cuanto más pequeña es \(d\), mayor es ese número.</li>
+<li>Recurso: con la franja entre \(y = 1.5\) e \(y = 2.5\), ningún \(x\) positivo deja la curva dentro. El 2 no cumple la frase.</li>
+</ul>
+<p><strong>Construcción · Entrar a la franja</strong></p>
+<ul>
+<li>Recurso: el gráfico en GeoGebra de una curva que oscila alrededor de 1 cada vez menos, con la franja de \(d = 0.3\).</li>
+<li>Pregunta: escribir un número desde el cual, para todos los \(x\) mayores, la distancia entre \(f(x)\) y 1 es menor que 0.3.</li>
+<li>Diálogo, contrapone: el compañero propone 0.95, donde la curva entra a la franja; la estudiante le muestra que la curva vuelve a salir, y que desde 2.81 no sale más.</li>
+<li>Diálogo, cierra: el número que sirve es aquel desde el cual la curva queda dentro de la franja. En \(\frac{x-1}{x}\) coincidía con la primera entrada porque la función crece siempre.</li>
+</ul>
+<p><strong>Construcción · Todos los valores</strong></p>
+<ul>
+<li>Pregunta: el columpio a ritmo constante de U2T1L3 vuelve a 1.5 una y otra vez, en instantes tan lejanos como se quiera. Con una franja alrededor de 1.5, decidir si hay un número desde el cual la curva queda dentro. No lo hay: entre medio baja a −1.5. Quedar cerca en algunos valores no basta.</li>
+</ul>
+<p><strong>Construcción · Definición</strong></p>
+<ul>
+<li>Cápsula: para cada distancia \(d &gt; 0\) hay un número tal que, para todos los \(x\) mayores que ese número, la distancia entre \(f(x)\) y \(L\) es menor que \(d\). Se ilustra con la franja. Cada parte con el contraejemplo que la hace necesaria:
+<ul>
+<li>"Para cada distancia \(d &gt; 0\)": \(\frac{x-1}{x}\) se acerca cada vez más a 2 y su distancia a 2 nunca queda bajo 1.</li>
+<li>"Para todos los \(x\) mayores": el columpio a ritmo constante vuelve a 1.5 una y otra vez y entre medio baja a −1.5.</li>
+<li>"Hay un número" después de elegir \(d\): "todos los \(x\) mayores que 2" sirve para \(d = 0.5\) y no para \(d = 0.1\).</li>
+</ul></li>
+<li>Cápsula: para \(x \to -\infty\), la definición es la misma con "todos los \(x\) menores que ese número".</li>
+<li>Diálogo, cierra: los dos vuelven a la pregunta del Contexto. No basta acercarse cada vez más, ni entrar a la franja, ni quedar cerca en algunos valores.</li>
+</ul>
+<p><strong>Sistematización</strong></p>
+<ul>
+<li>Diapositivas en términos generales: la distancia \(\lvert f(x) - L \rvert\), la franja, la definición con sus partes y el contraejemplo de cada una, el número que depende de \(d\) y la versión para \(x \to -\infty\).</li>
+</ul>
+<p><strong>Práctica</strong></p>
+<ul>
+<li>Recurso: \(2 - 1.2^{-x}\) en GeoGebra, sin el rótulo del número; con \(L = 2\) y \(d\) = 0.4 y 0.1, escribir un número desde el cual, para todos los \(x\) mayores, la distancia es menor que \(d\).</li>
+<li>Recurso: el columpio frenado de U2T1L3, con \(L = 0\) y \(d = 0.5\). La curva entra a la franja mucho antes de quedarse dentro, y una retroalimentación atiende la respuesta "donde entra a la franja".</li>
+<li>Pregunta: \(2^x\) cuando \(x \to -\infty\), con \(L = 0\): completar "para todos los \(x\) menores que ___" con \(d\) = 0.1 y 0.01. En las tres situaciones de la Práctica, se acepta cualquier número más allá del exacto.</li>
+</ul>
+<p><strong>Ticket</strong></p>
+<ul>
+<li>Pregunta: cuatro gráficos, cada uno con una franja alrededor de \(L\). Seleccionar los gráficos en que la curva queda dentro de la franja para todos los \(x\) mayores que un número, y seguiría quedando dentro si la franja se angostara tanto como queramos. Tres son los de hoy: una curva que cruza la franja y sigue creciendo, una que baja hacia \(L\) y una que oscila alrededor de \(L\) cada vez menos. El cuarto se acerca a un número que está dentro de la franja sin ser \(L\).</li>
+</ul>
+<h2 id="lo-que-hay-hoy">Lo que hay hoy</h2>
+<p>La clase implementada refuta dos versiones débiles de la frase con dos contraejemplos y llega a una definición con la distancia. Fallan las claves numéricas, la Sistematización, que conserva una versión refutada, y la Construcción, que no prepara el error de tomar la primera entrada a la franja.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Componente</th>
 <th>Qué hace</th>
 <th>Preguntas</th>
-<th>En PyE</th>
+<th>Qué pasa con esto</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Recordemos</td>
-<td>Tabla de los seis casos con su notación; graficar \(2^x\), \(-x^3\) y \(\frac{2^x-1}{2^x}\) y asociarlas a sus comportamientos</td>
+<td>Tabla de los seis comportamientos con su notación; graficar \(2^x\), \(-x^3\) y \(\frac{2^x-1}{2^x}\) y asociarlas a sus comportamientos</td>
 <td>1</td>
-<td>Activación</td>
+<td>Cambia: la tabla, corregida y con la notación del curso, pasa a la Activación junto con la distancia en la recta numérica; sale graficar las tres funciones</td>
 </tr>
 <tr>
 <td>Aprendamos juntos (1)</td>
-<td>\(\frac{x-1}{x}\): tabla de distancias a 1 y a 2; las dos bajan; un valor de \(x\) a menos de \(d\) = 0.5, 0.1 y 0.05; la franja alrededor de 2</td>
+<td>\(\frac{x-1}{x}\): tabla de distancias a 1 y a 2; las dos se achican; un valor de \(x\) a menos de \(d\) = 0.5, 0.1 y 0.05 de 1; la franja alrededor de 2</td>
 <td>9</td>
-<td>Construcción</td>
+<td>Cambia: se conservan la tabla, con \(x\) positivo, y la franja alrededor de 2; las preguntas 2 a 5 quedan en una; las de \(d\) piden un número que valga para todos los \(x\) mayores, y entran \(d = 0.001\), la dependencia de \(d\) y la regla \(x &gt; \frac{1}{d}\)</td>
 </tr>
 <tr>
-<td>Toma nota: refinando la definición</td>
-<td>El límite es \(L\) si los valores se acercan tanto como se quiera; la distancia \(\lvert f(x) - L \rvert\)</td>
+<td>Toma nota: refinando la definición de límite</td>
+<td>El límite es \(L\) si los valores se acercan tanto como se quiera a \(L\); la distancia \(\lvert f(x) - L \rvert\)</td>
 <td>—</td>
-<td>Cápsula</td>
+<td>Cambia: la distancia pasa al comienzo de la Construcción; sale la definición provisoria</td>
 </tr>
 <tr>
 <td>Aprendamos juntos (2)</td>
-<td>Diálogo de Sergio y el profesor: puntos de una función oculta que parecen acercarse a 1; la función no tiene límite; completar "para cualquier \(x\) suficientemente grande"</td>
+<td>Diálogo de Sergio y el profesor: puntos de una función oculta, \(\operatorname{sen} x\), que parecen acercarse a 1; la función no tiene límite; completar "para cualquier \(x\) suficientemente grande"</td>
 <td>4</td>
-<td>Construcción</td>
+<td>Sale: su idea, que quedar cerca en algunos valores no basta, pasa al columpio a ritmo constante de U2T1L3</td>
 </tr>
 <tr>
-<td>Toma nota: precisando la definición (video en el guion)</td>
-<td>Para cualquier \(d &gt; 0\), la distancia es menor que \(d\) a partir de un valor de \(x\); ejemplo con \(d = 0.5\)</td>
+<td>Toma nota: precisando la definición de límite en el infinito</td>
+<td>Para cualquier \(d &gt; 0\), la distancia es menor que \(d\) a partir de un valor de \(x\); ejemplo con \(d = 0.5\). En el guion era un video</td>
 <td>—</td>
-<td>Cápsula</td>
+<td>Cambia: pasa a la cápsula de la definición, con el orden corregido, sus partes, la franja y la versión para \(x \to -\infty\)</td>
 </tr>
 <tr>
 <td>Practica lo aprendido</td>
-<td>Dos funciones en GeoGebra: desde qué \(x\) la distancia a \(L\) es menor que dos valores de \(d\); completar la definición</td>
+<td>\(2 - 1.2^{-x}\) y \(1 + \frac{\operatorname{sen}(3x)}{x}\): desde qué \(x\) la distancia a \(L\) es menor que dos valores de \(d\); completar dos veces la definición con \(L\)</td>
 <td>4</td>
-<td>Práctica</td>
+<td>Cambia: se conserva \(2 - 1.2^{-x}\), sin el rótulo del número; la curva que oscila pasa al obstáculo de la Construcción; salen las dos preguntas de completar; entran el columpio frenado y \(2^x\)</td>
 </tr>
 <tr>
 <td>¿Qué aprendimos?</td>
 <td>Dos frases con desplegables</td>
 <td>2 huecos</td>
-<td>Sistematización</td>
+<td>Cambia: pasa a diapositivas en términos generales; sale la primera frase</td>
 </tr>
 <tr>
 <td>Ticket de salida</td>
-<td>Elegir los gráficos que cumplen la definición</td>
+<td>Elegir, entre tres gráficos con una franja cada uno, los que cumplen la definición</td>
 <td>1</td>
-<td>Ticket</td>
+<td>Cambia: se conserva con un cuarto gráfico y el enunciado reescrito</td>
 </tr>
 </tbody>
 </table></div>
+<h3 id="recursos">Recursos</h3>
+<ul>
+<li><strong>Se reutilizan:</strong>
+<ul>
+<li>GeoGebra <code>f5qrzhjq</code> (ingresar valores de \(x\) en \(\frac{x-1}{x}\)), para completar la tabla.</li>
+<li>GeoGebra <code>wngsurx7</code> (deslizador de \(d\) con \(L = 1\)), con la recta del número oculta hasta que el estudiante responde. El deslizador no baja de 0.01.</li>
+<li>GeoGebra <code>dktgwnzk</code> (franja alrededor de 2), sin la recta del número.</li>
+<li>GeoGebra <code>pfrhhc4w</code> (curva que oscila alrededor de 1), sin mostrar su expresión.</li>
+<li>GeoGebra <code>x32rnrtx</code> (\(2 - 1.2^{-x}\)), sin el rótulo "x = …".</li>
+<li>GeoGebra <code>ghxjft8t</code> y <code>ywy3wgue</code> de U2T1L3 (columpio a ritmo constante y columpio frenado), con una franja.</li>
+<li>Imágenes: la tabla de los seis comportamientos, rehecha; la ilustración de la franja (<code>U2-A1_Clase4_Imagen14</code>); los tres gráficos del Ticket, más un cuarto. Todas redibujadas en la paleta MatCon.</li>
+</ul></li>
+<li><strong>No se reutilizan:</strong> GeoGebra <code>j7y5nh6p</code> (la función oculta, \(\operatorname{sen} x\)) y la imagen de sus puntos; el video de la segunda Toma nota, que narraba la definición mientras aparecían la franja, la distancia y el valor de \(x\) que se mueve, y que <code>wngsurx7</code> reemplaza; los personajes del diálogo, que se deciden en la producción.</li>
+</ul>
+<h2 id="adicionales">Adicionales</h2>
 <h3 id="hallazgos">Hallazgos</h3>
 <ul>
 <li><strong>Las preguntas 6 a 8 piden la versión débil:</strong> "un valor de \(x\) para el cual \(f(x)\) está a menos de \(d\)", que el diálogo de Sergio refuta después.</li>
-<li><strong>El diálogo de Sergio no se sostiene con la frase nueva.</strong> Si el estudiante ya dice "todos los valores" y vio en la L3 que el columpio no tiene límite, ante unos puntos sueltos dirá que entre ellos la función podría oscilar. La función oculta es \(\operatorname{sen} x\), con 200 puntos junto a sus máximos. Además, Sergio solo asiente: cuatro de sus intervenciones no aportan una idea. El error real, tomar el primer \(x\) donde la curva entra a la franja, aparece en la pregunta 3 de la Práctica, y la Construcción no lo prepara.</li>
-<li><strong>La tarea con \(d\) no exige buscar.</strong> \(\frac{x-1}{x}\) es creciente, así que la primera entrada a la franja es el umbral, y <code>wngsurx7</code> dibuja la recta \(x = \frac{1}{d}\) con su valor. Nada lleva de tres valores de \(d\) a cualquier \(d\).</li>
-<li><strong>La dependencia de \(d\) no se dice</strong>, y es lo que distingue la definición de un único número para todas las distancias.</li>
-<li><strong>La definición se escribe solo para \(x \to \infty\)</strong>, aunque el objetivo y la primera Toma nota dicen "(o menos infinito)", y ninguna pregunta lo pide.</li>
-<li><strong>La clase supone que \(\lvert a - b \rvert\) es la distancia entre dos números</strong>, y ninguna lección anterior lo recupera.</li>
-<li><strong>La Práctica deja las respuestas a la vista.</strong> <code>x32rnrtx</code> muestra en pantalla "x = 5.03", y las preguntas 2 y 4 se responden copiando el \(L\) de la pregunta anterior.</li>
+<li><strong>La tarea con \(d\) no exige buscar.</strong> \(\frac{x-1}{x}\) crece siempre, así que la primera entrada a la franja es el número buscado, y <code>wngsurx7</code> dibuja la recta \(x = \frac{1}{d}\) con su valor. Nada lleva de tres valores de \(d\) a cualquier \(d\), y la dependencia de \(d\) no se dice.</li>
+<li><strong>El diálogo de Sergio no se sostiene con la frase del curso.</strong> El estudiante ya dice "todos los valores" y vio en U2T1L3 que el columpio a ritmo constante no tiene límite: ante unos puntos sueltos, dirá que entre ellos la función podría oscilar. Además, Sergio solo asiente.</li>
+<li><strong>El error real no se prepara.</strong> Tomar el primer \(x\) donde la curva entra a la franja aparece recién en la pregunta 3 de la Práctica.</li>
+<li><strong>La definición se escribe solo para \(x \to \infty\)</strong>, aunque el objetivo dice "o menos infinito", y ninguna pregunta lo pide.</li>
+<li><strong>La clase supone que \(\lvert a - b \rvert\) es la distancia entre dos números</strong>, y ninguna lección anterior lo recupera, tampoco en la Unidad 1 nueva.</li>
+<li><strong>La Práctica deja las respuestas a la vista.</strong> <code>x32rnrtx</code> muestra "x = 5.03", y las preguntas 2 y 4 se responden copiando el \(L\) de la pregunta anterior.</li>
+<li><strong>La Sistematización conserva una definición refutada.</strong> Su primera frase dice que \(L\) es el límite si los valores "se acercan tanto como se quiera" a \(L\).</li>
 <li><strong>El Ticket tiene una sola franja por gráfico</strong>, así que mide "queda en esta franja" y no la dependencia de \(d\).</li>
 </ul>
 <h3 id="errores">Errores</h3>
 <ul>
-<li><strong>Claves de las preguntas 6 a 8 en Moodle.</strong> Aceptan solo 2, 10 y 21. En \(x = 2\), \(f(x)\) está exactamente a 0.5 de 1, y en \(x = 10\), exactamente a 0.1: las dos claves son falsas. Cualquier \(x\) mayor es correcto, como dice el guion.</li>
-<li><strong>Claves de la Práctica en Moodle.</strong> Son umbrales correctos, redondeados hacia arriba (los exactos son 5.026, 12.629, 0.838 y 2.808), pero Moodle acepta solo ese número y el guion dice "cualquier valor mayor o igual". Con \(d = 0.3\), 2.80 es incorrecto: ahí la distancia es 0.305.</li>
-<li><strong>Dos frases invierten el orden de la definición.</strong> La Toma nota 4.3 dice que es posible encontrar "valores de \(x\) para los cuales la distancia es menor a cualquier distancia máxima \(d\)", y el cierre de la 4.5, "un valor de \(x\) a partir del cual la distancia es menor a cualquier \(d\) dado". Leídas al pie de la letra, un mismo \(x\) sirve para todas las distancias, y eso obligaría a que la distancia fuera 0. "Distancia máxima" sugiere además que se admite una distancia igual a \(d\).</li>
-<li><strong>La Sistematización conserva una definición refutada.</strong> Su primera frase dice que \(L\) es el límite si los valores "se acercan tanto como se quiera" a \(L\).</li>
-<li><strong>La tabla del Recordemos</strong> (<code>814605e510ba.png</code>) escribe \(\lim_{x \to -\infty} f(x) = -\infty\) en la fila "tiende a un número \(L\)"; debe decir \(= L\). Rotula la divergencia con "crece indefinidamente".</li>
-<li><strong>"La distancia a 2 nunca es menor que 1" es falso sin \(x &gt; 0\).</strong> \(f(-1) = 2\), y para todo \(x &lt; -\frac{1}{2}\) la distancia es menor que 1. La rama izquierda se ve en <code>wngsurx7</code> y <code>dktgwnzk</code>. La retroalimentación de la pregunta 9 repite el error.</li>
-<li><strong><code>dktgwnzk</code> dibuja un umbral que no existe:</strong> la recta \(x = \frac{2}{d}\), copiada de <code>wngsurx7</code>, en la pregunta que debe concluir que no hay umbral.</li>
-<li><strong>Guion y Moodle.</strong> La segunda Toma nota era un video en el guion; Moodle tiene su texto y una imagen.</li>
-<li><strong>Redacción y notación.</strong> "\(f(x\)", sin cerrar el paréntesis, varias veces; "Profesor::"; "lim" sin barra invertida; LaTeX roto en el guion (<code>\f(x)\)</code>); decimales con coma (0,5; 5,03), mezclados con 12.63.</li>
-<li>Se verificaron y están correctas las claves del Recordemos, la tabla de distancias, los umbrales de la Práctica y el Ticket.</li>
-</ul>
-<h2 id="recursos">Recursos</h2>
-<ul>
-<li><strong>GeoGebra:</strong> <code>f5qrzhjq</code> (ingresar valores de \(x\)); <code>wngsurx7</code> (deslizador de \(d\) para \(L = 1\), con la recta del umbral, que hay que ocultar hasta que el estudiante responda; el deslizador no baja de 0.01); <code>dktgwnzk</code> (franja alrededor de 2, sin la recta del umbral); <code>j7y5nh6p</code> (la función oculta, \(\operatorname{sen} x\)); <code>x32rnrtx</code> (\(2 - 1.2^{-x}\), sin el rótulo "x = …"); <code>pfrhhc4w</code> (\(1 + \frac{\operatorname{sen}(3x)}{x}\), que pasa al paso 5). De la L3, <code>ywy3wgue</code> para la Práctica.</li>
-<li><strong>Imágenes:</strong> la tabla de los seis casos, que hay que corregir; los puntos de la función oculta; la ilustración de la franja (<code>U2-A1_Clase4_Imagen14</code>); los tres gráficos del Ticket. Se reutilizan, redibujados en la paleta MatCon. Hace falta un cuarto gráfico para el Ticket.</li>
-<li><strong>Video.</strong> La segunda Toma nota narraba la definición mientras aparecían la franja, la distancia y el valor de \(x\) que se mueve. No se reutiliza (decisión 5 del plan); <code>wngsurx7</code> hace lo mismo de forma interactiva.</li>
-<li><strong>Personajes:</strong> el profesor y Sergio, con sus avatares (IPD).</li>
-</ul>
-<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
-<ul>
-<li><strong>Se conserva:</strong> la tabla de distancias a 1 y a 2, con \(x\) positivo; el deslizador de \(d\), con las preguntas reescritas; la segunda Toma nota, corregida; la pregunta 1 de la Práctica; el Ticket, con un gráfico más.</li>
-<li><strong>Sale:</strong> graficar las tres funciones del Recordemos; las preguntas 2 a 5 de la Construcción, que quedan en una; la función oculta como obstáculo; la primera Toma nota como definición provisoria; la primera frase de la Sistematización; las preguntas 2 y 4 de la Práctica; "distancia máxima"; el video.</li>
+<li><strong>Claves de las preguntas 6 a 8 en Moodle.</strong> Aceptan solo 2, 10 y 21. En \(x = 2\) la distancia a 1 es exactamente 0.5, y en \(x = 10\), exactamente 0.1: con la pregunta de hoy, esas dos claves son falsas. Con la pregunta remodelada sirve cualquier número mayor o igual que 2, 10 y 20.</li>
+<li><strong>Claves de la Práctica en Moodle.</strong> Aceptan solo 5.03, 12.63, 0.84 y 2.81, y el guion dice "cualquier valor mayor o igual". Con la curva que oscila y \(d = 0.3\), 2.80 no sirve: ahí la distancia es 0.305.</li>
+<li><strong>Dos frases invierten el orden de la definición.</strong> La Toma nota 4.3 dice que es posible encontrar "valores de \(x\) para los cuales la distancia es menor a cualquier distancia máxima \(d\)", y el cierre de la 4.5, "un valor de \(x\) a partir del cual la distancia es menor a cualquier \(d\) dado". Leídas al pie de la letra, un mismo \(x\) sirve para todas las distancias, y eso obligaría a que la distancia fuera 0.</li>
+<li><strong>La tabla del Recordemos</strong> (<code>814605e510ba.png</code>) escribe \(\lim_{x \to -\infty} f(x) = -\infty\) en la fila "tiende a un número \(L\)"; debe decir \(= L\). Además anota la divergencia con flechas y la rotula "crece indefinidamente" y "decrece indefinidamente": va \(\lim f(x) = \infty\) y "diverge a infinito".</li>
+<li><strong>"La distancia a 2 nunca es menor que 1" es falso sin \(x &gt; 0\).</strong> \(f(-1) = 2\), y para todo \(x &lt; -\frac{1}{2}\) la distancia es menor que 1. La rama izquierda se ve en <code>wngsurx7</code> y <code>dktgwnzk</code>, y la retroalimentación de la pregunta 9 repite el error.</li>
+<li><strong><code>dktgwnzk</code> dibuja un número que no existe:</strong> la recta \(x = \frac{2}{d}\), copiada de <code>wngsurx7</code>, en la pregunta que debe concluir que no hay tal número.</li>
+<li><strong>Notación.</strong> \(f(x\), sin cerrar el paréntesis, en la presentación de la tabla de distancias y en su retroalimentación; en el guion, <code>lim</code> sin barra invertida y LaTeX roto (<code>\f(x)\)</code>); decimales con coma (0,5; 5,03), mezclados con 12.63: van con punto.</li>
+<li><strong>Léxico de la definición.</strong> "Cada" se usa solo para \(d\) y va al comienzo de la frase; "todos" se usa solo para los valores de \(x\). La frase es siempre "la distancia entre \(f(x)\) y \(L\) es menor que \(d\)", sin "distancia máxima", que sugiere que se admite una distancia igual a \(d\). El número desde el cual se cumple se dice "hay un número tal que, para todos los \(x\) mayores que ese número", no "a partir de un determinado valor de \(x\)". Las distancias se achican; "bajar" queda para la curva. La franja se define al usarla por primera vez.</li>
 </ul>
 <h2 id="para-decidir">Para decidir</h2>
 <ul>
-<li><strong>Si se precisa también \(\lim_{x \to \infty} f(x) = \infty\):</strong> para cada número \(M\), hay un número tal que, para todos los \(x\) mayores, \(f(x)\) es mayor que \(M\). Las fichas de la L2 y la L3 lo dejan a la L4. La revisión docente estima que no cabe en esta clase y propone una sola pregunta en la ejercitación, con el logaritmo de la L2 (supera \(M\) cuando \(x &gt; 10^M\)).</li>
-<li><strong>Si se precisa qué significa que \(x\) tienda a infinito.</strong> El documento <code>Reciclaje</code> de la carpeta de la Actividad 1 trae \(\frac{n-1}{n}\), que crece siempre y queda bajo 1: muestra que crecer siempre no basta para tender a infinito. Está ligado al léxico de "crecer indefinidamente" de las fichas anteriores.</li>
+<li><strong>Si se precisa también \(\lim_{x \to \infty} f(x) = \infty\):</strong> para cada número \(M\), hay un número tal que, para todos los \(x\) mayores, \(f(x)\) es mayor que \(M\). U2T1L2 ya lee la altura con un número elegido. La revisión docente estima que no cabe en esta clase y propone una sola pregunta en la ejercitación (U2T1L8), con el logaritmo de U2T1L2, que supera \(M\) cuando \(x &gt; 10^M\).</li>
+<li><strong>Si se precisa qué significa que \(x\) tienda a infinito.</strong> El documento <code>Reciclaje</code>, en la carpeta de Drive del curso implementado, trae \(\frac{n-1}{n}\), que crece siempre y queda bajo 1: muestra que crecer siempre no basta para tender a infinito.</li>
 </ul>
 
 </main>

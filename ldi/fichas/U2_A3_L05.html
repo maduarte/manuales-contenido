@@ -1,0 +1,202 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A3 L05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A3 L5 · En busca de los decimales de \(\sqrt{2}\) y \(\pi\)</h1>
+<p class="lead">Lección 5 de la Actividad 3 de la Unidad 2 del curso implementado, base de U2T2L4 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#por-qué-sale">Por qué sale</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-5-en-busca-de-los-decimales-de-y-"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T2L4"><i></i>Propuesta nueva · U2T2L4</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A3_Lección5_Aplicaciones</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Al final de esta lección podrás aproximar números irracionales utilizando sucesiones.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>No aplica: la lección sale, y su material pasa a otras lecciones del tema.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Eliminar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="por-qué-sale">Por qué sale</h2>
+<p><code>LDI_decisiones_estructurales.md</code> elimina las Lecciones 3 y 5 de la Actividad 3. La ruta de la Unidad 2 reparte su material:</p>
+<ul>
+<li><strong>El método de Herón</strong> pasa a la Práctica del tema (U2T2L4, "Sucesiones que se acercan a un valor"), junto a una dosis repetida de un medicamento. Allí es aplicación de lo que el tema construye.</li>
+<li><strong>El argumento del límite</strong>, suponer que los términos se acercan a \(L\) y despejarlo de la recurrencia, es contenido de la L3 del tema (U2T2L3), que lo enseña con \(a_{n+1} = \frac{a_n}{2} + 1\).</li>
+<li><strong>La aproximación de \(\pi\) con polígonos</strong> sale. Pide el seno y la tangente de \(\frac{180°}{n}\), y las funciones trigonométricas están en discusión en la decisión 8. Además, la convergencia de las dos sucesiones a \(\pi\) se afirma sin argumento: la clase solo muestra que los términos encierran a \(\pi\).</li>
+</ul>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>El método de Herón está bien construido: parte de un rectángulo de área 2, lo acerca a un cuadrado promediando sus lados y llega a la recurrencia \(x_{n+1} = \frac{1}{2}\left(x_n + \frac{2}{x_n}\right)\). El argumento del límite es correcto y completo para el nivel: descarta \(L = 0\), despeja \(L^2 = 2\) y descarta \(-\sqrt{2}\) porque todos los términos son positivos. El Recordemos sobre la sucesión de Fibonacci no se usa después, y las preguntas iniciales sobre los decimales de la calculadora aceptan cualquier respuesta.</p>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Pregunta 3 de Herón:</strong> pide los valores de \(x_2\) y \(x_3\) "que encontraste en las preguntas 2 y 3"; son la 1 y la 2. La pregunta 4 se justifica "a partir de lo que viste en el vídeo", que no se reutiliza.</li>
+<li><strong>Retroalimentación del octágono:</strong> escribe \(4\sqrt{3-\sqrt{2}}\); es \(4\sqrt{2-\sqrt{2}} \approx 3.06147\).</li>
+<li><strong>Clave de \(\frac{3}{2}\sqrt{3}\) con 5 decimales.</strong> Moodle acepta 2.59807. El valor es 2.5980762…, que redondeado es 2.59808; el guion acepta los dos.</li>
+<li><strong>Pentágono.</strong> Moodle dice "al igual que en el polígono inscrito" en el pentágono circunscrito, y omite el pentágono inscrito que trae el guion (GeoGebra <code>hbguhpyf</code>).</li>
+<li><strong>Índices en la ruta.</strong> La Práctica del tema dice que, "partiendo de 1, el cuarto término, 1.4142157, tiene 5 decimales correctos de \(\sqrt{2}\), y el quinto tiene 11". Es cierto si se cuenta \(x_0 = 1\) como primer término: \(x_3 = \frac{577}{408} = 1.4142157\) y \(x_4 = \frac{665\,857}{470\,832} = 1.41421356237\). Partiendo de 1 o de 2, \(x_1 = \frac{3}{2}\), así que la sucesión es la misma desde ahí. Conviene nombrar los términos por su índice.</li>
+<li>Se verificaron y están correctas las claves: \(x_2 = \frac{17}{12}\) y \(x_3 = \frac{577}{408}\), con 2 y 5 decimales correctos; los 11 decimales de \(x_4\); \(\sqrt{3}\) con \(x_1 = 2\), \(x_2 = \frac{7}{4}\) y \(x_3 = \frac{97}{56} \approx 1.7321\); las cotas de \(\pi\) con 3, 4, 6, 8, 12 y 1024 lados, y los 6 decimales con 6144 lados; el Ticket, \(\sqrt{5}\) con \(x_1 = \frac{9}{4}\) y \(x_2 = \frac{161}{72} \approx 2.2361\). También las cifras de la dosis de la Práctica nueva: 100, 125, 131.25 y 132.81 mg, a menos de 1 mg de 133.3 mg desde la cuarta dosis.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Herón</strong>, a la Práctica del tema: la construcción con rectángulos, la deducción de la recurrencia, los arrastres de \(x_2\) y \(x_3\) y el argumento del límite. El video, sin diseño, mostraba los rectángulos de área 2 que se van pareciendo a un cuadrado; pasa a texto e imagen (decisión 5 del plan).</li>
+<li><strong>Los decimales de la calculadora y de GeoGebra</strong> (<code>gxvhwmpm</code>): a la Práctica del tema, como motivo de la última idea de su ruta (el quinto término tiene más decimales correctos de los que muestra una calculadora).</li>
+<li><strong>\(\sqrt{3}\) y \(\sqrt{5}\)</strong>, con sus rectángulos iniciales, y el ítem de \(\sqrt{7}\) de la evaluación de la actividad: a la Ejercitación del tema (U2T2L5).</li>
+<li><strong>Los polígonos para \(\pi\)</strong> (GeoGebra <code>kjgmmwbq</code>, <code>zw9cq7yc</code>, <code>t8cj9xd6</code>, <code>tujk96wj</code>, <code>hbguhpyf</code>, <code>xs6zzv4r</code> y <code>dpmvamqz</code>): salen. Si la decisión 8 incluye las funciones trigonométricas, pueden volver en la Unidad 4.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el método de Herón, su argumento del límite y los decimales de la calculadora, en la Práctica del tema; \(\sqrt{3}\), \(\sqrt{5}\) y \(\sqrt{7}\), en la Ejercitación.</li>
+<li><strong>Sale:</strong> el Recordemos de Fibonacci, la aproximación de \(\pi\) con polígonos y el video.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

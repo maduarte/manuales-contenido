@@ -139,14 +139,18 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
 <header class="top"><div class="in">
 <p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
-<h1>U2 A1 L6 · Practicando con límites al infinito</h1>
+<h1>U2T1L6 · Potencias de funciones y cocientes de polinomios</h1>
 <p class="lead">Lección 6 de la Actividad 1 de la Unidad 2 del curso implementado, base de U2T1L6 en el curso nuevo.</p>
 </div></header>
 <div class="layout">
-<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#storyboard-base">Storyboard base</a></li><li><a href="#lo-que-hay-hoy">Lo que hay hoy</a></li><li class="sub"><a href="#recursos">Recursos</a></li><li><a href="#adicionales">Adicionales</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
 <main>
 <div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-6-practicando-con-límites-al-infinito"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T1L6"><i></i>Propuesta nueva · U2T1L6</a></div><div class="tablewrap"><table>
 <tbody>
+<tr>
+<td>Viene de</td>
+<td>Unidad 2, Actividad 1, Lección 6 del curso implementado (U2 A1 L6)</td>
+</tr>
 <tr>
 <td>Guion de Drive</td>
 <td><code>LDI_U2_A1_Clase 6</code></td>
@@ -157,7 +161,7 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tr>
 <tr>
 <td>Objetivo propuesto</td>
-<td>Calcular límites al infinito de la potencia de una función que tiene límite y de cocientes de dos polinomios, reescribiendo el cociente de modo que se puedan usar las propiedades de la L5.</td>
+<td>Calcular límites al infinito de la potencia de una función que tiene límite y de cocientes de dos polinomios, reescribiendo el cociente de modo que se puedan usar las propiedades de U2T1L5.</td>
 </tr>
 <tr>
 <td>Veredicto</td>
@@ -166,47 +170,118 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tbody>
 </table></div>
 <h2 id="qué-logra-la-clase">Qué logra la clase</h2>
-<p>Nivel de aplicación de las propiedades de la L5. Es una lección de construcción, y el tema suma una lección de práctica (decisión del docente, 2026-11-18); el título "Practicando" cambia.</p>
+<p>Nivel de cálculo. U2T1L5 y U2T1L6 calculan límites al infinito, y esta clase extiende las propiedades de U2T1L5 a las potencias de una función y a los cocientes de polinomios. Es una lección de construcción: el tema suma aparte una práctica de aplicación (U2T1L7) y una ejercitación (U2T1L8).</p>
 <h3 id="logro">Logro</h3>
-<p>Al terminar, el estudiante calcula:</p>
+<p>Al terminar, el estudiante:</p>
 <ul>
-<li><strong>El límite de la potencia de una función.</strong> Si \(\lim_{x \to \infty} f(x) = F\) y \(n\) es un entero positivo, \(\lim_{x \to \infty} \left(f(x)\right)^n = F^n\), por la propiedad del producto. Si además \(F \neq 0\), \(\lim_{x \to \infty} \frac{1}{\left(f(x)\right)^n} = \frac{1}{F^n}\), por la del cociente; también se escribe \(\left(f(x)\right)^{-n}\).</li>
-<li><strong>El límite de un cociente de dos polinomios.</strong> Divide el numerador y el denominador por \(x^n\), donde \(n\) es el grado del denominador. La expresión nueva vale lo mismo que la original para todo \(x \neq 0\), como \(\frac{6}{8} = \frac{3}{4}\). El numerador nuevo tiene límite, y el denominador nuevo tiende a su coeficiente principal, que no es 0, así que se cumplen las dos condiciones de la propiedad del cociente. Si los grados son iguales, el límite es el cociente de los coeficientes principales; si el numerador tiene grado menor, el límite es 0, y la recta \(y = 0\) es la asíntota horizontal. Si el numerador tiene grado mayor, el numerador nuevo diverge y el denominador nuevo tiende a un número distinto de 0, así que el cociente diverge: \(\frac{x^2+1}{x+1} = \frac{x + \frac{1}{x}}{1 + \frac{1}{x}}\), y \(\lim_{x \to \infty} \frac{x^2+1}{x+1} = \infty\). Para eso usa una regla nueva: si el numerador tiende a infinito y el denominador a un número positivo, el cociente tiende a infinito; con otros signos, se ajusta el signo del resultado.</li>
-</ul>
-<p>Las dos herramientas valen también cuando \(x \to -\infty\), siempre que la base tenga límite en esa dirección: \((0.3^x + 2)^2\) tiende a 4 cuando \(x \to \infty\) y diverge cuando \(x \to -\infty\).</p>
-<p>Sabe por qué se reescribe y por qué con esa potencia:</p>
-<ul>
-<li><strong>La propiedad del cociente pide que el numerador y el denominador tengan límite</strong>, y cuando divergen no lo tienen. Saber que los dos divergen tampoco dice cuál es el límite: "\(\frac{\infty}{\infty}\)" no tiene un valor fijo, igual que \(\infty - \infty\) en la L5.</li>
-<li><strong>Con un exponente menor que el grado</strong>, el numerador y el denominador nuevos vuelven a diverger. <strong>Con uno mayor</strong>, los dos tienden a 0, y la propiedad del cociente no se puede usar porque pide que el límite del denominador sea distinto de 0.</li>
+<li>Calcula el límite de la potencia de una función que tiene límite, con exponente entero positivo, y el del recíproco de esa potencia cuando el límite no es 0.</li>
+<li>Reconoce que un cociente cuyo numerador y denominador divergen a infinito o a menos infinito puede tener límite aunque la propiedad del cociente no se pueda usar, y que "\(\frac{\infty}{\infty}\)" no tiene un valor fijo.</li>
+<li>Reescribe un cociente de polinomios dividiendo el numerador y el denominador por \(x^n\), con \(n\) el grado del denominador, y sabe que la expresión nueva vale lo mismo que la original.</li>
+<li>Explica por qué se divide por esa potencia: con ella, el denominador nuevo tiende a su coeficiente principal, que no es 0; con una menor, el denominador nuevo diverge a infinito o a menos infinito, y con una mayor, tiende a 0.</li>
+<li>Decide el límite según los grados: si son iguales, es el cociente de los coeficientes principales; si el numerador tiene grado menor, es 0 y la recta \(y = 0\) es la asíntota horizontal; si tiene grado mayor, el cociente diverge a infinito o a menos infinito, según los signos.</li>
+<li>Usa las dos herramientas cuando \(x\) tiende a infinito y cuando tiende a menos infinito.</li>
+<li>Divide todos los términos del numerador, y lee un exponente negativo como un recíproco y no como un número negativo.</li>
 </ul>
 <h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
 <ul>
-<li>La misma estrategia con sucesiones, escrita como "multiplicar por \(\frac{1}{n^2}\)": Actividad 3, L4.</li>
-<li>Los límites en un punto y sus estrategias algebraicas: Actividad 2.</li>
+<li>El límite de cocientes en modelos de situaciones, como el costo promedio por unidad, y su interpretación en el contexto: U2T1L7.</li>
+<li>La misma estrategia con sucesiones, escrita como multiplicar por \(\frac{1}{n^2}\), y por qué la propiedad de la potencia pide un exponente fijo: U2T2L3.</li>
+<li>Las asíntotas verticales de las funciones racionales, donde el denominador vale 0: U2T3L4.</li>
+<li>Los límites en un punto con las propiedades, y la factorización cuando el numerador y el denominador tienden a 0: U2T3L5.</li>
 </ul>
-<h3 id="cómo-lo-logra">Cómo lo logra</h3>
-<p>La propiedad nueva se llama siempre "propiedad de la potencia de una función", y la base va entre paréntesis: \(\left(f(x)\right)^n\). Después de dividir se habla del "numerador nuevo" y el "denominador nuevo", o de \(n(x)\) y \(d(x)\). Se dice "calcular el límite" y "reescribir", nunca "resolver" ni "manipular".</p>
-<ol type="1">
-<li><strong>Activación.</strong> El resumen de la L5 (límites de las constantes, de \(\frac{1}{x^n}\) y de \(a^x\), el producto por una constante y las cuatro propiedades con sus dos condiciones), el grado de un polinomio como su mayor exponente de \(x\), y dos preguntas de álgebra: separar y simplificar \(\frac{6x^2-4x}{2x^2} = 3 - \frac{2}{x}\), y calcular \(2^{-3} = \frac{1}{8}\).</li>
-<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre funciones (decisión 2 del plan).</li>
-<li><strong>Construcción, potencia de una función.</strong> Una sola pregunta: el límite de \((0.3^x + 2)^3\), escrita como producto. De ahí sale la propiedad, con \(n\) entero positivo, y su forma \(\frac{1}{\left(f(x)\right)^n}\) si \(F \neq 0\). Error esperable: \(4^{-3} = -64\); la retroalimentación vuelve a \(a^{-n} = \frac{1}{a^n}\).</li>
-<li><strong>Construcción, obstáculo.</strong> Se pide predecir el límite de \(\frac{3x^2+1}{x^2}\). Las respuestas esperables son "no tiene límite" (porque la propiedad del cociente no se puede usar), 4 (por simplificar mal) y 1. Una tabla muestra que el cociente tiende a 3, y eso descarta las tres: la propiedad no se puede usar y aun así el límite existe. Una pregunta con \(\frac{x^2}{x}\) y \(\frac{x}{x^2}\), que se simplifican a \(x\) y a \(\frac{1}{x}\), muestra que "\(\frac{\infty}{\infty}\)" no tiene un valor fijo.</li>
-<li><strong>Construcción, reescribir.</strong> \(\frac{3x^2+1}{x^2} = 3 + \frac{1}{x^2}\), y ahí se usan las propiedades. Con \(\frac{2x^2+2x-3}{x^2}\), el estudiante elige cuál de varias expresiones equivalentes muestra el límite de cada término. \(h(x) = \frac{1-x^2}{x^2}\), que la L5 dejó sin calcular, es el tercer ejemplo; su numerador diverge a menos infinito. Errores esperables: \(\frac{3x^2+1}{x^2} = 3 + 1\), \(\frac{5x}{x^2} = 5\) y dividir solo el primer término.</li>
-<li><strong>Construcción, denominador que no es potencia.</strong> \(b(x) = \frac{3x^2-5x+2}{4x^2-2x+7}\). Antes de dividir por \(x^2\), el estudiante recibe \(b(x)\) dividido por \(x\) y por \(x^3\), y en cada caso dice a qué tienden el numerador nuevo y el denominador nuevo, y si se puede usar la propiedad del cociente. Con \(x\), los dos divergen a infinito, como al comienzo; con \(x^3\), los dos tienden a 0. Después divide por \(x^2\): \(n(x)\) tiende a 3 y \(d(x)\) a 4, y el límite es \(\frac{3}{4}\). Cierra con \(\frac{x^2+1}{x+1}\): al dividir por \(x\), el numerador nuevo diverge a infinito y el denominador nuevo tiende a 1, así que \(\lim_{x \to \infty} \frac{x^2+1}{x+1} = \infty\).</li>
-<li><strong>Sistematización.</strong> Diapositivas con la propiedad de la potencia de una función (con \(n\) entero positivo y, en la forma \(\frac{1}{(f(x))^n}\), \(F \neq 0\)), por qué "\(\frac{\infty}{\infty}\)" no tiene un valor fijo, y la estrategia de reescribir dividiendo por \(x^n\), con \(n\) el grado del denominador. Dice que dividir por \(x^2\) es lo mismo que multiplicar por \(\frac{1}{x^2}\), como lo escribirá la Actividad 3.</li>
-<li><strong>Práctica.</strong> \(\frac{3x^2-5x}{x^2}\) y su cubo; \(\frac{3x^3+1}{2x^3+2x-3}\); el mismo cociente cuando \(x \to -\infty\), con 1.5 y −1.5 entre las alternativas; \(\frac{x+1}{x^2+1}\), que tiende a 0; \(\frac{2x^3-1}{x^2+1}\), que tiende a infinito; y un ítem de cada forma de potencia: \(\left(f(x)\right)^2\), \(\left(f(x)\right)^{-3}\) y \(\left(\frac{1}{g(x)}\right)^3\).</li>
-<li><strong>Ticket.</strong> El límite de \(\frac{5x^2+4x+3}{2x^2-3x+1}\), que es 2.5, y una pregunta nueva. Un compañero divide el numerador y el denominador por \(x^3\), ve que los dos tienden a 0 y concluye que el límite no existe. ¿Tiene razón? Clave: no. El límite es 2.5; al dividir por \(x^3\) queda un cociente en que la propiedad del cociente no se puede usar.</li>
-</ol>
-<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
-<p>La clase llega a calcular potencias de una función y cocientes de polinomios del mismo grado. Le faltan el obstáculo y la razón de cada paso, trabaja solo \(x \to \infty\) y dos retroalimentaciones tienen errores.</p>
-<h3 id="secuencia">Secuencia</h3>
+<h3 id="storyboard-base">Storyboard base</h3>
+<p><strong>Obstáculo.</strong> El estudiante cree que, si la propiedad del cociente no se puede usar, el cociente no tiene límite, o le da a "\(\frac{\infty}{\infty}\)" un valor fijo.</p>
+<p><strong>Problemática real.</strong></p>
+<ul>
+<li>U2T1L5 dejó sin calcular el límite de \(h(x) = \frac{1 - x^2}{x^2}\) cuando \(x \to \infty\).</li>
+<li>Su numerador diverge a menos infinito y su denominador a infinito, así que la propiedad del cociente no se puede usar.</li>
+<li>La potencia \(\left(0.3^x + 2\right)^3\) tampoco está escrita como una suma, una resta, un producto ni un cociente.</li>
+<li>¿Tienen límite estas expresiones, y cómo se calcula?</li>
+</ul>
+<p><strong>Datos.</strong></p>
+<ul>
+<li>\(\left(0.3^x + 2\right)^2\) tiende a 4 y \(\left(0.3^x + 2\right)^3\) tiende a 8 cuando \(x \to \infty\). Cuando \(x \to -\infty\), \(0.3^x\) diverge a infinito, y las dos potencias también.</li>
+<li>\(\frac{3x^2 + 1}{x^2}\) vale 3.01, 3.0001 y 3.000001 en \(x\) = 10, 100 y 1000, y se reescribe como \(3 + \frac{1}{x^2}\).</li>
+<li>Para \(x \neq 0\), \(\frac{x^2}{x} = x\) y \(\frac{x}{x^2} = \frac{1}{x}\).</li>
+<li>\(\frac{2x^2 + 2x - 3}{x^2} = 2 + \frac{2}{x} - \frac{3}{x^2}\), con límite 2. \(h(x) = \frac{1}{x^2} - 1\), con límite −1.</li>
+<li>\(b(x) = \frac{3x^2 - 5x + 2}{4x^2 - 2x + 7}\). Divididos por \(x\), el numerador y el denominador quedan \(3x - 5 + \frac{2}{x}\) y \(4x - 2 + \frac{7}{x}\), y divergen a infinito. Divididos por \(x^3\), los dos tienden a 0. Divididos por \(x^2\), tienden a 3 y a 4, y el límite de \(b(x)\) es \(\frac{3}{4}\).</li>
+<li>\(\frac{x + 1}{x^2 + 1}\) tiende a 0 en las dos direcciones. \(\frac{x^2 + 1}{x + 1} = \frac{x + \frac{1}{x}}{1 + \frac{1}{x}}\) diverge a infinito cuando \(x \to \infty\) (vale 99.02 en \(x = 100\)) y a menos infinito cuando \(x \to -\infty\) (vale −101.02 en \(x = -100\)).</li>
+<li>Activación: \(\frac{6x^2 - 4x}{2x^2} = 3 - \frac{2}{x}\) y \(2^{-3} = \frac{1}{8}\).</li>
+<li>Práctica: \(\frac{3x^2 - 5x}{x^2}\) tiende a 3 y su cubo a 27. \(\frac{3x^3 + 1}{2x^3 + 2x - 3}\) tiende a 1.5 en las dos direcciones. \(\frac{4x^2 - 1}{x^3 + 2}\) tiende a 0. \(\frac{2x^3 - 1}{x^2 + 1}\) diverge a infinito. Si \(f(x)\) tiende a 4, \(\left(f(x)\right)^2\) tiende a 16 y \(\left(f(x)\right)^{-3}\) a \(\frac{1}{64}\). \(g(x) = \frac{4}{x^4} - 2\) tiende a −2, y \(\left(\frac{1}{g(x)}\right)^3\) a \(-\frac{1}{8}\).</li>
+<li>Ticket: \(\frac{5x^2 + 4x + 3}{2x^2 - 3x + 1}\) tiende a 2.5. Divididos por \(x^3\), su numerador y su denominador tienden a 0.</li>
+</ul>
+<p><strong>Activación</strong></p>
+<ul>
+<li>Recordemos: lo que dejó U2T1L5. Los límites de las constantes, de \(\frac{1}{x^n}\) y de \(a^x\), el producto por una constante y las cuatro propiedades con sus dos condiciones: límites que son números y, en el cociente, un denominador con límite distinto de 0.</li>
+<li>Recordemos: el grado de un polinomio es su mayor exponente de \(x\), y su coeficiente principal es el que acompaña a esa potencia.</li>
+<li>Pregunta: separar en dos fracciones y simplificar \(\frac{6x^2 - 4x}{2x^2}\).</li>
+<li>Pregunta: calcular \(2^{-3}\).</li>
+</ul>
+<p><strong>Contexto</strong></p>
+<ul>
+<li>Relato: dos estudiantes revisan los límites que todavía no saben calcular. El de \(h(x)\) quedó pendiente en U2T1L5, porque la propiedad del cociente no se puede usar. El de \(\left(0.3^x + 2\right)^3\) no aparece en las propiedades.</li>
+<li>Pregunta abierta: ¿tiene límite cada una de las dos expresiones cuando \(x \to \infty\)? Queda abierta hasta la Construcción.</li>
+</ul>
+<p><strong>Construcción · Potencia de una función</strong></p>
+<ul>
+<li>Diálogo, dirige: una estudiante propone partir por la potencia. El cuadrado \(\left(0.3^x + 2\right)^2\) es el producto de la función por sí misma, así que su límite es \(2 \cdot 2 = 4\).</li>
+<li>Pregunta: calcular el límite de \(\left(0.3^x + 2\right)^3\), escrito como producto.</li>
+<li>Cápsula: propiedad de la potencia de una función. Si \(\lim_{x \to \infty} f(x) = F\) y \(n\) es un entero positivo, \(\lim_{x \to \infty} \left(f(x)\right)^n = F^n\), por la propiedad del producto. Si además \(F \neq 0\), \(\lim_{x \to \infty} \frac{1}{\left(f(x)\right)^n} = \frac{1}{F^n}\), por la del cociente; esa potencia también se escribe \(\left(f(x)\right)^{-n}\). Vale cuando \(x \to -\infty\) si la base tiene límite en esa dirección.</li>
+</ul>
+<p><strong>Construcción · Predicción y obstáculo</strong></p>
+<ul>
+<li>Pregunta: predecir el límite de \(\frac{3x^2 + 1}{x^2}\) cuando \(x \to \infty\). Las respuestas esperables son "no tiene límite", porque la propiedad del cociente no se puede usar; 4, al dividir por \(x^2\) solo el primer término; y 1, al tomar "\(\frac{\infty}{\infty}\)" como 1.</li>
+<li>Pregunta: una tabla con \(x\) = 10, 100 y 1000 muestra que el cociente se acerca a 3, y descarta las tres predicciones.</li>
+<li>Diálogo, contrapone: una estudiante sostiene que el cociente no tiene límite, porque la propiedad no se puede usar; su compañero responde que la propiedad no dice cuál es el límite, y que la tabla muestra que existe.</li>
+<li>Pregunta: \(\frac{x^2}{x}\) y \(\frac{x}{x^2}\) se simplifican a \(x\) y a \(\frac{1}{x}\). En las dos, el numerador y el denominador divergen a infinito, y la primera diverge a infinito mientras la segunda tiende a 0.</li>
+<li>Cápsula: "\(\frac{\infty}{\infty}\)" no tiene un valor fijo, como "\(\infty - \infty\)" en U2T1L5. Cuando el numerador y el denominador divergen a infinito, el cociente puede tender a un número o diverger a infinito, según las funciones, y hay que estudiarlo de otra forma.</li>
+</ul>
+<p><strong>Construcción · Reescritura</strong></p>
+<ul>
+<li>Pregunta: reescribir \(\frac{3x^2 + 1}{x^2}\) como \(3 + \frac{1}{x^2}\) y calcular su límite con las propiedades.</li>
+<li>Pregunta: elegir, entre varias expresiones equivalentes de \(\frac{2x^2 + 2x - 3}{x^2}\), la que muestra el límite de cada término, y calcular el límite. Errores esperables: dividir solo el primer término y simplificar \(\frac{2x}{x^2}\) como 2.</li>
+<li>Pregunta: volver a \(h(x)\), reescribirla como \(\frac{1}{x^2} - 1\) y calcular su límite. Responde la pregunta del Contexto.</li>
+<li>Relato: separar en fracciones es dividir el numerador y el denominador por \(x^2\), que es el denominador.</li>
+</ul>
+<p><strong>Construcción · Elección de la potencia</strong></p>
+<ul>
+<li>Relato: en \(b(x)\), el denominador no es una potencia de \(x\), y separar en fracciones no sirve. Dividir el numerador y el denominador por una misma potencia da una expresión que vale lo mismo para todo \(x \neq 0\) en que \(b(x)\) está definida, como \(\frac{6}{8} = \frac{3}{4}\). Desde aquí se habla del numerador nuevo \(n(x)\) y del denominador nuevo \(d(x)\).</li>
+<li>Pregunta: con \(b(x)\) dividido por \(x\) y por \(x^3\), decir a qué tienden el numerador nuevo y el denominador nuevo, y si se puede usar la propiedad del cociente. Con \(x\), los dos divergen a infinito; con \(x^3\), los dos tienden a 0.</li>
+<li>Pregunta: dividir por \(x^2\), calcular los límites de \(n(x)\) y de \(d(x)\), y con ellos el de \(b(x)\).</li>
+<li>Pregunta abierta: ¿por qué conviene dividir por \(x^2\)?</li>
+<li>Cápsula: se divide el numerador y el denominador por \(x^n\), con \(n\) el grado del denominador. Así el denominador nuevo tiende a su coeficiente principal, que no es 0, y cumple la condición de la propiedad del cociente. El numerador nuevo tiene límite si el grado del numerador no supera al del denominador. Dividir por \(x^n\) es lo mismo que multiplicar por \(\frac{1}{x^n}\).</li>
+</ul>
+<p><strong>Construcción · Grados distintos</strong></p>
+<ul>
+<li>Pregunta: calcular el límite de \(\frac{x + 1}{x^2 + 1}\) dividiendo por \(x^2\), y reconocer la recta \(y = 0\) como su asíntota horizontal.</li>
+<li>Pregunta: calcular el de \(\frac{x^2 + 1}{x + 1}\) dividiendo por \(x\). El numerador nuevo diverge a infinito y el denominador nuevo tiende a 1, así que el cociente diverge a infinito. Cuando \(x \to -\infty\), diverge a menos infinito.</li>
+<li>Cápsula: el límite según los grados. Si son iguales, es el cociente de los coeficientes principales. Si el numerador tiene grado menor, es 0. Si tiene grado mayor, el numerador nuevo diverge a infinito o a menos infinito y el denominador nuevo tiende a un número distinto de 0, y el cociente diverge a infinito o a menos infinito según los signos. Esa regla se argumenta con números: un número muy grande dividido por uno cercano a 1 es muy grande.</li>
+</ul>
+<p><strong>Sistematización</strong></p>
+<ul>
+<li>Diapositivas en términos generales: la propiedad de la potencia de una función, con \(n\) entero positivo y, en el recíproco, \(F \neq 0\); por qué "\(\frac{\infty}{\infty}\)" no tiene un valor fijo; la división por \(x^n\), con \(n\) el grado del denominador, y por qué esa potencia; el límite según los grados; y las dos direcciones, \(x \to \infty\) y \(x \to -\infty\).</li>
+</ul>
+<p><strong>Práctica</strong></p>
+<ul>
+<li>Pregunta: el límite de \(\frac{3x^2 - 5x}{x^2}\) y el de su cubo. Error esperable: simplificar \(\frac{5x}{x^2}\) como 5.</li>
+<li>Pregunta: el límite de \(\frac{3x^3 + 1}{2x^3 + 2x - 3}\) cuando \(x \to \infty\) y cuando \(x \to -\infty\), con 1.5 y −1.5 entre las alternativas.</li>
+<li>Pregunta: los límites de \(\frac{4x^2 - 1}{x^3 + 2}\) y de \(\frac{2x^3 - 1}{x^2 + 1}\), de grados distintos.</li>
+<li>Pregunta: un ítem de cada forma de la potencia: \(\left(f(x)\right)^2\) y \(\left(f(x)\right)^{-3}\), si \(f(x)\) tiende a 4, y \(\left(\frac{1}{g(x)}\right)^3\), con \(g(x) = \frac{4}{x^4} - 2\). Error esperable: \(4^{-3} = -64\), que la Activación prepara con \(2^{-3}\).</li>
+</ul>
+<p><strong>Ticket</strong></p>
+<ul>
+<li>Pregunta: el límite de \(\frac{5x^2 + 4x + 3}{2x^2 - 3x + 1}\) cuando \(x \to \infty\).</li>
+<li>Pregunta: un compañero divide el numerador y el denominador por \(x^3\), ve que los dos tienden a 0 y concluye que el límite no existe. ¿Tiene razón? Clave: no. El límite es 2.5, y al dividir por \(x^3\) queda un cociente en que la propiedad del cociente no se puede usar.</li>
+</ul>
+<h2 id="lo-que-hay-hoy">Lo que hay hoy</h2>
+<p>La clase implementada llega a calcular potencias de una función y cocientes de polinomios del mismo grado. Entrega la estrategia como una lista de pasos, sin obstáculo y sin probar otra potencia, y trabaja solo \(x \to \infty\).</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
 <th>Componente</th>
 <th>Qué hace</th>
 <th>Preguntas</th>
-<th>En PyE</th>
+<th>Qué pasa con esto</th>
 </tr>
 </thead>
 <tbody>
@@ -214,90 +289,92 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <td>Recordemos</td>
 <td>Un límite con las propiedades; producto y cociente de dos límites dados; la definición de límite</td>
 <td>3</td>
-<td>Activación</td>
+<td>Cambia: pasa a la Activación con el resumen de U2T1L5, el grado y el coeficiente principal de un polinomio y dos preguntas de álgebra; salen las tres preguntas</td>
 </tr>
 <tr>
-<td>Aprendamos juntos (1) (video en el guion)</td>
-<td>\((0.3^x + 2)^2\) como producto; proponer la estrategia para el cubo; potencias de \(5 + 0.2^x\) y de una función con límite 3</td>
+<td>Aprendamos juntos (1), con video en el guion</td>
+<td>\(\left(0.3^x + 2\right)^2\) como producto; proponer la estrategia para el cubo; potencias de \(5 + 0.2^x\) y de una función con límite 3</td>
 <td>3</td>
-<td>Construcción</td>
+<td>Cambia: se conservan el cuadrado como producto, que pasa a un diálogo, y la pregunta del cubo; salen las otras dos</td>
 </tr>
 <tr>
 <td>Toma nota: potencias</td>
 <td>\(\lim f(x)^n = F^n\) y \(\lim f(x)^{-n} = F^{-n}\) si \(F \neq 0\)</td>
 <td>—</td>
-<td>Cápsula</td>
+<td>Se conserva como cápsula, con la base entre paréntesis y el recíproco escrito primero como \(\frac{1}{\left(f(x)\right)^n}\)</td>
 </tr>
 <tr>
 <td>Practica lo aprendido (1)</td>
 <td>Potencias de una función con límite 4 y de \(\frac{4}{x^4} - 2\)</td>
 <td>2</td>
-<td>Práctica</td>
+<td>Cambia: \(\left(f(x)\right)^2\), \(\left(f(x)\right)^{-3}\) y \(\left(\frac{1}{g(x)}\right)^3\) pasan a la Práctica; salen los otros tres ítems</td>
 </tr>
 <tr>
-<td>Aprendamos juntos (2) (video en el guion)</td>
-<td>\(\frac{3x^2+1}{x^2}\) reescrita como \(3 + \frac{1}{x^2}\); \(\frac{2x^2+2x-3}{x^2}\): por qué no se usa el cociente, ordenar los pasos, elegir la expresión equivalente, calcular; cápsula con cinco pasos</td>
+<td>Aprendamos juntos (2), con video en el guion</td>
+<td>\(\frac{3x^2+1}{x^2}\) reescrita como \(3 + \frac{1}{x^2}\); con \(\frac{2x^2+2x-3}{x^2}\), por qué no se usa la propiedad del cociente, ordenar los pasos, elegir la expresión equivalente y calcular; cápsula con cinco pasos</td>
 <td>4</td>
-<td>Construcción</td>
+<td>Cambia: \(\frac{3x^2+1}{x^2}\) pasa a ser el obstáculo, con predicción y tabla antes de reescribirla; se conservan la elección de la expresión equivalente y el cálculo; salen la pregunta de por qué no se usa el cociente, que el Contexto responde con \(h(x)\), la de ordenar los pasos, la cápsula de los cinco pasos y la referencia al video</td>
 </tr>
 <tr>
 <td>Practica lo aprendido (2)</td>
 <td>\(\frac{3x^2-5x}{x^2}\) y su cubo</td>
 <td>2</td>
-<td>Práctica</td>
+<td>Se conserva en la Práctica</td>
 </tr>
 <tr>
 <td>Aprendamos juntos (3)</td>
-<td>\(\frac{3x^2-5x+2}{4x^2-2x+7}\) dividido por \(x^2\); por qué \(x^2\); \(\frac{3x^3+1}{2x^3+2x-3}\)</td>
+<td>\(b(x)\) dividido por \(x^2\): describir la estrategia, calcular \(n(x)\), \(d(x)\) y el límite, y explicar por qué \(x^2\); elegir la potencia y calcular el límite de \(\frac{3x^3+1}{2x^3+2x-3}\)</td>
 <td>7</td>
-<td>Construcción</td>
+<td>Cambia: antes de dividir por \(x^2\), \(b(x)\) se divide por \(x\) y por \(x^3\); se conservan el cálculo con \(x^2\) y la pregunta de por qué \(x^2\), con la retroalimentación corregida; sale la de describir la estrategia; \(\frac{3x^3+1}{2x^3+2x-3}\) pasa a la Práctica, también cuando \(x \to -\infty\)</td>
 </tr>
 <tr>
 <td>¿Qué aprendimos?</td>
 <td>Frases con desplegables</td>
 <td>7 huecos</td>
-<td>Sistematización</td>
+<td>Cambia: pasa a diapositivas en términos generales</td>
 </tr>
 <tr>
 <td>Ticket de salida</td>
 <td>Un cociente de polinomios del mismo grado y su potencia \(-2\)</td>
 <td>2 huecos</td>
-<td>Ticket</td>
+<td>Cambia: se conserva el cociente; la potencia \(-2\) se reemplaza por la pregunta del compañero que divide por \(x^3\)</td>
 </tr>
 </tbody>
 </table></div>
+<h3 id="recursos">Recursos</h3>
+<ul>
+<li><strong>Se reutilizan:</strong>
+<ul>
+<li>Ninguno. La clase implementada trabaja solo con expresiones y texto, sin GeoGebra, imágenes ni personajes.</li>
+</ul></li>
+<li><strong>No se reutilizan:</strong> los dos videos del guion. Uno narraba el límite de \(\left(0.3^x + 2\right)^2\) como producto y otro la reescritura de \(\frac{3x^2+1}{x^2}\). Su texto ya está en Moodle y pasa a la Construcción como diálogo y preguntas.</li>
+</ul>
+<h2 id="adicionales">Adicionales</h2>
 <h3 id="hallazgos">Hallazgos</h3>
 <ul>
-<li><strong>No hay obstáculo.</strong> La clase dice que la propiedad del cociente "no nos llevará a un resultado" porque el numerador y el denominador divergen, sin mostrar qué pasa con "\(\frac{\infty}{\infty}\)". Tampoco hace que el estudiante pruebe otra potencia antes de explicar por qué \(x^2\).</li>
-<li><strong>La estrategia se entrega como procedimiento.</strong> La cápsula de observación lista cinco pasos, y una pregunta pide ordenar tres. El estándar de PyE no entrega procedimientos al estudiante.</li>
-<li><strong>Ningún ejercicio tiene grados distintos</strong>, aunque la cápsula afirma que la estrategia funciona con el numerador de grado menor o igual. Con la asíntota horizontal en este tema (reestructuración de la U1), hace falta al menos el caso de grado menor.</li>
-<li><strong>Solo se trabaja \(x \to \infty\)</strong>, aunque la L2, la L4 y la L5 trabajan las dos direcciones.</li>
-<li><strong>La retroalimentación sobre la elección de \(g(x)\)</strong> dice que en \(\frac{2x^2}{x^2}\) el numerador y el denominador divergen. Es cierto, pero ese término vale 2 para todo \(x \neq 0\), así que la razón para preferir otra expresión es que ahí cada término muestra su límite.</li>
-<li><strong>"El numerador y el denominador" nombra dos cosas:</strong> los del cociente original, que divergen, y los que quedan después de dividir, que tienen límite. La retroalimentación justifica la división con "una amplificación por \(\frac{1}{x^2}\)", y en la escuela amplificar es multiplicar.</li>
-<li><strong>Léxico.</strong> "Ley para el cuociente", "regla del cociente" y "propiedad del cociente" conviven, y la regla del cociente es otra cosa en las derivadas (U3). "Resolver" un límite o una función, "manipular la expresión", "álgebra de límites al infinito" y "funciones racionales" con "irracionales" como distractor. "Propiedad de las potencias" es, en la escuela, el nombre de \(a^m \cdot a^n = a^{m+n}\), justo la confusión que buscan los distractores \(5^4\) y \(5^6\).</li>
+<li><strong>"Practicando" enseña contenido nuevo.</strong> La clase construye la propiedad de la potencia de una función y la división por \(x^n\), así que queda como lección de construcción.</li>
+<li><strong>No hay obstáculo.</strong> La clase dice que la propiedad del cociente "no nos llevará a un resultado" porque el numerador y el denominador divergen a infinito, sin mostrar qué pasa con "\(\frac{\infty}{\infty}\)".</li>
+<li><strong>La elección de \(x^2\) llega sin probar otra potencia.</strong> La clase divide \(b(x)\) por \(x^2\) y después pregunta por qué; nunca muestra qué pasa con \(x\) o con \(x^3\).</li>
+<li><strong>La estrategia se entrega como procedimiento.</strong> Una cápsula lista cinco pasos y una pregunta pide ordenar tres.</li>
+<li><strong>Ningún ejercicio tiene grados distintos</strong>, aunque la cápsula de los cinco pasos dice que la estrategia sirve con el numerador de grado menor o igual. Las funciones racionales llegan ahora desde la Unidad 1, y su asíntota horizontal es de este tema.</li>
+<li><strong>Solo se trabaja \(x \to \infty\)</strong>, aunque U2T1L2, U2T1L4 y U2T1L5 trabajan las dos direcciones.</li>
+<li><strong>"El numerador y el denominador" nombra dos cosas:</strong> los del cociente original, que divergen a infinito, y los que quedan después de dividir, que tienen límite. Por eso se dice numerador nuevo y denominador nuevo, o \(n(x)\) y \(d(x)\).</li>
+<li><strong>El Recordemos pregunta por la definición de U2T1L4</strong>, que la clase no usa, y no recupera el álgebra que sí usa: separar una fracción y las potencias de exponente negativo.</li>
+<li><strong>La Sistematización</strong> es un cuestionario de frases con desplegables.</li>
+<li><strong>El Ticket mide solo el cálculo.</strong> Ninguna pregunta pide por qué se divide por la potencia del grado del denominador.</li>
 </ul>
 <h3 id="errores">Errores</h3>
 <ul>
-<li><strong>La retroalimentación de la pregunta 5 del componente 6.7</strong> dice que, si el numerador y el denominador se dividen por una misma potencia distinta de \(x^2\), las nuevas funciones no tienen límite. Es cierto para \(x\) y falso para \(x^3\): con \(x^3\), los dos tienden a 0, y lo que falla es la condición \(G \neq 0\) de la propiedad del cociente.</li>
-<li><strong>La Sistematización dice "para cualquier \(n\)"</strong>; debe decir "para cualquier entero positivo \(n\)", como la Toma nota. Con \(f(x) = \frac{1}{x}\) y \(n = -1\), \(f(x)^{-1} = x\) diverge.</li>
-<li><strong>Retroalimentación de la pregunta 7 del componente 6.7:</strong> "\(3 + \lim \frac{1}{x^3} = 1 + 0 = 3\)"; debe decir \(3 + 0 = 3\).</li>
-<li><strong>Retroalimentación de 6.6:</strong> llama "propiedad de la suma" al cálculo de \(3 - \frac{5}{x}\), que usa la de la resta y el producto por una constante.</li>
-<li><strong>Claves solo en decimal.</strong> Las de \(f(x)^{-3}\), \(\frac{1}{f(x)}^2\), \(g(x)^{-2}\), \(\frac{1}{g(x)}^3\) y la potencia \(-2\) del Ticket aceptan solo el decimal; \(\frac{1}{64}\) o \(\frac{4}{25}\) se marcan mal. Hay que aceptar la fracción o decir en qué forma se responde.</li>
-<li><strong>Referencia a un video que no está.</strong> Moodle dice "la misma estrategia vista en el vídeo". El guion tenía dos videos, y en Moodle quedó su texto.</li>
-<li><strong>Recordemos, pregunta 3.</strong> La clave repite la frase de las Lecciones 1 a 3 sin decir que el número desde el cual se cumple depende de la distancia elegida.</li>
-<li><strong>Notación.</strong> "\(\frac{1}{f(x)}^2\)", sin paréntesis: se escribe \(\left(\frac{1}{f(x)}\right)^2\), que es igual a \(f(x)^{-2}\). "\(\lim_{x \to \infty} 3 + \frac{1}{x^2}\)", sin paréntesis, en 6.5. \(\left(\lim 0.3^x + 2\right)^3\), sin paréntesis interiores. "\(\lim_{x \to \infty} 4 \cdot 2\)". Un subíndice suelto al final de la fórmula de \(f(x)^{-n}\).</li>
-<li><strong>Redacción.</strong> "notemos que \(\lim 3\) y que \(\lim \frac{1}{x^2}\) también existe", sin verbo para el primero; "tanto el numerador como el denominador, diverge"; "en el denominador y el denominador"; "dividieramos"; "Si sabe que"; "se tiene puede establecer"; "Si cumple que además"; en el guion, "IPM: XXº componente"; decimales con coma (0,3; 0,2; 0,015625).</li>
-<li>Se verificaron y están correctas todas las claves: el Recordemos, las potencias, los cocientes, la Sistematización y el Ticket.</li>
-</ul>
-<h2 id="recursos">Recursos</h2>
-<ul>
-<li>No hay GeoGebra ni imágenes propias, ni personajes.</li>
-<li><strong>Videos.</strong> El guion tenía dos: uno narraba el límite de \((0.3^x + 2)^2\) como producto y otro la reescritura de \(\frac{3x^2+1}{x^2}\). No se reutilizan (decisión 5 del plan); su texto ya está en Moodle.</li>
-</ul>
-<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
-<ul>
-<li><strong>Se conserva:</strong> la Toma nota de la potencia de una función, con \(n\) entero positivo; los cocientes \(\frac{3x^2+1}{x^2}\), \(\frac{2x^2+2x-3}{x^2}\), \(\frac{3x^2-5x+2}{4x^2-2x+7}\) y \(\frac{3x^3+1}{2x^3+2x-3}\); la pregunta de por qué dividir por \(x^2\), con la retroalimentación corregida; parte de las Prácticas; el cálculo del Ticket.</li>
-<li><strong>Sale:</strong> los ejercicios de potencias que exceden un ítem de cada forma; la cápsula de los cinco pasos y la pregunta de ordenarlos; la referencia al video; las frases con desplegables de la Sistematización; la potencia \(-2\) del Ticket; "ley para el cuociente", "regla del cociente", "resolver", "manipular", "amplificación" y "álgebra de límites al infinito".</li>
+<li><strong>Retroalimentación de la pregunta de por qué \(x^2\) (componente 6.7).</strong> Dice que, si se divide por otra potencia, las funciones nuevas no tienen límite. Es cierto para \(x\) y falso para \(x^3\): con \(x^3\), las dos tienden a 0, y lo que falla es la condición de la propiedad del cociente sobre el denominador.</li>
+<li><strong>Retroalimentación del cálculo de \(\frac{3x^3+1}{2x^3+2x-3}\):</strong> "\(3 + \lim \frac{1}{x^3} = 1 + 0 = 3\)"; debe decir \(3 + 0 = 3\).</li>
+<li><strong>Retroalimentación de \(3 - \frac{5}{x}\) (componente 6.6):</strong> la llama "propiedad de la suma", y el cálculo usa la de la resta y el producto por una constante.</li>
+<li><strong>Retroalimentación de la elección de la expresión de \(g(x)\).</strong> Dice que en \(\frac{2x^2}{x^2}\) el numerador y el denominador divergen a infinito. Es cierto, pero ese término vale 2 para todo \(x \neq 0\). La razón para preferir \(2 + \frac{2}{x} - \frac{3}{x^2}\) es que cada término muestra su límite.</li>
+<li><strong>Claves solo en decimal.</strong> Las de \(\left(f(x)\right)^{-3}\), \(\left(\frac{1}{g(x)}\right)^3\), \(b(x)\), \(\frac{3x^3+1}{2x^3+2x-3}\) y el cociente del Ticket aceptan solo 0.015625, −0.125, 0.75, 1.5 y 2.5. \(\frac{1}{64}\), \(-\frac{1}{8}\), \(\frac{3}{4}\), \(\frac{3}{2}\) y \(\frac{5}{2}\) se marcan mal. Hay que aceptar la fracción o decir en qué forma se responde.</li>
+<li><strong>La propiedad se enuncia con \(n\) entero positivo</strong>, como en la Toma nota. La Sistematización actual dice "para cualquier \(n\)", y con \(f(x) = \frac{1}{x}\) y \(n = -1\), \(\left(f(x)\right)^{-1} = x\) diverge a infinito.</li>
+<li><strong>Notación.</strong> La base va entre paréntesis: \(\left(f(x)\right)^n\), y no \(f(x)^n\); \(\frac{1}{g(x)}^3\) se escribe \(\left(\frac{1}{g(x)}\right)^3\). Faltan paréntesis en \(\lim_{x \to \infty} 3 + \frac{1}{x^2}\) (componente 6.5) y en \(\left(\lim 0.3^x + 2\right)^3\) (retroalimentación del cubo), que además escribe \(\lim_{x \to \infty} 4 \cdot 2\). La fórmula de \(f(x)^{-n}\) de la Toma nota termina en un subíndice suelto.</li>
+<li><strong>Redacción.</strong> "notemos que \(\lim 3\) y que \(\lim \frac{1}{x^2}\) también existe", sin verbo para el primero; "tanto el numerador como el denominador, diverge"; "en el denominador y el denominador"; "dividieramos". Decimales con coma (0,3; 0,2; 0,015625): van con punto.</li>
+<li><strong>Léxico.</strong> Se dice "propiedad del cociente", y no "ley para el cuociente" ni "regla del cociente", que en la Unidad 3 es la de las derivadas. Se dice "propiedad de la potencia de una función": en la escuela, "propiedad de las potencias" es \(a^m \cdot a^n = a^{m+n}\). Se dice "calcular el límite" y "reescribir", y no "resolver" ni "manipular"; "expresión equivalente", y no "amplificación", porque en la escuela amplificar es multiplicar; y "propiedades de los límites", y no "álgebra de límites al infinito".</li>
+<li>Las claves de las preguntas que se conservan están correctas.</li>
 </ul>
 <h2 id="para-decidir">Para decidir</h2>
 <p>Sin decisiones pendientes.</p>

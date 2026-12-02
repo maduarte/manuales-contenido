@@ -1,0 +1,341 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A3 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A3 L2 · Sucesiones al infinito</h1>
+<p class="lead">Lección 2 de la Actividad 3 de la Unidad 2 del curso implementado, base de U2T2L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-sucesiones-al-infinito"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T2L2"><i></i>Propuesta nueva · U2T2L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A3_Lección2_ComportamientoSucesiones</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Identificar el término general de algunas sucesiones y sus diferentes comportamientos cuando \(n\) tiende a \(\infty\).</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Proponer un término general que calce con los primeros términos de una sucesión, sabiendo que pocos términos admiten más de una regla, y decidir si una sucesión converge a un número, diverge a infinito o a menos infinito, o no tiene límite, en sucesiones dadas por su término general y definidas por recurrencia.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. Parte de las frases de la L1 para sucesiones y nombra los cuatro comportamientos, con la notación del curso.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante propone un término general a partir de los primeros términos y lo comprueba reproduciéndolos. Sabe que unos pocos términos admiten más de una regla: 1, 2, 4 sigue con 8 si cada término duplica al anterior, y con 7 si las diferencias aumentan en 1. La regla que vale la decide la situación. En las pilas de círculos, cada pila agrega una fila con un círculo más que la anterior, así que el término \(n\) es \(1 + 2 + \cdots + n = \frac{n(n+1)}{2}\), que se ve al completar la pila hasta un rectángulo de \(n\) por \(n + 1\).</p>
+<p>Usa el término general para calcular un término lejano, \(a_{31} = \frac{31 \cdot 32}{2} = 496\), y sumas: \(1 + 2 + \cdots + 100 = 5\,050\), y la suma de los naturales del 100 al 1000 es \(a_{1000} - a_{99} = 495\,550\).</p>
+<p>Sabe que una sucesión está <strong>definida por recurrencia</strong> cuando cada término se calcula con uno o más de los anteriores, y que entonces hay que dar los primeros términos. Calcula términos con la recurrencia de la negociación, \(c_n = \frac{c_{n-1} + c_{n-2}}{2}\).</p>
+<p>Distingue cuatro comportamientos de los términos de una sucesión y los anota con la notación del curso:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Comportamiento</th>
+<th>Frase</th>
+<th>Notación</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Converge a \(L\)</td>
+<td>Desde cierto término, todos los términos quedan tan cerca de \(L\) como queramos</td>
+<td>\(\lim_{n \to \infty} a_n = L\)</td>
+<td>La negociación, que converge a 8000</td>
+</tr>
+<tr>
+<td>Diverge a infinito</td>
+<td>Desde cierto término, todos los términos quedan tan arriba como queramos</td>
+<td>\(\lim_{n \to \infty} a_n = \infty\)</td>
+<td>Los números triangulares, \(\frac{n(n+1)}{2}\)</td>
+</tr>
+<tr>
+<td>Diverge a menos infinito</td>
+<td>Desde cierto término, todos los términos quedan tan abajo como queramos</td>
+<td>\(\lim_{n \to \infty} a_n = -\infty\)</td>
+<td>\(-n^2\)</td>
+</tr>
+<tr>
+<td>No tiene límite</td>
+<td>Ninguna de las tres anteriores</td>
+<td>No hay símbolo</td>
+<td>\((-1)^n\), que alterna entre −1 y 1; \((-1)^n \cdot n\), que alterna de signo con términos cada vez más lejos de 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Diverger</em> va siempre con su complemento. Una sucesión que no converge a un número no "diverge" sin más: puede diverger a infinito, diverger a menos infinito o no tener límite. \((-1)^n \cdot n\) no tiene límite, aunque sus términos se alejen de 0: no quedan tan arriba como queramos ni tan abajo como queramos.</p>
+<p>Lee la cercanía y la altura con un número elegido. Los números triangulares superan 1 000 000 desde \(n = 1414\). En la negociación, la distancia entre la oferta y 8000 se reduce a la mitad en cada oferta (4000, 2000, 1000, …), y desde la séptima oferta, \(8062.5\), queda a menos de 100 pesos.</p>
+<p>Sabe que en la negociación el precio final depende de quién ofrece primero: 8000 si Josefa abre con 12 000, y 10 000 si Francisca abre con 6000. En los dos casos, el precio final queda a dos tercios del camino entre la primera oferta y la segunda.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La definición con distancias y su lectura en una franja, y el cálculo de límites con las estrategias del Tema 1: L3 del tema (U2T2L3, viene de A3 L4).</li>
+<li>Encontrar el límite de una sucesión definida por recurrencia con la misma recurrencia: L3 del tema.</li>
+<li>Recurrencias que modelan una dosis repetida y la aproximación de \(\sqrt{2}\): Práctica del tema (U2T2L4).</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> El resumen de la L1: sucesión, término general, las frases del curso para sucesiones. Dos preguntas del Recordemos actual: los primeros términos de \(n - 1\), y cuáles de cinco valores son términos de \(\frac{n-1}{n^2}\).</li>
+<li><strong>Contexto.</strong> Antonia dibuja pilas de círculos para artes visuales, y el proyecto pide repetir el patrón al menos 30 veces. Texto e imagen de las cinco primeras pilas.</li>
+<li><strong>Construcción, contar.</strong> El estudiante completa \(a_3\), \(a_4\) y \(a_5\); dice cuántos círculos tiene la sexta pila sin dibujarla y cuál fue su estrategia; completa \(a_6\) a \(a_{10}\). La estrategia se escribe como \(a_n = a_{n-1} + n\).</li>
+<li><strong>Construcción, obstáculo: pocos términos no bastan.</strong> Un diálogo: un personaje dice que en 1, 2, 4 sigue 8; el otro muestra que también puede seguir 7, si las diferencias aumentan en 1, y que con tres términos no hay cómo decidir. En las pilas no hay duda, porque se sabe cómo se construye cada una: agregando una fila. Una pregunta lo pone a prueba: dos reglas que dan 1, 3, 6 y difieren en el cuarto término.</li>
+<li><strong>Construcción, la fórmula.</strong> La quinta pila se completa hasta un rectángulo de 5 por 6, y la pila es la mitad. El estudiante elige la expresión de \(a_{31}\) y la de \(a_n\), y calcula las tres sumas.</li>
+<li><strong>Construcción, diverge a infinito.</strong> Con calculadora, desde qué \(n\) los números triangulares superan 1 000 000. Se dice con la frase "tan arriba como queramos" y se anota \(\lim_{n \to \infty} a_n = \infty\).</li>
+<li><strong>Construcción, no tiene límite.</strong> El ping-pong sobre la recta numérica: \(p_n = (-1)^n\), con las dos expresiones correctas, \((-1)^n\) y \((-1)^{n+2}\). Los términos no quedan cerca de ningún número: la sucesión no tiene límite.</li>
+<li><strong>Construcción, converge a un número.</strong> La negociación de Josefa y Francisca, en un diálogo. El estudiante dibuja las ofertas en la recta, dice la próxima (7875) y la estrategia. Una cápsula define la sucesión por recurrencia. Con la tabla hasta \(c_{10}\) y el recurso, ve que las ofertas pares quedan bajo 8000 y las impares sobre 8000, que la distancia a 8000 se reduce a la mitad en cada oferta, y desde qué oferta queda a menos de 100 pesos. La segunda negociación, que abre Francisca, converge a 10 000. Cierre: el precio final depende de quién ofrece primero, y la vendedora gana si la compradora abre.</li>
+<li><strong>Construcción, los cuatro comportamientos.</strong> Una cápsula reúne la tabla del Logro, con las frases, la notación y un ejemplo de cada caso, y la regla de que <em>diverger</em> va con su complemento.</li>
+<li><strong>Sistematización.</strong> Diapositivas con el término general y su ambigüedad, la recurrencia y los cuatro comportamientos.</li>
+<li><strong>Práctica.</strong> \(\frac{5n}{n+1}\), que converge a 5; \(3 + \frac{1}{n}\), que converge a 3; \((-1)^n \cdot n\), que no tiene límite. En cada una, el estudiante propone el término general desde los diez primeros términos y decide el comportamiento.</li>
+<li><strong>Ticket.</strong> \(7 + \frac{(-1)^n}{n}\): elegir su recta numérica y decir que converge a 7. \(\frac{2n}{n+2}\): elegir el término general desde sus diez primeros términos. Un ítem para clasificar tres sucesiones en los cuatro comportamientos.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>Los tres contextos son buenos y las tareas de contar, conjeturar y calcular términos funcionan. Faltan el obstáculo de la ruta y la lectura con un número elegido. La Toma nota divide las sucesiones en convergentes y divergentes, con definiciones de distancia y de cota que corresponden a la L3, y llama divergentes a sucesiones que en el curso no tienen límite. Hay tres claves o datos erróneos.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Primeros términos de \(n - 1\) y de \(\frac{n-1}{n^2}\)</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1)</td>
+<td>Pilas de círculos: \(a_1\) a \(a_{10}\); \(a_n = a_{n-1} + n\); rectángulo; \(a_{31}\) y \(a_n\); comportamiento; tres sumas</td>
+<td>8</td>
+<td>Contexto y Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2)</td>
+<td>Ping-pong: \(p_1\) a \(p_8\); patrón par e impar; expresión de \(p_n\); comportamiento</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3)</td>
+<td>Negociación: recta; próxima oferta; estrategia; tabla hasta \(c_{10}\); cápsula de recurrencia; fórmula \(C = \frac{2c_2 + c_1}{3}\); segunda negociación; recomendación</td>
+<td>8</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Convergente con \(d\) y \(N\); "si no converge, diverge"; diverge al infinito y al menos infinito con \(K\) y \(N\); creciente, estrictamente creciente, decreciente, estrictamente decreciente, alternada</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Práctica lo aprendido</td>
+<td>Término general de \(\frac{5n}{n+1}\), \(3 + \frac{1}{n}\) y \((-1)^n \cdot n\) desde sus términos; comportamiento</td>
+<td>8</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>La Toma nota con huecos</td>
+<td>4 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Recta de \(7 + \frac{(-1)^n}{n}\); converge a 7; término general de \(\frac{2n}{n+2}\)</td>
+<td>3</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> La clase pide conjeturar términos generales en las pilas, en la Práctica y en el Ticket, y nunca pone en duda que los primeros términos alcancen. La alternativa "No existe una expresión para \(a_n\)" de la Práctica y del Ticket sugiere lo contrario de lo que pasa: con pocos términos existen muchas.</li>
+<li><strong>"Si una sucesión no converge, diremos que diverge."</strong> La Toma nota usa "diverge" como "no converge", y con eso \((-1)^n\) diverge y \((-1)^n \cdot n\) es "una sucesión divergente alternada". El curso usa <em>diverger</em> con complemento y dice que esas sucesiones no tienen límite (decisión del 2026-11-18). La divergencia se anota con flechas, \(a_n \to \infty\), y el curso usa \(\lim a_n = \infty\).</li>
+<li><strong>La Toma nota define con distancias y cotas, a nivel de precisión.</strong> "Dada cualquier distancia \(d\), se puede determinar un número \(N\)", y "para un número arbitrario \(K\)": es la definición que la ruta deja para la L3, donde se lee en una franja. Aquí corresponden las frases del curso. Además, falta "\(d &gt; 0\)".</li>
+<li><strong>El ping-pong se describe y no se clasifica.</strong> La clave es "los \(p_n\) alternan entre dos valores"; ninguna pregunta dice que la sucesión no tiene límite.</li>
+<li><strong>La fórmula de la negociación entra sin razón.</strong> "Es posible demostrar, aunque no lo haremos", y la pregunta 7 se reduce a reemplazar en \(D = \frac{2d_2 + d_1}{3}\). Los dos límites se leen en la tabla y en el recurso, y la conclusión sobre quién conviene que abra sale de comparar 8000 con 10 000.</li>
+<li><strong>La clasificación en creciente, decreciente y alternada no se usa en la clase.</strong> Solo la retoma la L3 del curso implementado, que sale, y la evaluación de la actividad.</li>
+<li><strong>La retroalimentación de la pregunta 7 argumenta mal la divergencia:</strong> dice que \(a_n &gt; n\) "siempre", y \(a_1 = 1\). Basta \(a_n \ge n\).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Clave de la pregunta 8, tercer hueco.</strong> Moodle y el guion aceptan 495 450. La suma de los naturales del 100 al 1000 es \(500\,500 - 4\,950 = 495\,550\), que es lo que dice la retroalimentación.</li>
+<li><strong>Retroalimentación de la pregunta 8.</strong> Dice que \(a_{1000} = 5\,050\); es \(500\,500\).</li>
+<li><strong>Ticket, décimo término.</strong> La lista termina en \(\frac{20}{11}\), y la clave \(\frac{2n}{n+2}\) da \(b_{10} = \frac{20}{12}\). Con \(\frac{20}{11}\), ninguna alternativa calza con los diez términos.</li>
+<li><strong>Retroalimentación de la pregunta 7.</strong> Escribe \(a_n = a_{n+1} + n\) (en el guion, \(a_{n+-1}\)); es \(a_n = a_{n-1} + n\).</li>
+<li><strong>Guion y Moodle.</strong> El Exploremos del rectángulo dice en el guion \(4 \cdot 5\) y \(\frac{4 \cdot 5}{2}\), y la clave es \(5 \cdot 6\); Moodle lo corrigió.</li>
+<li><strong>Práctica, pregunta 4.</strong> La alternativa \(3 - \frac{-1^n}{n}\) es ambigua: \(-1^n\) vale −1. Las retroalimentaciones escriben \(a_{251}\) y \(a_{53}\) para la sucesión \(\{b_n\}\).</li>
+<li><strong>Redacción y notación.</strong> "$$12 000"; "complete la siguiente tabla"; "De este modos"; "esto se debe o a que"; "el valor propuesto para en el paso"; "\(C_{n \to \infty}\)"; "cuan grande"; "En estos caso"; "Práctica lo aprendido"; decimales con coma (8062,5; 9,000).</li>
+<li>Se verificaron y están correctas las demás claves: el Recordemos, \(a_3\) a \(a_{10}\), \(a_{31}\), \(a_n\), 5050 y 500 500, el ping-pong, las ofertas \(c_6\) a \(c_{10}\) (7875, 8062.5, 7968.75, 8015.625, 7992.1875), las posiciones respecto de 8000 y de 10 000, \(D = 10\,000\), la Práctica y la recta del Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> las pilas, la quinta pila ordenada, el rectángulo y las filas (IPD 1 a 4); el ping-pong (IPD 5 a 7); las ofertas en la recta (tres imágenes); las rectas del Ticket. Se reutilizan, redibujadas en la paleta MatCon. Las imágenes de la Toma nota (la franja de un límite y las sucesiones que divergen) pasan a la L3 del tema.</li>
+<li><strong>GeoGebra:</strong> <code>gfrfmwrn</code> y <code>as3euuck</code> (las dos negociaciones, en miles de pesos), <code>bbbe3w36</code>, <code>wp3rhkdx</code> y <code>qwujxbt8</code> (las tres sucesiones de la Práctica en la recta). Se reutilizan.</li>
+<li><strong>Arrastre:</strong> tarjetas de \(a_6\) a \(a_{10}\).</li>
+<li><strong>Personajes:</strong> Esteban, Antonia y la profesora; Josefa y Francisca.</li>
+<li>No hay videos.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; las pilas con todas sus preguntas, con la clave de la suma corregida; el ping-pong, con una pregunta que clasifique; la negociación, sus tablas y sus recursos; la cápsula de recurrencia; la Práctica, con "no tiene límite" para \((-1)^n \cdot n\); el Ticket, con el décimo término corregido.</li>
+<li><strong>Sale:</strong> la división en convergentes y divergentes; las definiciones con \(d\), \(N\) y \(K\), que pasan a la L3; las flechas; la fórmula \(\frac{2c_2 + c_1}{3}\) y la pregunta que la aplica; "divergente alternada"; la alternativa "No existe una expresión para \(a_n\)".</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Creciente y decreciente para sucesiones.</strong> Si la Toma nota los conserva, con \(\le\) y \(\ge\), sin "estrictamente" ni "alternada". Ayudan a describir la dosis de la Práctica del tema, cuyas cantidades suben y se acercan a un número, y los usa la evaluación de la actividad. Si se conservan, conviene decir que en una sucesión "creciente" describe los términos leídos en orden, igual que en una función.</li>
+<li><strong>Largo.</strong> Con el obstáculo y las tres situaciones, la clase tiene unas 25 preguntas. Si hay que acortar, la segunda negociación puede quedar en una pregunta: su precio final, leído en el recurso.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

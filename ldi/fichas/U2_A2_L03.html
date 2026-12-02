@@ -1,0 +1,304 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A2 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A2 L3 · ¿Cuándo existe el límite?</h1>
+<p class="lead">Lección 3 de la Actividad 2 de la Unidad 2 del curso implementado, base de U2T3L3 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-cuándo-existe-el-límite"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T3L3"><i></i>Propuesta nueva · U2T3L3</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A2_Lección3</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Estudiar la existencia de límites de una función cuando \(x\) tiende a un valor conocido.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Decidir si existe el límite de una función en un número comparando sus límites laterales, reconocer que el límite no depende del valor de la función en ese número, y encontrar el valor de un parámetro que hace que los gráficos de dos tramos se junten en ese número.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de precisión, según la ruta: la clase junta los dos lados de la L2 en un criterio para decidir si el límite existe.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe que el límite de \(f(x)\) cuando \(x\) tiende a \(a\) mira los dos lados a la vez: "cuando \(x\) está suficientemente cerca de \(a\), por cualquiera de sus lados y sin ser \(a\), todos los valores de \(f(x)\) quedan tan cerca de \(L\) como queramos".</p>
+<p>Usa el criterio:</p>
+<blockquote>
+<p>El límite existe y vale \(L\) si y solo si los dos límites laterales existen y valen \(L\).</p>
+</blockquote>
+<p>Lo aplica en los dos sentidos:</p>
+<ul>
+<li><strong>Límites laterales distintos:</strong> el límite no existe. Con \(\lim_{x \to 0^-} f(x) = 8\) y \(\lim_{x \to 0^+} f(x) \approx 10.66\), hay valores de \(f(x)\) tan cerca de 0 como se quiera que quedan cerca de 8 y otros que quedan cerca de 10.66, así que no hay un número del que todos queden cerca.</li>
+<li><strong>Límites laterales iguales:</strong> el límite existe y es ese valor común.</li>
+</ul>
+<p>Sabe que el límite no depende del valor de la función en el número:</p>
+<ul>
+<li>Puede existir aunque la función no esté definida en el número: \(g(x) = (x + 4)^2 + 5\) si \(x &lt; -4\) y \(g(x) = 1 - x\) si \(-4 &lt; x &lt; 0\) no está definida en −4, y \(\lim_{x \to -4} g(x) = 5\).</li>
+<li>Puede existir y ser distinto del valor: si los dos límites laterales valen 3 y la función vale 4 en el número, el límite es 3.</li>
+</ul>
+<p>Encuentra el valor de un parámetro que hace que los gráficos de dos tramos se junten: moviendo un deslizador y, en un caso sencillo, igualando las dos fórmulas en el número. Comprueba los límites con los comandos <code>LímiteIzquierda</code>, <code>LímiteDerecha</code> y <code>Límite</code> de GeoGebra.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Los límites laterales que divergen, que son el ejemplo de "alguno de los límites laterales no existe": L4. Con ellos, \(\lim_{x \to 0} \frac{1}{x^2} = \infty\) porque los dos lados divergen a infinito, y \(\lim_{x \to 0} \frac{1}{x}\) no existe.</li>
+<li>Calcular límites con propiedades y simplificando: L5.</li>
+<li>La continuidad, que pide además que el límite sea el valor de la función: Tema 4.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Los dos gráficos actuales: \(f\) no está definida en 3 y su límite es 6; \(g\) tiene límites laterales 6 y 8 en 3. Se marcan las afirmaciones correctas, entre distractores como "\(f(3) = 6\)" y "\(f(3)\) tiende a 6".</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja con un recurso de GeoGebra (decisión 2).</li>
+<li><strong>Construcción, lados distintos.</strong> Con el recurso del parámetro \(b\), para \(b = 0.5\) los límites laterales en 3 son 3.5 y 6.19; ¿tiende \(f(x)\) a algún número cuando \(x\) tiende a 3? Para \(b = -2.5\), en 0 son 8 y 10.66, con la tabla que alterna lados (7.993 a la izquierda, 10.658 a la derecha, en \(x = \mp 0.001\)). La pregunta usa un número elegido: ¿hay un número del que todos esos valores queden a menos de 1? No, porque 8 y 10.66 están a más de 2 uno del otro.</li>
+<li><strong>Construcción, los lados se juntan.</strong> El estudiante mueve \(b\) hasta que los extremos de los dos tramos coinciden: en \(b = -0.5\) los dos tramos llegan a \((2, 7)\), los dos límites laterales valen 7 y el límite es 7.</li>
+<li><strong>Construcción, criterio.</strong> Una cápsula escribe el criterio en los dos sentidos y su consecuencia: si los límites laterales son distintos, o alguno no existe, el límite no existe.</li>
+<li><strong>Construcción, obstáculo.</strong> Con la función \(g\) de la Práctica actual, en −4: un personaje dice que \(g\) no tiene límite en −4 porque no está definida ahí. El otro calcula los límites laterales (5 y 5) con la fórmula de cada tramo. Enseguida, un gráfico con los dos límites laterales en 3 y un punto lleno en \((2, 4)\), como \(u\) de la L2: el mismo personaje ahora dice que el límite es 4. Cierre: el límite no depende de si la función está definida en el número ni de su valor ahí.</li>
+<li><strong>Construcción, GeoGebra.</strong> Con la función \(h\) del recurso, los comandos <code>LímiteIzquierda(h, -1)</code>, <code>LímiteDerecha(h, -1)</code> y <code>Límite(h, -1)</code> confirman lo leído: en −1 los laterales son −1 y 1 y el límite no existe; en 1 los dos valen 1 y el límite es 1.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la frase de los dos lados, el criterio, y que el límite no depende del valor en el número.</li>
+<li><strong>Práctica.</strong> La función \(g\) en 0 (laterales 1 y 0, el límite no existe); un parámetro que se encuentra igualando, por ejemplo \(x^2 + k\) si \(x &lt; 1\) y \(3x\) si \(x &gt; 1\), con \(k = 2\); y un gráfico con cuatro números donde decidir si el límite existe.</li>
+<li><strong>Ticket.</strong> El recurso de \(w\) con sus seis afirmaciones actuales, que mezclan límites laterales distintos en −3 y un punto en 0 donde todo coincide.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase tiene la secuencia correcta: dos lados distintos, dos lados iguales, el criterio, GeoGebra y la práctica. La deciden dos tropiezos: el argumento para "no existe" vuelve a los decimales que quedan fijos, y uno de los dos valores del parámetro donde "los tramos coinciden" no los junta. El obstáculo aparece como afirmación en un Exploremos, sin que nadie lo cometa.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Gráfico de \(f\) no definida en 3; gráfico de \(g\) con laterales 6 y 8 en 3; marcar afirmaciones</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Recurso con parámetro \(b\): laterales en 3 para \(b = 0.5\) y en 0 para \(b = -2.5\); tabla; "no existe"; valores de \(b\) donde los tramos se juntan; laterales y límite en 2 y en 0.9</td>
+<td>9</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: existencia de límites</td>
+<td>El criterio en los dos sentidos y su consecuencia</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Trabajando con GeoGebra</td>
+<td>Gráfico de \(h\); dónde no está definida; comandos de límites laterales en −1 y en 1</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Función de tres tramos: laterales y existencia en −4 y en 0</td>
+<td>4</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>El criterio con desplegables</td>
+<td>4 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Recurso de \(w\): seis afirmaciones verdadero o falso</td>
+<td>1</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El "no existe" se argumenta con los decimales.</strong> La pregunta 4 pregunta si "los decimales de \(f(x)\) se están fijando" en una tabla que alterna los dos lados. Por cada lado los decimales sí se fijan; lo que falla es que no hay un único número. El argumento repite el criterio que la L1 deja atrás.</li>
+<li><strong>\(b = -1.6\) no junta los tramos.</strong> En \(x = 0.9\) el tramo izquierdo llega a 8.54 y el derecho a 8.5431. Los extremos coinciden en \(b \approx -1.598\). Con el deslizador en −1.6 los dos puntos se ven juntos y los límites laterales son distintos, así que la clave "el límite es 8.54" afirma algo falso a la escala del recurso. Es justo la lectura a ojo que la clase quiere evitar.</li>
+<li><strong>No hay obstáculo.</strong> La idea de que el límite no depende del valor de la función está escrita en el Exploremos de la pregunta 5 de GeoGebra ("NO dependen de si la función está o no definida"), sin una pregunta donde el estudiante la ponga en juego. La función \(g\) de la Práctica, no definida en −4 y con límite 5, es el caso que lo hace.</li>
+<li><strong>Ningún ejemplo de "alguno de los límites laterales no existe".</strong> La Toma nota lo enuncia, y en la clase todos los límites laterales existen. Con las oscilaciones fuera del curso (decisión 13), el ejemplo llega en la L4.</li>
+<li><strong>El parámetro solo se encuentra moviendo el deslizador.</strong> El objetivo de la ruta pide encontrarlo, y ninguna pregunta lo calcula.</li>
+<li><strong>El Exploremos de la pregunta 8 trae la frase buena:</strong> "podemos lograr que \(f(x)\) esté tan cerca como queramos de 7, eligiendo \(x\) suficientemente cercano a 2, por cualquiera de sus lados". Se conserva y se lleva a la cápsula.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>El gráfico de \(h\) y el recurso no coinciden.</strong> La imagen muestra \(h\) con puntos vacíos en \(x = -1\) y \(x = 1\), y la clave de la pregunta 1 dice que \(h\) no está definida en −1 ni en 1. El recurso <code>tc7tfqtd</code> define \(h(x) = x^2\) si \(x^2 &lt; 1\) y \(h(x) = x\) en otro caso, así que \(h(-1) = -1\) y \(h(1) = 1\). El Exploremos de la pregunta 5 dice "la función \(h\) no está definida en \(x = 1\)".</li>
+<li><strong>Pregunta 2 de GeoGebra.</strong> Dice "para obtener \(\lim_{x \to 1^-} h(x)\)" y "\(\lim_{x \to 1^+} h(x)\)" junto a los comandos con −1. Debe ser \(x \to -1^-\) y \(x \to -1^+\). Está igual en el guion.</li>
+<li><strong>Pregunta 4 de GeoGebra.</strong> Las dos frases dicen "por la izquierda"; la segunda es por la derecha. Está igual en el guion.</li>
+<li><strong>Tabla de la pregunta 4 del Aprendamos juntos.</strong> En \(x = 0.001\) el valor es 10.6578 (10.658), y la tabla dice 10.659. Los demás están bien.</li>
+<li><strong>Toma nota.</strong> La última frase dice \(\lim_{x \to r} g(x)\) donde la función es \(f\). En el guion el LaTeX está roto (<code>\tor^+</code>, <code>\(</code> sueltos).</li>
+<li><strong>Exploremos de la pregunta 4.</strong> "El decimal de las decenas" debe ser "la cifra de las decenas".</li>
+<li><strong>¿Qué aprendimos?</strong> El distractor "es igual a −\(L\)" no corresponde a ningún error esperable.</li>
+<li><strong>Redacción y notación.</strong> "observe" y "Determine" junto a "observa" y "determina"; "\(f(x\)" sin cerrar; en el guion, el número de clase dice 2.</li>
+<li>Se verificaron y están correctas las claves del Recordemos; los límites laterales para \(b = 0.5\) (3.5 y 6.19) y \(b = -2.5\) (8 y 10.66); \(b = -0.5\), que junta los tramos en \((2, 7)\); las preguntas de \(h\) con el gráfico de la imagen; la Práctica (5 y 5 en −4; 1 y 0 en 0); y las seis afirmaciones del Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>r2vkwq6u</code> (parámetro \(b\); tramo izquierdo \((x - b)^2 - bx - b - 0.75\) y derecho \(2^{x/4 - b} + 5\), con el corte en \(x = 2.5 + b\)); <code>tc7tfqtd</code> (la función \(h\)); <code>mvtaattu</code> (la función \(w\) del Ticket). Se reutilizan los tres. <code>tc7tfqtd</code> hay que corregirlo para que \(h\) no esté definida en −1 ni en 1, o cambiar la imagen y la clave. En <code>r2vkwq6u</code> conviene que el deslizador no llegue a −1.6, o cambiar las fórmulas para que el segundo valor sea exacto.</li>
+<li><strong>Imágenes:</strong> los dos gráficos del Recordemos, las dos ilustraciones de los límites laterales para \(b = 0.5\), el gráfico de \(h\) y la fórmula de \(g\). Se reutilizan redibujadas en la paleta MatCon.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; el recurso del parámetro \(b\) con las preguntas para \(b = 0.5\), \(b = -2.5\) y \(b = -0.5\); la Toma nota corregida, con la frase del Exploremos de la pregunta 8; las preguntas de GeoGebra con \(h\), corregidas; la Práctica con \(g\); el Ticket.</li>
+<li><strong>Sale:</strong> la pregunta 4 sobre los decimales que se fijan, que pasa a una pregunta con número elegido; \(b = -1.6\) y la pregunta 9; el distractor "es igual a −\(L\)".</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El ejemplo de un límite lateral que no existe.</strong> La L3 enuncia el caso y no tiene con qué mostrarlo. Hay dos salidas: dejarlo a la L4, que lo muestra con \(\frac{1}{x}\) en 0, y que la L4 retome el criterio; o cambiar el orden de la L3 y la L4.</li>
+<li><strong>Nivel de la lección.</strong> La ruta la marca de precisión. Si "precisión" se reserva para las lecciones con distancias (decisión 5), esta es de noción e intuición con un criterio.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,337 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A4 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A4 L3 · Teorema del Valor Intermedio de Bolzano</h1>
+<p class="lead">Lección 3 de la Actividad 4 de la Unidad 2 del curso implementado, base de U2T4L3 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-teorema-del-valor-intermedio-de-bolzano"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T4L3"><i></i>Propuesta nueva · U2T4L3</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A4_Lección3_Continuidad_TVI</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Reconocer que la continuidad permite asegurar la existencia de ceros de una función dadas ciertas condiciones.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Asegurar que una ecuación \(f(x) = 0\) tiene solución en un intervalo \([a, b]\), comprobando que \(f\) es continua en el intervalo y que \(f(a)\) y \(f(b)\) tienen distinto signo; explicar con contraejemplos por qué hacen falta las dos condiciones y por qué el teorema no dice nada cuando no se cumplen; y aproximar la solución achicando el intervalo.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de aplicación. La clase usa la continuidad de la L2 para asegurar que una ecuación tiene solución sin resolverla.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe que las soluciones de \(f(x) = 0\) son los ceros de \(f\), y que en un gráfico son los puntos donde la curva corta al eje \(x\).</p>
+<p>Enuncia y aplica el teorema de Bolzano:</p>
+<blockquote>
+<p>Si \(f\) es continua en \([a, b]\), y \(f(a)\) y \(f(b)\) tienen distinto signo, hay al menos un número \(c\) en \(]a, b[\) tal que \(f(c) = 0\).</p>
+</blockquote>
+<p>Sabe qué dice y qué no dice el teorema:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Ejemplo</th>
+<th>Qué muestra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cambia de signo y no es continua en el intervalo</td>
+<td>\(\frac{1}{x}\) en \([-2, 2]\): vale \(-\frac{1}{2}\) y \(\frac{1}{2}\) en los extremos y no tiene ceros</td>
+<td>Hace falta la continuidad: 0 está en el intervalo y no en el dominio</td>
+</tr>
+<tr>
+<td>Es continua y no cambia de signo</td>
+<td>\(x^2 - 1\) en \([-2, 2]\): vale 3 en los dos extremos y tiene ceros en −1 y 1</td>
+<td>El teorema no dice que no haya ceros</td>
+</tr>
+<tr>
+<td>Cumple las dos condiciones</td>
+<td>\(14\,000V^3 - 166\,216V^2 + 109V - 1\) en \([11, 12]\)</td>
+<td>Asegura al menos un cero, no cuántos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aproxima un cero achicando el intervalo: evalúa en un número intermedio y se queda con la parte donde la función cambia de signo, hasta el ancho que pida la pregunta. Así encuentra que el volumen del globo está entre 11.87 y 11.88 litros.</p>
+<p>Aplica el teorema a la diferencia de dos funciones para asegurar que dos cantidades se igualan, como en el montañista.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Usar el teorema sobre la diferencia de dos modelos para saber cuándo se igualan dos cantidades, y ajustar un parámetro de una tarifa: U2T4L4 de la ruta nueva (práctica nueva).</li>
+<li>Saber cuántos ceros tiene una función, o encontrarlos exactamente: queda fuera; la derivada de la Unidad 3 ayuda a contarlos.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se recupera de la L2 la continuidad en un intervalo, con los dos gráficos actuales del Recordemos y sus preguntas corregidas, y se pregunta qué funciones conocidas son continuas en todo \(\mathbb{R}\).</li>
+<li><strong>Contexto.</strong> El globo de helio, en texto y sin video (decisión 5). El globo tiene 0.4 moles de helio a una altura donde la temperatura es 253 K y la presión 0.7 atm. La ley de los gases ideales da \(V = \frac{nRT}{P} \approx 11.86\) litros. Un modelo más preciso, la ecuación de Van der Waals, considera el tamaño de las partículas y la atracción entre ellas, y lleva a la ecuación cúbica \(14\,000V^3 - 166\,216V^2 + 109V - 1 = 0\). Las fórmulas de Cardano para la cúbica existen y son largas, como muestra el meme. ¿Tiene solución esta ecuación, y cuánto vale? Se nombran los ceros: las soluciones de \(f(V) = 0\).</li>
+<li><strong>Construcción, el cambio de signo.</strong> El estudiante evalúa \(f(V) = 14\,000V^3 - 166\,216V^2 + 109V - 1\) en 11 y en 12: es negativa en 11 y positiva en 12. Con GeoGebra ve que el gráfico corta al eje entre los dos. Una pregunta abre la idea: si una función es negativa en un número y positiva en otro, ¿tiene que valer 0 entre ellos?</li>
+<li><strong>Construcción, obstáculo.</strong> El diálogo de Camilo y Emma, que está en <code>Reciclaje A4</code>. Camilo calcula \(g(-2) = -\frac{1}{2}\) y \(g(2) = \frac{1}{2}\) para \(g(x) = \frac{1}{x}\) y concluye que hay un cero en \(]-2, 2[\); Emma grafica y no lo encuentra. ¿Qué falta? \(\frac{1}{x}\) no es continua en \([-2, 2]\), porque 0 está en el intervalo y no en su dominio.</li>
+<li><strong>Construcción, el teorema.</strong> Una cápsula con el enunciado, las dos condiciones y la imagen de una curva continua que pasa de un lado al otro del eje. La recíproca no vale: \(x^2 - 1\) en \([-2, 2]\) no cambia de signo y tiene ceros. Las dos imágenes de la Toma nota actual muestran lo mismo con gráficos: una función continua sin cambio de signo y con ceros, y una función con un salto, cambio de signo y un cero.</li>
+<li><strong>Construcción, aproximar.</strong> Con el recurso que evalúa \(f\), el estudiante achica el intervalo: \([11, 12]\), \([11.5, 12]\), \([11.75, 12]\), \([11.75, 11.875]\), y así, hasta un intervalo de ancho menor que 0.01, \([11.87, 11.88]\). El volumen es 11.87 litros, aproximado por defecto. Se compara con los 11.86 litros del modelo ideal: los dos modelos casi coinciden para el helio.</li>
+<li><strong>Construcción, el montañista.</strong> Un montañista sube un cerro un día entre las 9 y las 18 horas y baja al día siguiente desde las 9 horas. ¿Estuvo en el mismo lugar del sendero a la misma hora los dos días? Se mide la distancia recorrida por el sendero desde el campamento, \(s\) en la subida y \(b\) en la bajada. La diferencia \(s(t) - b(t)\) es continua, negativa a las 9 y positiva cuando termina la bajada (o a las 18, si la bajada termina después). El teorema asegura una hora en que \(s(t) = b(t)\).</li>
+<li><strong>Sistematización.</strong> Diapositivas con los ceros, el teorema, la tabla de lo que dice y no dice, y el procedimiento para achicar el intervalo.</li>
+<li><strong>Práctica.</strong> \(x \cdot 2^x = 7\), que no se puede despejar: \(f(x) = x \cdot 2^x - 7\) vale −5 en 1 y 1 en 2; el cero está en \(]1.8, 1.9[\) y después en \(]1.88, 1.89[\). La cúbica \(8x^3 - 6x - 1 = 0\), cuya solución positiva es \(\cos 20°\): tres ceros, en \(]-1, -\frac{1}{2}[\), \(]-\frac{1}{2}, 0[\) y \(]\frac{1}{2}, 1[\); se descartan los negativos porque \(\cos 20°\) es positivo, y se achica hasta \(]0.93, 0.94[\). La deducción de la cúbica desde el ángulo triple queda como cápsula opcional.</li>
+<li><strong>Ticket.</strong> La cúbica \(8x^3 + 4x^2 - 4x - 1 = 0\), cuya solución positiva es \(\cos\frac{360°}{7}\): el intervalo \(]\frac{1}{2}, 1[\) y después \(]0.62, 0.63[\). Más una función con un salto que cambia de signo en los extremos, donde el estudiante decide si el teorema se aplica.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase tiene las piezas: un contexto que necesita el teorema, el teorema con su contraejemplo, la aproximación por intervalos, dos prácticas y el montañista. Fallan dos claves del Recordemos, que contradicen la definición de la L2; el montañista, que mide la altura y concluye algo falso; y el criterio de las aproximaciones con dos decimales.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Continuidad en un número y en un intervalo cerrado, con dos gráficos</td>
+<td>4</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación</td>
+<td>Ceros de una función; la fórmula de Cardano y un meme; video de los gases ideales y de Van der Waals; la cúbica del globo</td>
+<td>—</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Analizando la situación</td>
+<td>Graficar la cúbica y subir una foto; cuántas raíces; en qué intervalo; signos en los extremos; qué propiedad hace falta; el volumen</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>El teorema, un contraejemplo sin continuidad y dos ejemplos con ceros sin las condiciones</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>\(x \cdot 2^x = 7\): despejar, tantear, intervalo de un decimal, dos decimales</td>
+<td>4</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>\(\cos 20°\) con \(8x^3 - 6x - 1 = 0\); cápsula opcional del ángulo triple</td>
+<td>9</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>El montañista: gráficos de subida y bajada, la función diferencia, los signos, el argumento</td>
+<td>11</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>\(\cos\frac{360°}{7}\): dos intervalos</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El obstáculo llega tarde y solo como imagen.</strong> La pregunta 5 de 3.3 pide "qué propiedad" hace falta, y la respuesta trae el contraejemplo ya dibujado. Nadie aplica el cambio de signo a una función que no es continua. El diálogo de Camilo y Emma, que estaba escrito en <code>Reciclaje A4</code> con \(\frac{1}{x}\) en \([-2, 2]\), hace ese trabajo.</li>
+<li><strong>Achicar el intervalo no se enseña.</strong> En el globo, los intervalos vienen en las alternativas; en \(x \cdot 2^x = 7\) se tantea por décimas y centésimas; en \(\cos 20°\), también. El estudiante nunca elige el número intermedio ni decide con qué mitad quedarse. La ruta pide partir el intervalo por la mitad.</li>
+<li><strong>El contexto es largo para lo que aporta.</strong> El video deduce la ecuación de Van der Waals desde el modelo de partículas. La clase solo necesita la cúbica y saber que viene de un modelo más preciso que \(PV = nRT\) (decisión 2 del plan).</li>
+<li><strong>El montañista concluye algo falso.</strong> Mide la altura, y el gráfico de ejemplo tiene tramos planos que la retroalimentación atribuye a "trayectos planos o que da una vuelta a la montaña". En un tramo plano, estar a la misma altura a la misma hora no es estar en el mismo lugar. Hay que medir la distancia recorrida por el sendero.</li>
+<li><strong>El montañista es largo.</strong> Ocupa 11 preguntas de un solo argumento, con dos casos (\(T \le 18\) y \(T &gt; 18\)) y una tabla resumen. Basta un caso con su argumento y una pregunta por el otro.</li>
+<li><strong>La pregunta del meme queda abierta.</strong> Invita a buscar por qué no hay fórmula para la quíntica y nada la cierra.</li>
+<li><strong>Léxico.</strong> "Teorema del Valor Intermedio de Bolzano" nombra con el teorema general (la función toma todos los valores entre \(f(a)\) y \(f(b)\)) lo que es el caso del cero. La ruta dice "teorema de Bolzano".</li>
+<li><strong>Trabajo manuscrito.</strong> Graficar la cúbica y subir una foto; graficar \(h(x)\) y subir una foto (decisión 17).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Dos claves del Recordemos contradicen la L2.</strong> En la pregunta 2, "\(f(x)\) no es continua en \(x = 0\) porque no está definida en ese valor" tiene clave Verdadero. En la pregunta 3, \(x = 4\) es clave entre los números donde \(f\) es discontinua, y en 4 la función tiene una asíntota vertical y no está definida. La L2 dice que la continuidad se pregunta solo en números del dominio: la primera es Falsa y la segunda no es clave.</li>
+<li><strong>El montañista: dominios.</strong> La retroalimentación de la pregunta 3 dice que las bajadas están definidas en \([0, 19]\), \([0, 18]\) y \([0, 15]\); empiezan a las 9 horas, así que son \([9, 19]\), \([9, 18]\) y \([9, 15]\). Además lista las horas de llegada en el orden 15, 18 y 19, y los gráficos \(f\), \(g\) y \(h\) llegan a las 19, a las 18 y a las 15.</li>
+<li><strong>El montañista: el caso \(T &gt; 18\).</strong> Supone \(d(18) &lt; 1000\). Si a las 18 sigue en la cima, \(f(18) = 0\) y la hora buscada es las 18; hay que mencionarlo o pedir \(d(18) \le 1000\).</li>
+<li><strong>Aproximaciones con dos decimales.</strong> El volumen es 11.8719 litros y Moodle acepta 11.87 y 11.88; 11.88 no es ni el redondeo ni la aproximación por defecto. El cero de \(x \cdot 2^x - 7\) es 1.8894 y Moodle acepta solo 1.88, aunque el redondeo es 1.89. \(\cos 20° = 0.9397\) y la cápsula da 0.93 "con dos decimales correctos". Conviene pedir el intervalo de ancho 0.01 o decir "aproximación por defecto".</li>
+<li><strong>Física.</strong> El guion y Moodle dicen que \(b\) es "el volumen disponible de un mol de partículas". Es el volumen que ocupa un mol de partículas, el que deja de estar disponible. Las constantes \(a\), \(b\) y \(R\) no se dan; la cúbica es la ecuación multiplicada por 20 000 y redondeada, con \(a \approx 0.0341\) y \(b \approx 0.0237\).</li>
+<li><strong>¿Qué aprendimos?</strong> "La función \(f(x) = 0\) debe ser continua": es "la función \(f\)". "Permite encontrar soluciones aproximadas a cualquier tipo de ecuación \(f(x) = 0\)" exagera: solo a las que cumplen las condiciones en algún intervalo conocido.</li>
+<li><strong>Redacción y notación.</strong> El Recordemos escribe \((a, b)\) y \(]a, b[\) en la misma frase; "por que" por "porque"; "pueden haber más"; "esta está definida"; los textos alternativos "Snow", "Forest" y "Mountains" en las imágenes; decimales con coma en el texto y en la cápsula de Cardano; en Moodle, la pregunta 2 de 3.7 es un recuadro sin enunciado.</li>
+<li>Se verificaron y están correctas las demás claves: el Recordemos en \(x = 1\) y \(x = 2\) y los intervalos de la pregunta 4; una raíz real de la cúbica, en \(]11.87, 11.88[\), con \(f(11.87) &lt; 0 &lt; f(11.88)\); el valor exacto por Cardano, 11.8719; el modelo ideal, 11.863; \(f(1) = -5\), \(f(2) = 1\) y \(]1.8, 1.9[\); las tres raíces de \(8x^3 - 6x - 1\) (−0.766, −0.174 y 0.940) y sus intervalos; el montañista (\(f(9) = -1000\) y los signos en \(T\) y en 18); el Ticket (las raíces de \(8x^3 + 4x^2 - 4x - 1\) son −0.901, −0.223 y 0.623).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> el recurso para graficar la cúbica (3.3); <code>gsma6csq</code> (evaluar \(x \cdot 2^x - 7\)); <code>dduxqkna</code> (evaluar \(h(x) = 8x^3 - 6x - 1\)); <code>frqda6sz</code> (el montañista); <code>rjzahnja</code> (evaluar la cúbica del Ticket); un recurso de raíces en la cápsula de ceros. Se reutilizan; hace falta uno que evalúe \(f(V)\) para achicar el intervalo del globo.</li>
+<li><strong>Video de los gases.</strong> Contaba el modelo de gases ideales (partículas puntuales sin interacción, \(PV = nRT\)), el modelo de Van der Waals (partículas con tamaño y con atracción) y el desarrollo de la ecuación hasta la cúbica en \(V\). No se reutiliza (decisión 5): basta un párrafo y la cúbica.</li>
+<li><strong>Animaciones sin audio:</strong> las partículas en un recipiente y la niña que suelta el globo. No las afecta la decisión 5, pero el Contexto remodelado no las necesita; la imagen del globo sirve.</li>
+<li><strong>Imágenes:</strong> las fórmulas de Cardano y el meme; los gráficos del Recordemos, corregidos; el contraejemplo con salto y los dos ejemplos de la Toma nota; el triángulo para \(\cos 20°\); los gráficos de subida y bajada del montañista, con la distancia por el sendero en el eje vertical. Se reutilizan, redibujados en la paleta MatCon.</li>
+<li><strong>Personajes:</strong> Camilo y Emma, del diálogo de <code>Reciclaje A4</code> (los personajes se deciden en la producción).</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el globo y su cúbica; el contraejemplo con salto y los dos ejemplos de la Toma nota; \(x \cdot 2^x = 7\); \(\cos 20°\), con la cápsula opcional; el montañista, acortado y con la distancia por el sendero; el Ticket, con una pregunta más; el diálogo de Camilo y Emma.</li>
+<li><strong>Sale:</strong> el video y la deducción de la ecuación de Van der Waals; la pregunta sobre la quíntica; las fotos de los gráficos; las dos claves del Recordemos sobre números fuera del dominio; la tabla resumen del montañista y su segundo caso como desarrollo completo.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Partir por la mitad o por décimas.</strong> La ruta pide partir el intervalo por la mitad. La versión implementada achica por décimas y centésimas, que con calculadora es más natural y da directamente los decimales. Los dos son el mismo argumento.</li>
+<li><strong>Dónde va el montañista.</strong> La ruta lo pone al final de la Construcción. Como aplica el teorema a la diferencia de dos funciones, que es lo que trabaja U2T4L4, podría pasar a esa práctica y dejar a esta clase más corta.</li>
+<li><strong>Si se conserva \(\cos 20°\).</strong> Usa trigonometría, que el curso casi no trabaja (decisión 8). La Práctica funciona sin la cápsula del ángulo triple, sabiendo solo que \(\cos 20°\) es positivo.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

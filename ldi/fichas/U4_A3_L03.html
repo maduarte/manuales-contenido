@@ -1,0 +1,294 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U4 A3 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U4 A3 L3 · Aplicaciones de la integral</h1>
+<p class="lead">Lección 3 de la Actividad 3 de la Unidad 4 del curso implementado, base de U4T3L3 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-aplicaciones-de-la-integral"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U4.html#U4T3L3"><i></i>Propuesta nueva · U4T3L3</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U4_A3_Clase 3_ProblemasConIntegrales</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Utilizar integrales para calcular el volumen de cuerpos geométricos. Es el objetivo de la L2, repetido.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Resolver problemas de costo, distancia y volumen con integrales, encontrando la constante de una antiderivada con un dato conocido y ajustando una función a datos cuando hace falta, y comparar las estimaciones de dos modelos del mismo problema.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de aplicación. Es la lección U4T3L3 de la ruta nueva, la Práctica del Tema 3: tres problemas en contexto que usan el cambio neto (L1) y el volumen (L2). No introduce contenido nuevo.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante resuelve tres problemas y explica qué supuso en cada uno:</p>
+<ul>
+<li><strong>Costo (expresión y un dato).</strong> Con el costo marginal \(CM(x) = 3x^2 - 60x + 400\) y el costo de producir 2 mil unidades, encuentra el costo de producir 5 mil por dos vías: con la constante de la antiderivada, \(C(x) = x^3 - 30x^2 + 400x + K\) con \(C(2) = 900\), que da \(K = 212\) y \(C(5) = 1587\); o con el cambio neto, \(C(5) = C(2) + \int_2^5 CM(x)\,dx = 900 + 687\). Ya no toma \(\int_0^2 CM(x)\,dx\) como el costo de producir 2 mil unidades: esa integral es 688 y no incluye el costo fijo, \(C(0) = 212\).</li>
+<li><strong>Distancia de un cohete (tabla).</strong> Estima la distancia recorrida en 125 segundos con 8 mediciones de la velocidad, de dos formas: uniendo los puntos con segmentos (66 442 m) y con un polinomio de grado 3 ajustado en GeoGebra (unos 62 491 m). Explica de dónde sale la diferencia: casi toda está entre los segundos 63 y 125, el único tramo largo sin mediciones (52 855 m frente a 49 071 m). Ahí la velocidad crece cada vez más rápido, así que el segmento queda sobre la curva y la poligonal sobrestima.</li>
+<li><strong>Volumen de un bernegal (imagen).</strong> Marca puntos sobre el borde de la foto de una vasija, ajusta un polinomio a los radios y calcula el volumen de revolución, \(\pi \int_0^{0.3} \left(f(x)\right)^2 dx\), unos 0.022 m³ (22 litros). Sabe que otro ajuste da otro valor cercano, y que la respuesta es una estimación.</li>
+</ul>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>El agua que gira en un recipiente (paraboloide y conservación del volumen): L4 del Tema 3, la ejercitación, como problema guiado.</li>
+<li>El volumen de la esfera: L4 del Tema 3.</li>
+<li>Acotar una estimación con sumas inferiores y superiores: L4 del Tema 1.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Dos recuerdos de la L1 y la L2: la unidad de la integral de una corriente eléctrica, medida en amperes (coulomb por segundo), es el coulomb; y la integral del volumen del sólido que genera \(2x + 1\) entre 0 y 10, \(\pi \int_0^{10} (2x + 1)^2 dx\). Si la Práctica de la L2 ya trae ese sólido, aquí se cambia por otro.</li>
+<li><strong>Contexto 1, el costo.</strong> Una cápsula recuerda el costo marginal como la derivada del costo (Unidad 3). Una fábrica conoce el costo marginal de su producto y el costo de producir 2 mil unidades: 900 mil dólares. Pregunta: ¿cuánto cuesta producir 5 mil? Las unidades van declaradas: \(x\) en miles de unidades, \(CM(x)\) en dólares por unidad y el costo en miles de dólares (ver Errores).</li>
+<li><strong>Práctica, el costo.</strong> El estudiante elige qué dice el dato (\(C(2) = 900\)). <strong>Obstáculo:</strong> el arrastre de significados y una pregunta llevan a escribir \(\int_0^2 CM(x)\,dx = 900\). Al calcularla da 688. Un diálogo resuelve la diferencia: la integral es el cambio del costo entre 0 y 2 mil unidades, y los 212 que faltan son el costo fijo, lo que cuesta no producir nada. Después, la familia de antiderivadas, \(K = 212\) y \(C(5) = 1587\), y la segunda vía con \(\int_2^5 CM(x)\,dx = 687\).</li>
+<li><strong>Contexto 2, el cohete.</strong> La tabla de 8 mediciones de la velocidad de un cohete de prueba en sus primeros 125 segundos, con el nombre de cada etapa. Pregunta: ¿qué distancia recorre?</li>
+<li><strong>Práctica, el cohete.</strong> La distancia es el área bajo la velocidad, porque la velocidad no cambia de signo. Primera estimación: la poligonal, con 6 trapecios y un triángulo (66 442 m). Segunda: el ajuste <code>AjustePolinómico</code> de grado 3 y <code>Integral(f, 0, 125)</code> en GeoGebra (62 491 m). Una pregunta pide comparar las dos estimaciones en el tramo de 63 a 125 segundos y decidir cuál sobrestima. El polinomio da \(-7.4\) m/s en \(t = 0\), y una pregunta lo hace notar: un modelo se ajusta bien en unas partes y mal en otras.</li>
+<li><strong>Contexto 3, el bernegal.</strong> La foto de un bernegal de 30 cm de alto. Pregunta: ¿cuánta agua le cabe? Se supone que la vasija es un sólido de revolución y que \(f(x)\) es su radio a la altura \(x\).</li>
+<li><strong>Práctica, el bernegal.</strong> El estudiante arma la expresión del volumen con tarjetas (\(\pi\), \(f(x)^2\), los bordes 0 y \(h\)), marca al menos 8 puntos en el borde de la foto en GeoGebra, ajusta un polinomio, prueba dos grados y calcula <code>pi Integral(f^2, 0, 0.3)</code>. Responde con un valor entre 0.015 y 0.025 m³ y lo compara con el de otro grado.</li>
+<li><strong>Sistematización.</strong> Diapositivas con las tres estrategias: un dato conocido fija la constante de la antiderivada; con mediciones, poligonal o función ajustada; dos modelos del mismo problema dan estimaciones distintas, y la diferencia dice cuánto depende la respuesta del modelo.</li>
+<li><strong>Ticket.</strong> El suero después de una operación, con el caudal \(f(t)\) en mililitros por hora: la cantidad total en 17 horas (44.8 mL), la ecuación del instante en que se ha administrado la mitad y ese instante (6.0 horas).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase tiene tres buenos problemas y un cuarto, el agua que gira, que es una demostración larga en grupo y no cabe. El problema del costo tiene la clave central mal, y por eso la pregunta que debía instalar el obstáculo enseña el error. El cohete calcula las dos estimaciones pero no las compara: las preguntas solo piden copiar los números. El Ticket tiene una clave mal redondeada y una pregunta con dos respuestas correctas.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Unidad de la integral de la corriente; volumen del sólido de \(2x + 1\)</td>
+<td>2</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Abordando un problema (1)</td>
+<td>Costo marginal: arrastre de significados, el dato, la antiderivada, \(K\), \(C(5)\)</td>
+<td>5</td>
+<td>Contexto y Práctica</td>
+</tr>
+<tr>
+<td>Abordando un problema (2)</td>
+<td>Cohete: estrategia, poligonal, ajuste de grado 3, dos subidas, cuatro valores</td>
+<td>6</td>
+<td>Contexto y Práctica</td>
+</tr>
+<tr>
+<td>Abordando un problema (3)</td>
+<td>Bernegal: tarjetas, GeoGebra, subida, volumen</td>
+<td>3</td>
+<td>Contexto y Práctica</td>
+</tr>
+<tr>
+<td>Abordando un problema (4)</td>
+<td>Agua que gira: dos demostraciones en grupo</td>
+<td>2</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Cambio neto, poligonal y función de ajuste</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Suero: dosis total, ecuación, instante</td>
+<td>3</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El cohete no compara los modelos.</strong> La pregunta 6 pide copiar las cuatro distancias y ninguna pregunta pide explicar la diferencia, que es la idea 2 de la ruta y la habilidad de evaluar un modelo del OA 5.</li>
+<li><strong>El agua que gira no cabe</strong>: dos demostraciones simbólicas en grupo, con un eje de giro que cambia de \(y\) a \(x\) y una función que se entrega ya invertida. La ruta la pasa a la ejercitación.</li>
+<li><strong>El cohete supone un movimiento rectilíneo</strong>, y la tabla nombra una "maniobra de giro". La integral de la rapidez es la distancia recorrida aunque la trayectoria se curve; basta decir que la velocidad nunca es negativa.</li>
+<li><strong>El bernegal no dice qué es una buena aproximación.</strong> Pide probar grados "hasta que te parezca apropiada" y acepta cualquier valor entre 0.015 y 0.025 m³. Comparar dos grados da sentido a ese margen.</li>
+<li><strong>Léxico.</strong> "Separación del carenado (extremo superior del cohete)": la ruta reserva "extremo" para máximos y mínimos, y aquí es la punta. Dos filas seguidas se llaman "Estabilización del cohete". "\(V(x) = \pi \int_0^h f(x)^2 dx\)": el volumen no es función de \(x\). "Donde \(h\) es la altura mínima", en el agua que gira, nombra \(h_{\text{min}}\).</li>
+<li><strong>Cinco subidas de archivos</strong> (cohete, bernegal, dos demostraciones del agua) dependen de la decisión 17.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Costo, clave de la pregunta 2.</strong> La clave es \(\int_0^2 CM(x)\,dx = 900\). Esa integral vale 688. Lo que dice el dato es \(C(2) = 900\), que no está entre las alternativas. La clave contradice la pregunta 4, cuya clave \(K = 212\) solo sale de \(C(2) = 900\).</li>
+<li><strong>Costo, unidades.</strong> \(x\) está en miles de unidades y \(CM(x)\) en dólares por unidad, así que \(\int CM(x)\,dx\) queda en miles de dólares. Además, con un costo marginal de unos 292 dólares por unidad en \(x = 2\), producir 2 mil unidades no puede costar 900 dólares. Con el costo en miles de dólares, todas las cifras calzan: 900 mil dólares por 2 mil unidades, 212 mil de costo fijo y 1587 mil por 5 mil unidades.</li>
+<li><strong>Cohete, clave del hueco 1 de la pregunta 6.</strong> El guion y Moodle aceptan 66 422 m; el Exploremos y la suma de los trapecios dan 66 442 m.</li>
+<li><strong>Ticket, pregunta 3.</strong> La clave es 6.1 horas; la mitad de la dosis se completa a las 6.03 horas, que con un decimal es 6.0.</li>
+<li><strong>Ticket, pregunta 2.</strong> La alternativa (c), \(\int_x^{17} f(t)\,dt - 22.4 = 0\), también es correcta: si lo que falta por administrar es la mitad, lo administrado también lo es.</li>
+<li><strong>Ticket, unidades.</strong> Una solución fisiológica se mide en mililitros, no en miligramos. La dosis total es \(\frac{34\,391}{768} \approx 44.8\).</li>
+<li><strong>Recordemos.</strong> La imagen dice "Coulumb"; es "coulomb". La integral pide \(\int_a^b\) y el gráfico no marca \(a\) ni \(b\).</li>
+<li><strong>Redacción y notación.</strong> El guion no tiene nombre de lección; "lo que hay al interior de los corchetes" (son llaves); "Al sumar las 7 áreas de obtiene"; decimales con coma (0,3; 22,4); la pista del Ticket enlaza una imagen de otro curso (<code>static.cmm.uchile.cl/etapa4/FPN/04/T4A1_02.png</code>).</li>
+<li>Se verificaron y están correctas: la unidad del Recordemos (coulomb), el cuadrado \((2x + 1)^2 = 4x^2 + 4x + 1\), la antiderivada, \(K = 212\), \(C(5) = 1587\), los 7 trapecios del cohete, el ajuste de grado 3 (62 491 m en total y 49 071 m de 63 a 125), el volumen de aire \(\frac{\pi \omega^2 r^4}{4g}\) y las alturas \(H \pm \frac{\omega^2 r^2}{4g}\) del agua que gira, y la dosis total.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el gráfico de la corriente, corregido; el sólido de \(2x + 1\); el gráfico de las velocidades del cohete, la poligonal y los trapecios; la foto del bernegal y el esquema del radio a la altura \(x\); la figura del trapecio. Se reutilizan, redibujados en la paleta MatCon.</li>
+<li><strong>GeoGebra:</strong> <code>qdxzz5ms</code> (puntos del cohete), <code>hjbvz77k</code> (foto del bernegal para marcar puntos), <code>v6m6ectc</code> (un ajuste del bernegal, para el Exploremos), <code>nudmzsrn</code> (el suero).</li>
+<li><strong>Videos.</strong> El guion pedía dos videos con la resolución de las demostraciones del agua que gira. No se reutilizan (decisión 5 del plan); su contenido ya está escrito en los Exploremos, que pasan a la ejercitación con el problema.</li>
+<li>No hay personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; el costo, con la clave y las unidades corregidas; el cohete, con una pregunta de comparación; el bernegal, con dos grados de ajuste; el Ticket, con sus claves corregidas y en mililitros.</li>
+<li><strong>Sale:</strong> el agua que gira, a la ejercitación; la pregunta abierta de estrategia del cohete, que la L1 y la L4 del Tema 1 ya trabajan; "extremo superior del cohete" y la notación \(V(x)\).</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Unidades del costo.</strong> La lectura propone dejar el costo en miles de dólares, con lo que no cambia ningún número. La alternativa es reescalar el costo marginal.</li>
+<li><strong>Qué se sube a la plataforma.</strong> El cohete y el bernegal piden subir archivos de GeoGebra. Depende de la decisión 17; sin subidas, las dos situaciones se cierran con huecos numéricos con tolerancia.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

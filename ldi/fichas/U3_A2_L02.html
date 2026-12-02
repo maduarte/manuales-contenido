@@ -1,0 +1,317 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A2 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A2 L2 · Propiedades de derivadas</h1>
+<p class="lead">Lección 2 de la Actividad 2 de la Unidad 3 del curso implementado, base de U3T2L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-propiedades-de-derivadas"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T2L2"><i></i>Propuesta nueva · U3T2L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A2_Lección2_Propiedades de derivadas</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Identificar propiedades básicas de derivación de funciones.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Derivar sumas, restas, múltiplos, productos y cocientes de funciones con sus reglas, argumentadas sin demostración formal, elegir entre desarrollar una expresión y aplicar una regla, y encontrar dónde la derivada de un polinomio vale 0.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo. La clase agrega a la tabla de la L1 las reglas para combinar funciones, y con ellas responde una pregunta de máximo. Corresponde a U3T2L2 de la ruta nueva.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li>Deriva cualquier polinomio con las reglas de la suma, la resta y el múltiplo por una constante, y explica la de la suma: la razón media de una suma es la suma de las razones medias, y el límite de una suma es la suma de los límites.</li>
+<li>Ya no deriva un producto multiplicando las derivadas. Lo refuta con \(x \cdot x\): multiplicar las derivadas da \(1 \cdot 1 = 1\), y la derivada de \(x^2\) es \(2x\).</li>
+<li>Aplica la regla del producto, \((fg)' = f'g + fg'\), y la explica con un rectángulo de lados \(f\) y \(g\): cuando los dos crecen, el área aumenta en dos franjas, \(g \cdot \Delta f\) y \(f \cdot \Delta g\), más una esquina \(\Delta f \cdot \Delta g\) que, dividida por \(\Delta x\), tiende a 0.</li>
+<li>Sabe que con la regla del producto la conjetura de la L1, \((x^n)' = n x^{n-1}\), queda justificada para todo \(n\) natural, paso a paso desde \(x^2\).</li>
+<li>Aplica la regla del cociente, \(\left(\frac{f}{g}\right)' = \frac{f'g - fg'}{g^2}\) donde \(g \neq 0\), y la comprueba con \(\frac{x^3}{x} = x^2\) para \(x \neq 0\).</li>
+<li>Decide si conviene desarrollar la expresión antes de derivar o aplicar una regla.</li>
+<li>Encuentra dónde vale 0 la derivada de un polinomio y, con su signo, dónde la función pasa de crecer a decrecer (L3 del Tema 1).</li>
+</ul>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<p>Lecciones de la ruta nueva:</p>
+<ul>
+<li>Derivar composiciones: U3T2L3.</li>
+<li>El criterio para clasificar extremos y los extremos en un intervalo cerrado: Tema 3 (A3 L1 y L2).</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Las tres preguntas del Recordemos actual (la derivada de \(x^2\), la tabla de derivadas básicas y la de \(\sqrt{x}\)), más una de la L3 del Tema 1: si \(f' &gt; 0\) antes de un punto y \(f' &lt; 0\) después, la función pasa de crecer a decrecer, y ahí su derivada vale 0.</li>
+<li><strong>Contexto.</strong> La caja de base cuadrada de lado \(x\) y altura \(2 - x\), con la condición que lo explica y sus unidades declaradas, por ejemplo que el lado de la base y la altura suman 2 m. ¿Para qué \(x\) el volumen \(V(x) = (2 - x)x^2\) es máximo? Desarrollado, \(V(x) = 2x^2 - x^3\) es una resta, y la tabla de la L1 no dice cómo derivarla.</li>
+<li><strong>Construcción, la suma.</strong> Con \(x^2 + x^3\), la razón media de la suma se separa en la suma de las razones medias de \(x^2\) y de \(x^3\), y el límite da \(2x + 3x^2\). El argumento se repite con \(f\) y \(g\) en general, como texto que el estudiante completa. Después el múltiplo por una constante, \((kf)' = kf'\), y recién entonces la resta, como suma con \(-g\).</li>
+<li><strong>Construcción, la caja.</strong> \(V'(x) = 4x - 3x^2 = x(4 - 3x)\). En el intervalo \(0 &lt; x &lt; 2\), \(V'\) es positiva antes de \(\frac{4}{3}\) y negativa después: el volumen crece hasta \(x = \frac{4}{3}\), donde vale \(\frac{32}{27}\), y después decrece.</li>
+<li><strong>Construcción, obstáculo.</strong> Las dos amigas del guion creen que la derivada de un producto es el producto de las derivadas. Primero con \(x \cdot x\): daría 1 y es \(2x\). Después con la caja, \(V = (2 - x) \cdot x^2\): el producto de las derivadas es \((-1)(2x) = -2x\), y \(V'(x) = 4x - 3x^2\).</li>
+<li><strong>Construcción, regla del producto.</strong> Una cápsula con el rectángulo de lados \(f\) y \(g\), que usa las cinco imágenes del video. Se comprueba con la caja: \(-1 \cdot x^2 + (2 - x) \cdot 2x = 4x - 3x^2\).</li>
+<li><strong>Construcción, las potencias.</strong> Con la regla del producto, \(x^4 = x \cdot x^3\) da \(4x^3\) y \(x^5 = x \cdot x^4\) da \(5x^4\). La tabla de flechas del curso implementado muestra que cada potencia se obtiene de la anterior: la conjetura de la L1 queda justificada para \(n\) natural.</li>
+<li><strong>Construcción, regla del cociente.</strong> Se presenta y se comprueba con \(\frac{x^3}{x}\), que vale \(x^2\) para \(x \neq 0\): \(\frac{3x^2 \cdot x - x^3 \cdot 1}{x^2} = 2x\).</li>
+<li><strong>Construcción, desarrollar o aplicar la regla.</strong> \((x^2 - 3x)(\sqrt{x} + 1)\) se puede desarrollar en \(x^{5/2} + x^2 - 3x^{3/2} - 3x\) o derivar con el producto, y las dos vías coinciden. \(\frac{4x}{x + 4}\) no se puede desarrollar y pide el cociente.</li>
+<li><strong>Sistematización.</strong> Diapositivas con las cinco reglas, el rectángulo y la justificación de las potencias naturales.</li>
+<li><strong>Práctica.</strong> La derivada de \((x^2 - 3x)(\sqrt{x} + 1)\) y de \(\frac{4x}{x + 4}\) en pasos; la de \(p(x) = (1 - x^4)(x^2 - x + 1)\) con respuesta que se corrige sola; la de \(6x^2(x^3 + 5) + \frac{x^4}{2x + 1}\), con dos distractores más.</li>
+<li><strong>Ticket.</strong> Las tres preguntas actuales: un polinomio, un producto y un cociente.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase tiene todas las ideas de la ruta, pero en diez componentes y unas 38 preguntas, más un video: no cabe en una clase. Gasta nueve preguntas en la regla de la suma, deduce dos veces la del producto (con la definición sobre la caja y con el rectángulo) y deduce la del cociente de una forma que supone lo que quiere probar. La pregunta de máximo se apoya en una lección que el estudiante todavía no ha visto.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Derivada de \(x^2\); arrastre de la tabla de derivadas básicas; derivada de \(\sqrt{x}\)</td>
+<td>3</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.2)</td>
+<td>Suma con \(x^2 + x^3\) por la definición, en seis pasos; probar la regla general y subir el desarrollo; resta; múltiplo, con subida</td>
+<td>9</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (2.3)</td>
+<td>La caja: \(V = 2x^2 - x^3\), condición \(V' = 0\), \(V'\), \(x_0 = \frac{4}{3}\), signo de \(V'\)</td>
+<td>4</td>
+<td>Contexto y Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.4)</td>
+<td>Las dos amigas y el producto de las derivadas; la regla del producto con la definición sobre la caja; el video del rectángulo, como texto</td>
+<td>5</td>
+<td>Construcción y cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (2.5)</td>
+<td>\(x^4\) como \(x^2 \cdot x^2\), con subida; \(x^5\); \(x^n\) con \(x \cdot x^{n-1}\); tabla de flechas</td>
+<td>3</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.6)</td>
+<td>El cociente deducido del producto</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Practica lo aprendido (2.7)</td>
+<td>Un producto y un cociente en pasos; desarrollar o aplicar la regla; \(p(x)\) con subida</td>
+<td>7</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.8)</td>
+<td>Una derivada que combina las reglas</td>
+<td>1</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Las reglas con huecos</td>
+<td>5 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Un polinomio, un producto y un cociente</td>
+<td>3</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La pregunta del máximo no tiene de dónde salir.</strong> La pregunta 2 de 2.3 dice "en la lección anterior vimos que si una función posee un máximo o mínimo local, la derivada debe cumplir cierta condición". Ninguna lección anterior lo trabaja: la condición llega en la Actividad 3 (Cimas y valles). En la ruta nueva la da la L3 del Tema 1, y la Activación tiene que recuperarla.</li>
+<li><strong>La caja no tiene historia.</strong> No se dice por qué la altura es \(2 - x\) ni en qué unidades se mide. El guion escribe \(x_0 = \frac{4}{3}\) cm y deja el volumen sin unidad; Moodle quita los centímetros. El dibujo muestra una caja más alta que ancha, y la óptima es más ancha que alta (base \(\frac{4}{3}\), altura \(\frac{2}{3}\)).</li>
+<li><strong>La suma ocupa nueve preguntas</strong> para una regla que el estudiante anticipa, y dos de ellas piden subir una demostración (decisiones 12 y 17).</li>
+<li><strong>La resta se argumenta antes que el múltiplo.</strong> La pregunta 8 de 2.2 justifica la resta "reemplazando \(g\) por \(-g\)", lo que usa \((-g)' = -g'\), que es el múltiplo por \(-1\), y el múltiplo llega en la pregunta 9.</li>
+<li><strong>El producto se deduce dos veces.</strong> La deducción con la definición sobre la caja (preguntas 2 a 5 de 2.4) y la del rectángulo dicen lo mismo. La cápsula agrega que la demostración general usa \(\lim_{h \to 0} g(x + h) = g(x)\), sin decir que eso es la continuidad de \(g\), que viene de que \(g\) es derivable (L2 del Tema 1).</li>
+<li><strong>El cociente se deduce suponiendo lo que se busca.</strong> Para despejar \(h'\) de \(f = h \cdot g\) hay que saber que el cociente \(h\) es derivable. La ruta lo presenta como regla y lo comprueba, que es lo honesto en este nivel.</li>
+<li><strong>La letra \(h\) nombra dos cosas.</strong> En 2.6 y 2.7, \(h(x)\) es una función, y en la definición \(h\) es el incremento que tiende a 0. En la L3 vuelve a pasar con \(h(x)\) y la definición.</li>
+<li><strong>Los ejercicios de práctica tienen distractores débiles.</strong> La pregunta de 2.8 tiene dos alternativas, y la incorrecta no corresponde a un error que alguien cometa.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Pregunta 4 de 2.7 sin clave.</strong> \(p(x) = (1 - x^4)(x^2 - x + 1)\) no tiene respuesta esperada. Desarrollada, \(p'(x) = -6x^5 + 5x^4 - 4x^3 + 2x - 1\).</li>
+<li><strong>Guion y Moodle.</strong> El desplegable de 2.6 es en el guion \(\{f, g, h\}\) con clave \(h\); en Moodle se ve "corresponde a hallar la derivada de 1,2,[[3]]". El guion dice "dos amigos" y Moodle "dos amigas". El guion tacha una versión anterior del producto con \(x^2 \cdot x\) y un ejercicio de energía acústica, \(E(r) = \frac{4r}{(r + 1)^2}\), que no están en Moodle. La primera alternativa del Ticket dice \(5x^4 - 40x^2 - 70x + 50\) en el guion y \(x^4 - 40x^2 - 70x + 50\) en Moodle.</li>
+<li><strong>Deducción del producto en 2.4.</strong> "Factorizamos al lado izquierdo por \(g(x+h)\) y al lado derecho \(f(x)\)" se refiere a los dos pares de términos del mismo lado de la igualdad.</li>
+<li><strong>Redacción.</strong> "Usa nuevamente la definición de límite" (es de derivada) y "¿cuál de las siguientes expresiones son correctas?" en 2.2; "la derivada de una producto"; "justamente justamente"; "las siguiente derivadas"; "Si bien, esta función se puede derivar…, pero"; "el lado derecho solo aparecen"; "En esta actividad" en el ¿Qué aprendimos?, que es de una lección.</li>
+<li>Se verificaron y están correctas las demás claves: \(V'\), \(x_0 = \frac{4}{3}\) y \(V\left(\frac{4}{3}\right) = \frac{32}{27}\), la deducción del producto, \(x^4\) y \(x^5\), el cociente, \(h'\) y \(R'(x) = \frac{16}{(x + 4)^2}\) en 2.7, la derivada de 2.8, los huecos y el Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> la caja (<code>e5fc1f5ca42c</code>), que hay que redibujar con las proporciones de la óptima; la tabla de flechas de las potencias (<code>1be3d92b3bc5</code>); las cinco imágenes del rectángulo (<code>970cab83267b</code> a <code>03987280e413</code>), a mano alzada. Se redibujan en la paleta MatCon.</li>
+<li><strong>Arrastres:</strong> la tabla del Recordemos, la tabla de las amigas (\(f'\), \(g'\), \(f'g'\), \(V'\)) y la identificación de términos en \(V'\).</li>
+<li><strong>Video.</strong> "Regla del producto" contaba el rectángulo de lados \(f\) y \(g\) y sus tres franjas, y dividía por \(\Delta x\). No se reutiliza (decisión 5 del plan); su argumento pasa a la cápsula del paso 6, con las imágenes.</li>
+<li><strong>Personajes:</strong> las dos amigas, sin nombre.</li>
+<li><strong>Ejercicio tachado del guion:</strong> la energía acústica \(E(r) = \frac{4r}{(r + 1)^2}\), con \(E'(r) = \frac{4(1 - r)}{(r + 1)^3}\). Sirve para la Práctica de la L3, donde \((r + 1)^2\) se deriva con la cadena.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; la caja, ahora como Contexto; la suma con \(x^2 + x^3\), en dos o tres preguntas; el múltiplo y la resta, en ese orden; las dos amigas, con \(x \cdot x\) antes de la caja; el rectángulo como cápsula; \(x^4\), \(x^5\) y la tabla de flechas; la regla del cociente como resultado que se comprueba; los ejercicios de 2.7 y 2.8; el ¿Qué aprendimos?; el Ticket.</li>
+<li><strong>Sale:</strong> las subidas de demostraciones (preguntas 7 y 9 de 2.2, pregunta 1 de 2.5, pregunta 4 de 2.7, que pasa a corregirse sola); la deducción del producto con la definición sobre la caja; la deducción del cociente desde el producto; la referencia a "la lección anterior" para el máximo; el video.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Unidades y condición de la caja.</strong> La ruta solo dice "una caja de base cuadrada de lado \(x\) y altura \(2 - x\)". Hace falta una razón para \(2 - x\) que se pueda contar en una línea, como una caja cuyo lado de la base y altura suman 2 m.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

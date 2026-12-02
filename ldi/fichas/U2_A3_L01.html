@@ -1,0 +1,317 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A3 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A3 L1 · ¿Qué son las sucesiones?</h1>
+<p class="lead">Lección 1 de la Actividad 3 de la Unidad 2 del curso implementado, base de U2T2L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-qué-son-las-sucesiones"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U2.html#U2T2L1"><i></i>Propuesta nueva · U2T2L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A3_Lección1_Sucesiones</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Conocer el concepto de sucesión, su notación y su utilidad para describir procesos infinitos.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Describir con una sucesión un proceso que se repite infinitas veces, escribir sus primeros términos y su término general, representarla en la recta numérica y en el plano, y decir hacia dónde van sus términos con las frases del curso.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. Lleva al caso discreto lo que el Tema 1 dijo de las funciones: desde cierto término, todos los términos de una sucesión pueden quedar tan cerca de un número como queramos.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe qué es una sucesión: una lista infinita de números \(a_1, a_2, a_3, \ldots\), uno para cada número natural. El término general \(a_n\) da el término que está en la posición \(n\). \(\{a_n\}\) nombra la sucesión completa, y \(a_n\), un término. Si no se dice otra cosa, la sucesión parte en \(n = 1\).</p>
+<p>Describe con una sucesión un proceso que avanza por pasos:</p>
+<ul>
+<li>Escribe sus primeros términos y, cuando el proceso deja ver la regla, su término general: lo que Miga avanza en el paso \(n\) es \(\frac{1}{2^n}\) metros.</li>
+<li>Calcula un término lejano reemplazando \(n\): \(a_{10} = \frac{1}{2^{10}}\).</li>
+<li>Distingue dos sucesiones del mismo proceso. Lo que Miga avanza en el paso \(n\), que es lo mismo que le falta después de ese paso, es \(\frac{1}{2^n}\), y sus términos se acercan a 0. Dónde está Miga después del paso \(n\) es \(1 - \frac{1}{2^n}\), y sus términos se acercan a 1.</li>
+</ul>
+<p>Representa una sucesión de dos maneras: en la recta numérica, donde se ve si los términos se amontonan o se alejan, y en el plano, con los puntos \((n, a_n)\) sueltos. Los puntos no se unen, porque entre dos naturales no hay términos.</p>
+<p>Dice hacia dónde van los términos con las frases del curso, ahora para sucesiones:</p>
+<ul>
+<li><strong>Los términos de \(\frac{1}{n}\) y de \(\frac{1}{2^n}\):</strong> desde cierto término, todos quedan tan cerca de 0 como queramos.</li>
+<li><strong>Los términos de \(\frac{n^2 + 1}{5}\):</strong> desde cierto término, todos quedan tan arriba como queramos.</li>
+</ul>
+<p>Lee la cercanía y la altura con un número elegido. Desde el séptimo avance, a Miga le falta menos de 1 cm: después del sexto le faltan 0.0156 m, y después del séptimo, 0.0078 m. Los términos de \(\frac{n^2+1}{5}\) superan 1000 desde \(n = 71\).</p>
+<p>Responde la pregunta del contexto: Miga no llega al hormiguero en ningún avance, porque \(\frac{1}{2^n}\) nunca es 0, y desde cierto avance queda tan cerca del hormiguero como queramos. Ya no confunde "lo que avanza se acerca a 0" con "Miga se queda quieta" o con "Miga vuelve al árbol".</p>
+<p>Sabe además que el monto de un depósito al 100 % anual, capitalizado en \(n\) períodos, es \(\left(1 + \frac{1}{n}\right)^n\): crece, cada vez crece menos, y parece acercarse a un número cercano a 2.718. Es una conjetura que la clase deja abierta.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Proponer un término general desde unos pocos términos, y la sucesión definida por recurrencia: L2 (U2T2L2).</li>
+<li>Nombrar los cuatro comportamientos (converge a un número, diverge a infinito, diverge a menos infinito, no tiene límite) y anotarlos con \(\lim_{n \to \infty} a_n\): L2.</li>
+<li>Calcular límites de sucesiones con las estrategias del Tema 1, el límite de \(\left(1 + \frac{1}{n}\right)^n\) y la definición con distancias: L4 del curso implementado (U2T2L3).</li>
+<li>Sucesiones que modelan una situación: Práctica del tema (U2T2L4).</li>
+<li>Las sumas con que se aproxima un área, tratadas como sucesiones: Unidad 4.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<p>En toda la clase, lo que hacen los números de una sucesión se dice de "los términos", nunca de "la sucesión crece" o "la sucesión decrece".</p>
+<ol type="1">
+<li><strong>Activación.</strong> Un Recordemos con las frases del curso para \(\lim_{x \to \infty} f(x) = L\) y \(\lim_{x \to \infty} f(x) = \infty\), con dos gráficos del Tema 1. Una pregunta con un número elegido: desde qué \(x\) los valores de \(\frac{1}{x}\) quedan a menos de 0.01 de 0.</li>
+<li><strong>Contexto.</strong> Miga lleva una hoja desde un árbol hasta el hormiguero, a 1 m. Avanza la mitad de lo que le falta, descansa un minuto, avanza la mitad de lo que le queda, y así sucesivamente. Texto e imagen del recorrido. Una pregunta abierta de predicción: ¿llega Miga al hormiguero? Las respuestas esperables son "sí, porque avanza infinitas veces" y "no, porque cada vez avanza menos y se queda lejos".</li>
+<li><strong>Construcción, lo que avanza.</strong> Los esquemas de los dos primeros tramos y el arrastre del tercero muestran que lo que Miga avanza en un tramo es lo mismo que le falta después. El estudiante calcula \(a_4\) y \(a_5\) como fracciones, marca las afirmaciones correctas sobre \(a_{10}\) y elige el término general \(\frac{1}{2^n}\). Una tabla da \(a_1\) a \(a_6\) en decimales.</li>
+<li><strong>Construcción, la sucesión.</strong> Una cápsula define sucesión, término general, la notación \(\{a_n\}\) y la posición \(n\), con el ejemplo de Miga y el de los números pares, \(2n\).</li>
+<li><strong>Construcción, obstáculo: dónde está Miga.</strong> Un diálogo pone en juego la confusión entre lo que Miga avanza y dónde está. Un personaje dice que, como lo que avanza se acerca a 0, Miga casi no se mueve y se queda lejos del hormiguero. El otro arma la sucesión de las posiciones: 0.5, 0.75, 0.875, …, \(1 - \frac{1}{2^n}\). El estudiante decide desde qué avance a Miga le falta menos de 1 cm (el séptimo) y responde la pregunta del Contexto: no llega en ningún avance, y desde cierto avance queda tan cerca del hormiguero como queramos.</li>
+<li><strong>Construcción, representaciones.</strong> \(\frac{1}{n}\) en la recta numérica y en el plano, con los puntos \((n, a_n)\) sobre el gráfico de \(\frac{1}{x}\). Una cápsula dice que una sucesión es una función cuyo dominio son los números naturales, \(a_n = f(n)\), y que los puntos no se unen. El uso de \(f(x)\) para calcular límites queda para la L3 del tema.</li>
+<li><strong>Construcción, dos comportamientos.</strong> \(\frac{n^2+1}{5}\): términos, recta numérica y la frase "tan arriba como queramos", con la pregunta de desde qué término superan 1000. Se contrasta con \(\frac{1}{n}\).</li>
+<li><strong>Construcción, el depósito.</strong> Un depósito de 1 millón de pesos al 100 % anual, capitalizado en 1, 2, 3, 12 y 365 períodos: 2, 2.25, 2.37, 2.61 y 2.71 millones. El estudiante calcula el caso de 3 períodos y escribe la expresión de 365. Los montos crecen y cada vez crecen menos. La pregunta de si se acercan a un número queda abierta para la L3.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la definición de sucesión, el término general, la notación, las dos representaciones, las frases del curso para sucesiones y la respuesta a la pregunta de Miga.</li>
+<li><strong>Práctica.</strong> \(\frac{n}{n^2+1}\): \(a_4\), \(a_5\), \(a_{10}\) y \(a_{20}\), su recta numérica y hacia dónde van sus términos. Una sucesión de posiciones nueva, como \(2 - \frac{1}{n}\), para separar lo que avanza de dónde está.</li>
+<li><strong>Ticket.</strong> \(\frac{1}{n^2}\): calcular \(a_{13}\), decir hacia dónde van sus términos y desde qué término quedan a menos de 0.01 de 0. Desde \(n = 11\): en \(n = 10\), la distancia es exactamente 0.01.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase define sucesión, término general y notación, representa en la recta y en el plano, y conjetura dos comportamientos. Abre la pregunta de si Miga llega y no la responde: nunca estudia dónde está Miga, que es la sucesión que la responde. Le faltan el obstáculo, las frases del curso y la lectura con un número elegido.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Leer \(\lim_{x \to \infty} f(x) = L\); qué indican \(f(x) \to \infty\) y \(f(x) \to -\infty\)</td>
+<td>3</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Presentando una situación (video en el guion)</td>
+<td>Miga, la hormiga asmática, avanza la mitad de lo que le falta; ¿tiene una explicación matemática su sensación de no avanzar?</td>
+<td>—</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Analizando la situación</td>
+<td>Esquemas de los tramos; arrastre del tercero; \(a_4\), \(a_5\), \(a_{10}\); término general \(\frac{1}{2^n}\); tabla y recta; por qué Miga siente que no avanza; cápsula de observación</td>
+<td>6</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota (1)</td>
+<td>Sucesión, término general, notación, inicio en \(n = 1\), los pares, \(a_n = f(n)\)</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Toma nota (2)</td>
+<td>\(\frac{1}{n}\) en la recta y en el plano, junto a \(\frac{1}{x}\); la sucesión como función discreta</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>\(\frac{n}{n^2+1}\): cuatro términos y su comportamiento; \(\frac{n^2+1}{5}\): dos términos y su comportamiento</td>
+<td>8</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>Premio de 1 bitcoin al 100 % anual en 3, 12 y 365 períodos; tabla y gráfico; cápsula que nombra el número \(e\) como límite</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables: dominio, situaciones discretas, la posición \(n\)</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>\(\frac{1}{n^2}\): \(a_{13}\), si crece o decrece, a qué tiende</td>
+<td>3</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La pregunta del contexto queda sin respuesta.</strong> La cápsula de observación dice que interesa "saber si Miga podrá llegar al hormiguero", y ningún componente vuelve a eso. La clase explica la sensación de Miga con lo que avanza en cada paso y advierte que \(a_n\) "no representa la posición", pero nunca construye la posición, \(1 - \frac{1}{2^n}\), que es la sucesión que responde.</li>
+<li><strong>No hay obstáculo.</strong> El lugar natural es justo esa advertencia: un estudiante que ve que \(a_n\) se acerca a 0 puede concluir que Miga se queda quieta o que se acerca al árbol, que está en \(x = 0\). La clase lo advierte en una línea en vez de ponerlo en juego.</li>
+<li><strong>El Recordemos usa la notación y el léxico que el curso descartó:</strong> las flechas \(f(x) \to \infty\) y, como clave, "crece indefinidamente". El curso escribe \(\lim f(x) = \infty\) (decisión del 2026-11-18).</li>
+<li><strong>No se usan las frases del curso ni un número elegido.</strong> Las respuestas esperadas dicen "se acerca cada vez más a 0" y "se hará cada vez más grande superando cualquier valor", la versión débil que el Tema 1 corrigió.</li>
+<li><strong>El depósito queda suelto y después de la Práctica.</strong> Es un segundo contexto, aparece cuando la clase ya practicó, y su cápsula nombra el límite \(e\) con la notación \(\lim_{n \to \infty}\), que la L2 recién define. La tabla está truncada a dos decimales, no redondeada: con 5, 7 y 8 períodos, redondear da 2.49, 2.55 y 2.57. Christiane afirma que "el mayor premio final que podríamos obtener es aproximadamente 2.71828", y los montos crecen siempre sin alcanzar ese número: no hay un mayor premio.</li>
+<li><strong>El contexto del bitcoin no es creíble ni dura:</strong> un banco que paga 100 % anual en bitcoin, con nombre de fantasía. La ruta lo cambia por un depósito.</li>
+<li><strong>La condición de Miga es un pretexto.</strong> Que sea asmática solo justifica que descanse. La ruta conserva el descanso sin la condición de salud.</li>
+<li><strong>La Sistematización tiene una clave discutible:</strong> "las sucesiones permiten describir situaciones que son discretas". Miga se mueve de forma continua; lo discreto es mirar el proceso paso a paso. La Toma nota dice además que una sucesión "puede ser finita o infinita", y el curso solo usa sucesiones infinitas.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>"Lo que le falta por recorrer para llegar al árbol"</strong>, en el texto previo a la pregunta 1, en el guion y en Moodle. Es al hormiguero.</li>
+<li><strong>Guion y Moodle.</strong> En el guion, \(a_4\) y \(a_5\) se escriben como fracción en un cuadro de texto; en Moodle son dos huecos numéricos, numerador y denominador.</li>
+<li><strong>Redacción y notación.</strong> "La expresón"; "recta númerica", dos veces; "\(\%100\)"; "\(1\,[m]\)"; la alternativa "\(a_{10} = \frac{1}{2 \cdot 10}-\)", con un guion sobrante; "\(a_n = \frac{1}{2^n},\) que también se puede escribir como" sin cerrar la idea del exponente negativo; decimales con coma (0,5; 2,37). En el guion, LaTeX roto (<code>(\\f(x)</code>, <code>\\dtos</code>, <code>a_10</code>, <code>\\frac{r}{2};</code> sin cerrar).</li>
+<li>Se verificaron y están correctas las claves de \(a_4\), \(a_5\), \(a_{10}\) y el término general, las de la Práctica (\(\frac{4}{17}\), \(\frac{5}{26}\), \(\frac{10}{101}\), \(\frac{20}{401}\), \(\frac{101}{5}\), 29), las del depósito (2.37, 2.61, 2.71 y 2.71828 con 31 536 000 períodos) y la del Ticket (\(\frac{1}{169}\)).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> Miga, el hormiguero, el árbol y el recorrido (IPD 1 a 5); los esquemas de los tramos (IPD 6 a 8, con el arrastre); la recta con \(a_1\) a \(a_6\); las rectas de \(\frac{n}{n^2+1}\) y \(\frac{n^2+1}{5}\). Se reutilizan, redibujadas en la paleta MatCon. Hace falta una imagen nueva: la posición de Miga después de cada avance.</li>
+<li><strong>GeoGebra:</strong> <code>trz5ex9a</code> (\(\frac{1}{n}\) en el plano), <code>hunqpxaw</code> (\(\frac{1}{n}\) y \(\frac{1}{x}\)), <code>ewut9xj3</code> (montos de 1 a 12 períodos), <code>ysr9jj4h</code> (montos y la recta \(y = e\), que pasa a la L3) y <code>msqrxsfs</code> (Ticket). Se reutilizan; <code>ewut9xj3</code> con los rótulos del depósito.</li>
+<li><strong>Video.</strong> Contaba el contexto de Miga: la colonia que se prepara para el invierno, la hoja, el árbol y el hormiguero, y los tramos \(\frac{r}{2}\), \(\frac{r}{4}\) y \(\frac{r}{8}\). No se reutiliza (decisión 5 del plan): pasa al Contexto como texto e imagen.</li>
+<li><strong>Personajes:</strong> la profesora, Rayen y Christiane (IPD 9 a 11).</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> Miga, con su recorrido de 1 m, los esquemas, el arrastre y las preguntas de \(a_4\), \(a_5\), \(a_{10}\) y el término general; la tabla y la recta de \(a_1\) a \(a_6\); la Toma nota de sucesión, en versión infinita; la Toma nota de las representaciones; \(\frac{n}{n^2+1}\) y \(\frac{n^2+1}{5}\); los montos del depósito con 3, 12 y 365 períodos; el Ticket, con una pregunta más.</li>
+<li><strong>Sale:</strong> las flechas y "crece indefinidamente" del Recordemos; que Miga sea asmática; el bitcoin y el banco; la afirmación de un mayor premio; el período de un segundo; la cápsula que nombra \(e\) como límite; "situaciones discretas" y "finita o infinita"; la pregunta de si \(\frac{1}{n^2}\) crece o decrece, que pasa a "hacia dónde van sus términos".</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>El plano en la L1.</strong> El objetivo de la ruta dice solo "representarla en la recta numérica". La ficha agrega el plano, porque la L3 del tema lee la definición en una franja sobre el gráfico de los puntos \((n, a_n)\) y relaciona \(a_n\) con \(f(n)\). Si se acepta, el objetivo de la ruta suma "y en el plano".</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,204 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U2 A2 L07</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U2 A2 L7 · Precisando la definición de límite</h1>
+<p class="lead">Lección 7 de la Actividad 2 de la Unidad 2 del curso implementado.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#por-qué-sale">Por qué sale</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-7-precisando-la-definición-de-límite"><i></i>Lección en el curso implementado</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U2_A2_Lección7</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Construir una definición de límite de \(f(x)\) cuando \(x\) tiende a un número conocido.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>No aplica: la lección sale del curso.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Eliminar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="por-qué-sale">Por qué sale</h2>
+<p>La propuesta de decisiones estructurales conserva la definición con distancias solo al infinito (decisión 5), en la L4 del Tema 1, y la ruta nueva deja el Tema 3 en el nivel de noción y cálculo. El límite en un punto se describe con la frase "cuando \(x\) está suficientemente cerca de \(a\), sin ser \(a\), todos los valores de \(f(x)\) quedan tan cerca de \(L\) como queramos", y su cercanía se lee con un número elegido (Tema 3, L1).</p>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase muestra que una tabla y un gráfico pueden engañar con \(f(x) = 3 + \frac{(x - 0.00009)^2}{2x}\): el gráfico y la tabla hasta \(x = 0.0001\) sugieren que el límite en 0 es 3, y con \(x\) más cerca de 0 la función diverge a infinito por la derecha (vale 43.5 en \(x = 10^{-10}\)) y a menos infinito por la izquierda (vale −1.05 en \(x = -10^{-9}\)). Después adapta la definición con distancias del infinito, con un texto que en el guion era un video, y la comprueba con tres funciones en GeoGebra.</p>
+<ul>
+<li><strong>La definición omite que \(x\) sea distinto de \(r\).</strong> Dice "para todo \(x\) en \((r - p, r + p)\)", y ese intervalo contiene a \(r\). Al pie de la letra, una función que no está definida en \(r\), como la del ejemplo de la clase o las de las L1 a L4, no tendría límite, y una con un punto suelto tendría que cumplir la condición también en \(r\). Falta "\(0 &lt; \lvert x - r \rvert &lt; p\)", o "sin ser \(r\)".</li>
+<li><strong>Un ejemplo no cumple lo que afirma.</strong> Con \(f(x) = \frac{x^2}{8}\), \(L = 2\) y \(D = 1\), la clase dice que sirve \(p = 0.9\). En \(x = 4.9\), \(f(x) = 3.00125\), a más de 1 de 2. El mayor \(p\) que sirve es \(\sqrt{24} - 4 \approx 0.899\). Para \(D = 0.4\), \(p = 0.38\) sí sirve (el mayor es 0.3818).</li>
+<li><strong>Ticket del guion.</strong> Para \(4 - x^2\) en 1 con \(D = 0.8\), acepta "cualquier valor menor o igual a 0.342", y el mayor \(p\) que sirve es \(\sqrt{1.8} - 1 \approx 0.3416\). Los otros dos (0.414 y 0.095) son correctos, igual que los de la Práctica (2, 1 y 0.4 para \(\frac{x - 1}{2}\) en 5; 3, 2.31 y 0.76 para \(\sqrt{x} + 1\) en 4).</li>
+<li><strong>Claves en Moodle.</strong> En el respaldo, las nueve respuestas numéricas de la Práctica y el Ticket aparecen como −499999. Hay que ver en la plataforma qué valores aceptan.</li>
+<li><strong>Otros errores.</strong> La tabla da \(f(1) = 3.499910041\), y es 3.49991000405. El guion pide "un valor de \(d\)" y la casilla es \(p\), y en el Ticket la función se llama \(h\) sin haberse nombrado. La narración del video decía "dos dividido en \(x\), más 2" para \(\frac{3}{x} + 2\). La cápsula dice que "al infinito \(x\) se aproxima solo por la izquierda". El guion marca como componente de cuestionario la Toma nota, que en Moodle es una página, y su tabla de contenidos describe una "función que converge a \(\pi\)" que la clase no tiene.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>GeoGebra:</strong> <code>e9y7xuzk</code> (evalúa \(3 + \frac{(x - 0.00009)^2}{2x}\)) y <code>q8evkdw9</code> (zoom sobre la misma función); <code>c6upv86z</code> (\(\frac{x - 1}{2}\) en 5, con los segmentos de las distancias \(\lvert f(x) - 2 \rvert\) y \(\lvert x - 5 \rvert\)), <code>mtkrhtjs</code> (\(\sqrt{x} + 1\) en 4) y <code>w8qyd7je</code> (\(4 - x^2\) en 1).</li>
+<li><strong>Imágenes:</strong> los tres comportamientos del Recordemos; las dos funciones del Recordemos con sus límites laterales; el gráfico de la función que engaña; las franjas de \(\frac{3}{x} + 2\) y de \(\frac{x^2}{8}\) (Imagen11 a Imagen15).</li>
+<li><strong>Video.</strong> Explicaba la definición con \(\frac{3}{x} + 2\) al infinito y \(\frac{x^2}{8}\) en 4, con las franjas. No se reutiliza (decisión 5 del plan) y sale con la definición.</li>
+<li><strong>Destinos posibles:</strong>
+<ul>
+<li>La función \(3 + \frac{(x - 0.00009)^2}{2x}\), con <code>e9y7xuzk</code> y <code>q8evkdw9</code>, para la L1 del Tema 3, donde la ruta (idea 6) muestra que los decimales que se fijan no describen el límite, o para la L4, como una asíntota vertical que el gráfico esconde.</li>
+<li><code>c6upv86z</code>, adaptado a \(m(x) = 1.2 - 0.8x\) en 1, para la L1 del Tema 3, donde la cercanía se lee con un número elegido (idea 5): \(\lvert m(x) - 0.4 \rvert = 0.8 \lvert x - 1 \rvert\), así que \(x\) a menos de 0.001 de 1 deja \(m(x)\) a menos de 0.0008 de 0.4.</li>
+</ul></li>
+<li><strong>Personajes:</strong> no hay.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la función \(3 + \frac{(x - 0.00009)^2}{2x}\) con sus dos recursos, y <code>c6upv86z</code>, adaptado, para las lecciones de los destinos.</li>
+<li><strong>Sale:</strong> la definición con \(D\) y \(p\), las franjas, <code>mtkrhtjs</code> y <code>w8qyd7je</code>, la Práctica, la Sistematización y el Ticket.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Dónde va la función que engaña:</strong> en la L1 del Tema 3, como segundo argumento contra el criterio de los decimales, o en la L4, como asíntota vertical que no se ve con el zoom normal. En la L1 sirve justo después de la tabla de \(m(x)\); en la L4 suma un caso al obstáculo del hueco.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

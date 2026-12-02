@@ -1,0 +1,342 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U4 A2 L01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U4 A2 L1 · Antiderivadas</h1>
+<p class="lead">Lección 1 de la Actividad 2 de la Unidad 4 del curso implementado, base de U4T2L1 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-1-antiderivadas"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U4.html#U4T2L1"><i></i>Propuesta nueva · U4T2L1</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U4_A2_Clase 1_Antiderivadas</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Comprender el concepto de antiderivada y relacionarla con el área bajo la curva.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Calcular el área bajo \(t\), \(t^2\) y \(\sqrt{t}\) desde un borde izquierdo fijo hasta un borde derecho \(x\), comprobar que en los tres casos la derivada de esa función área es la función original, definir antiderivada y familia de antiderivadas, y encontrar antiderivadas de potencias comprobándolas al derivar.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. Es la U4T2L1 de la ruta nueva: la clase descubre, en tres casos, que derivar la función área devuelve la función. La L3 lo generaliza.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante sabe que <strong>si el borde derecho de la integral varía, el área es una función de ese borde</strong>:</p>
+<p>[ G(x) = \int_a^x f(t),dt. ]</p>
+<p>La variable de la función que limita el área pasa a llamarse \(t\), porque \(x\) ya nombra el borde derecho. Lee \(G(x)\) en un gráfico como el área de la región entre \(a\) y \(x\), y en una tabla como la lista de áreas para varios bordes derechos.</p>
+<p>Calcula la función área en tres casos, con tres herramientas distintas:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Herramienta</th>
+<th>Función área desde 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(t\)</td>
+<td>área del trapecio</td>
+<td>\(\frac{x^2}{2}\)</td>
+</tr>
+<tr>
+<td>\(t^2\)</td>
+<td>límite de la suma inferior, como en la L3 del Tema 1 con \(x\) en lugar de 3</td>
+<td>\(\frac{x^3}{3}\)</td>
+</tr>
+<tr>
+<td>\(\sqrt{t}\)</td>
+<td>reflejo del gráfico de \(t^2\) respecto de la recta \(y = t\)</td>
+<td>\(\frac{2}{3}x^{3/2}\)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con borde izquierdo \(a\), resta el área hasta \(a\): \(\int_a^x t^2\,dt = \frac{x^3}{3} - \frac{a^3}{3}\). Con eso calcula \(\int_1^3 t^2\,dt = 9 - \frac{1}{3} = \frac{26}{3}\).</p>
+<p>Comprueba que en los tres casos \(G'(x) = f(x)\), y con eso usa la definición:</p>
+<ul>
+<li><strong>\(F\) es una antiderivada de \(f\) en un intervalo</strong> si \(F'(x) = f(x)\) para todo \(x\) del intervalo.</li>
+<li><strong>Si \(F\) es una antiderivada, \(F + C\) también lo es</strong>, porque la derivada de una constante es 0. Ese conjunto es la <strong>familia de antiderivadas</strong>.</li>
+<li><strong>En un intervalo no hay otras.</strong> La diferencia entre dos antiderivadas tiene derivada 0 en todo el intervalo, y una cantidad que no cambia en ningún punto es constante.</li>
+</ul>
+<p>No confunde antiderivar con derivar: una antiderivada de \(x^2\) no es \(2x\), y lo comprueba derivando. Encuentra antiderivadas de potencias con la regla</p>
+<p>[ \text{una antiderivada de } x^n \text{ es } \frac{x^{n+1}}{n+1}, \quad n \neq -1, ]</p>
+<p>con \(n\) entero o fraccionario, reescribiendo raíces y fracciones como potencias (\(\sqrt[3]{x} = x^{1/3}\), \(\frac{1}{x^2} = x^{-2}\)). Sabe que la regla excluye \(n = -1\) porque dividiría por 0, y que con exponente negativo la familia vale en un intervalo que no contiene el 0.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Las antiderivadas de múltiplos y sumas de funciones: L2 (U4T2L2).</li>
+<li>Que la función área es una antiderivada de toda función continua, y la regla \(\int_a^b f(x)\,dx = F(b) - F(a)\): L3 (U4T2L3).</li>
+<li>La función área cuando \(f\) toma valores negativos, y el área entre curvas: L4 (U4T2L4).</li>
+<li>La antiderivada de \(\frac{1}{x}\): no está en la ruta (decisión 9).</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Dos recuerdos: derivadas de potencias, con las tarjetas actuales (\(\frac{x^2}{2}\), \(\frac{x^3}{3}\), \(\sqrt{x}\), \(\frac{2}{3}x^{3/2}\)), y la integral definida como área, con \(\int_0^3 x^2\,dx = 9\) de la L3 del Tema 1.</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre funciones (decisión 2 del plan).</li>
+<li><strong>Construcción, el área como función.</strong> Se deja variable el borde derecho de la región bajo \(f(t) = t\). Una tabla con el área para \(x\) = 1, 2 y 3, con \(a = 0\), muestra que a cada borde le corresponde un área. Se explica por qué la variable pasa a llamarse \(t\). Con el trapecio se obtiene \(G(x) = \frac{x^2}{2} - \frac{a^2}{2}\), y se pregunta qué relación tiene con \(f\): su derivada es \(x\).</li>
+<li><strong>Construcción, \(t^2\).</strong> Se rehace la suma inferior de la L3 del Tema 1 con \(x\) en lugar de 3: la base mide \(\frac{x}{n}\), la suma es \(\frac{x^3(n-1)(2n-1)}{6n^2}\) y tiende a \(\frac{x^3}{3}\). Con \(x = 3\) da 9, el área ya conocida. Se deriva: \(x^2\). Con borde izquierdo \(a\) se resta el área hasta \(a\), y se calculan \(\int_0^1\), \(\int_0^3\) e \(\int_1^3\) de \(t^2\).</li>
+<li><strong>Construcción, \(\sqrt{t}\).</strong> El área bajo \(\sqrt{t}\) entre 0 y \(x\) es el rectángulo de \(\sqrt{x}\) por \(x\) menos el área bajo \(t^2\) entre 0 y \(\sqrt{x}\): \(x\sqrt{x} - \frac{(\sqrt{x})^3}{3} = \frac{2}{3}x^{3/2}\). Se pide derivarla, cosa que hoy la clase anuncia y no pregunta.</li>
+<li><strong>Construcción, cápsula de antiderivada.</strong> Los tres casos tienen la misma propiedad: la derivada de la función área es la función original. Se define antiderivada, se muestra que \(F + C\) también lo es y se argumenta por qué en un intervalo no hay otras.</li>
+<li><strong>Construcción, obstáculo.</strong> Se pide una antiderivada de \(x^2\) entre alternativas que incluyen \(2x\), \(x^3\), \(\frac{x^3}{3}\) y \(\frac{x^3}{3} + 5\), con dos correctas. El estudiante viene de derivar en la Activación y tiende a marcar \(2x\). La retroalimentación deriva cada alternativa: \((2x)' = 2\) y \((x^3)' = 3x^2\).</li>
+<li><strong>Construcción, regla de la potencia.</strong> La tabla de los tres casos (\(x \to \frac{x^2}{2}\), \(x^2 \to \frac{x^3}{3}\), \(x^{1/2} \to \frac{x^{3/2}}{3/2}\)) lleva a conjeturar la regla. Se comprueba derivando y se explica la exclusión de \(n = -1\).</li>
+<li><strong>Sistematización.</strong> Diapositivas con la función área, la relación \(G' = f\) en los tres casos, la antiderivada con su familia y la regla de la potencia.</li>
+<li><strong>Práctica.</strong> La pregunta 1 actual (\(x^5\), \(\frac{1}{x^2}\), \(\sqrt[3]{x}\)), con la nota del intervalo para \(\frac{1}{x^2}\); la conjetura de la antiderivada de \(t^3\), comprobada derivando (hoy es un componente completo); y los valores de \(\int_0^1 \sqrt{t}\,dt\), \(\int_0^2 \sqrt{t}\,dt\) e \(\int_1^2 \sqrt{t}\,dt\) con tarjetas.</li>
+<li><strong>Ticket.</strong> Las tarjetas actuales sin la fila de \(x - x^2\), más un verdadero o falso: "una antiderivada de \(x^4\) es \(4x^3\)".</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase llega a todo lo que pide la ruta y además construye \(t^3\). Es demasiado larga: 26 preguntas en cinco componentes de construcción, ocho de ellas con desarrollo manuscrito que se sube como imagen. Nombra antiderivada recién en la Toma nota final y no aborda el error de derivar en lugar de antiderivar.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Tarjetas con las derivadas de cinco funciones; completar las definiciones de suma de Riemann e integral definida; calcular \(\int_0^2 3x^2\,dx = 8\) desde una suma de Riemann entregada</td>
+<td>3</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.2)</td>
+<td>La función área \(F_a(x)\); trapecio bajo \(t\): \(\frac{x^2}{2} - \frac{a^2}{2}\); \(F_a' = f\)</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.3)</td>
+<td>\(t^2\) con la suma superior en \([0, x]\); límite \(\frac{1}{3}\); \(F' = f\); borde izquierdo \(a\); valores de tres integrales</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.4)</td>
+<td>\(t^3\) con la misma secuencia y \(\sum k^3\) entregada</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (1.5)</td>
+<td>\(\sqrt{t}\) con la inversa; valores de tres integrales; área entre \(y = x^2\) y \(x = y^2\)</td>
+<td>7</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: antiderivada</td>
+<td>Definición, familia, por qué las antiderivadas difieren en una constante, tabla de los cuatro casos, regla de la potencia</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Antiderivadas de \(x^5\), \(\frac{1}{x^2}\) y \(\sqrt[3]{x}\); familia de \(2x - 5x^2\)</td>
+<td>2</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>5 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Tarjetas con antiderivadas de cinco funciones, la primera dada</td>
+<td>4 huecos</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>El componente de \(t^3\) repite el de \(t^2\).</strong> Cambia solo la fórmula de la suma, que se entrega, y no agrega ninguna idea. La ruta nueva lo saca.</li>
+<li><strong>La función área se llama \(F\) desde el comienzo,</strong> la misma letra que luego nombra a las antiderivadas. El nombre adelanta lo que la L3 tiene que argumentar, y la L3 la llama además \(\varphi\).</li>
+<li><strong>Las preguntas que piden la relación entre la función área y \(f\) se responden sin pensar.</strong> La pregunta 2 de 1.2 y la 5 de 1.3 tienen dos alternativas, y una de ellas es "\(F'(x) \neq f(x)\)".</li>
+<li><strong>No hay obstáculo.</strong> Nada pone en juego el error de derivar en lugar de antiderivar, aunque el Recordemos acaba de practicar derivadas.</li>
+<li><strong>La derivada de \(\frac{2}{3}x^{3/2}\) nunca se pregunta.</strong> El texto de 1.5 dice "Verifica que se cumple \(F'(x) = f(x)\)", y la pregunta que sigue pide otra cosa.</li>
+<li><strong>La Práctica y el Ticket usan una propiedad de la L2.</strong> La familia de \(2x - 5x^2\) se puede elegir comprobando derivadas, pero la fila \(x - x^2\) del Ticket pide antiderivar una resta.</li>
+<li><strong>La unicidad de la familia se afirma sin argumento.</strong> La Toma nota dice que las únicas funciones con derivada 0 son las constantes, sin decir que eso vale en un intervalo. La Práctica escribe \(-\frac{1}{x} + C\) para \(\frac{1}{x^2}\), cuyo dominio no es un intervalo.</li>
+<li><strong>El Recordemos usa un ejemplo nuevo</strong> (\(3x^2\) en \([0, 2]\)) con una suma de Riemann entregada sin desarrollo, en vez de retomar el área bajo \(x^2\) entre 0 y 3 de la L3 del Tema 1, que la clase calcula después.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Toma nota, la constante.</strong> Dice que la constante \(C\) "se puede asociar al área bajo la curva en \([0, a]\)". Como \(\int_a^x f(t)\,dt = F(x) - \int_0^a f(t)\,dt\), la constante es menos esa área.</li>
+<li><strong>Retroalimentación de la pregunta 2 de 1.2.</strong> Dice "intervalo variable \([0, x]\)" para \(F_a\), que es el área en \([a, x]\). Está en el guion y en Moodle.</li>
+<li><strong>Guion y Moodle.</strong> El guion dice "Las únicas funciones cuya derivada es igual a cero"; Moodle, "Las única función".</li>
+<li><strong>LaTeX roto.</strong> En Moodle, fórmulas que abren con <code>\(` y cierran con `\]` (1.2 y 1.3). En el guion, `\(F_a(x\)</code> sin cerrar, <code>\(x=a)</code> y el enunciado de la pregunta 1 de la Práctica.</li>
+<li>Se verificaron y están correctas todas las claves: \(\int_0^2 3x^2\,dx = 8\), los límites \(\frac{1}{3}\) y \(\frac{1}{4}\), las expresiones de \(S_n\), los valores \(\frac{1}{3}\), 9, \(\frac{26}{3}\), \(\frac{1}{4}\), 4, \(\frac{15}{4}\), \(\frac{2}{3}\), \(\frac{4\sqrt{2}}{3}\) y \(\frac{4\sqrt{2} - 2}{3}\), el área \(\frac{1}{3}\) entre las parábolas, la Práctica y el Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> la función área como región entre \(a\) y \(x\) (<code>00664e4aeb44</code>), los trapecios bajo \(t\) (<code>92c802741268</code>, <code>d0df0e04efdb</code>, <code>c380a24e6c49</code>), la equipartición de \([0, x]\) (<code>9f0f135311bf</code>), las áreas bajo \(t^2\) (<code>3cac0bbde5a8</code>, <code>2dce18716992</code>), el rectángulo dividido por la parábola (<code>6104b30777d9</code>), \(\sqrt{t}\) y su inversa (<code>3e2d6f74e1c3</code>) y las dos parábolas (<code>d7f97db51b79</code>). Se reutilizan, redibujadas en la paleta MatCon, salvo la de \(t^3\) (<code>d3817ad8d169</code>).</li>
+<li><strong>Tarjetas arrastrables:</strong> sus textos están en las IPD del guion; Moodle no los guarda. Se reutilizan las de los valores de integrales y las del Ticket.</li>
+<li><strong>GeoGebra:</strong> no hay recursos incrustados. Uno nuevo serviría en el paso 3: un deslizador mueve el borde derecho y deja marcado el punto \((x, G(x))\), de modo que el área se ve como función.</li>
+<li>No hay videos ni personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la secuencia de \(t\), \(t^2\) y \(\sqrt{t}\), con la suma inferior en lugar de la superior para calzar con la L3 del Tema 1; las tarjetas de valores de integrales; la Toma nota, corregida y dividida en dos cápsulas; la pregunta 1 de la Práctica; el Ticket sin la fila de \(x - x^2\).</li>
+<li><strong>Pasa a otras lecciones:</strong> el área entre \(y = x^2\) y \(x = y^2\) (pregunta 7 de 1.5), a la L4, como ejemplo de área entre curvas; la familia de \(2x - 5x^2\), a la Práctica de la L2.</li>
+<li><strong>Sale:</strong> el componente de \(t^3\), salvo su conjetura, que pasa a la Práctica; el ejemplo de \(3x^2\) en \([0, 2]\) del Recordemos; las preguntas de dos alternativas sobre \(F' = f\); la fila de \(x - x^2\) del Ticket.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>La letra de la función área.</strong> El curso implementado la llama \(F_a\), \(F\) y, en la L3, \(\varphi\). La ruta nueva usa \(G\) en la L3. Se propone \(G\) desde esta clase y \(F\) solo para antiderivadas, de modo que la L3 pueda decir "\(G\) es una antiderivada" sin que el nombre lo adelante.</li>
+<li><strong>Cuántos desarrollos manuscritos se suben como imagen</strong> (decisión 17). Hoy son ocho en una clase.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

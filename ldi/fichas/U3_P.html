@@ -1,0 +1,338 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 Proyecto · Derivando la aceleración de gravedad</h1>
+<p class="lead">Proyecto de la Unidad 3 del curso implementado, base de U3T2L7 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#proyecto-derivando-la-aceleración-de-gravedad"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T2L7"><i></i>Propuesta nueva · U3T2L7</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_ Proyecto</code>, con <code>LDI_ORIENTACIONES PARA EL DOCENTE</code> y <code>LDI - Ruta proyecto</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>En esta actividad podrás resolver una problemática utilizando las herramientas matemáticas y el ciclo de modelamiento que estudiaste en actividades anteriores.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Diseñar y realizar en equipo un experimento de caída libre, registrar la posición de un objeto en función del tiempo, construir con esos datos un modelo de la posición y estimar la aceleración de gravedad como su segunda derivada, comprobar con las velocidades medias que la aceleración es constante, y evaluar el modelo comparando la estimación con 9.8 m/s² y explicando las diferencias.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar como práctica (U3T2L7)</strong>: con los datos del video del ejemplo, sin experimento propio, reporte ni presentación</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de aplicación. Es el proyecto de la Unidad 3: recorre el ciclo de modelamiento completo con un problema abierto, en equipos y en más de una clase.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li>Nombra las cuatro etapas del ciclo de modelamiento (entender y simplificar, matematizar, trabajar matemáticamente, interpretar y validar) y dice qué hizo su equipo en cada una.</li>
+<li>Diseña un experimento que registra en video la caída de un objeto frente a una escala, y explica sus simplificaciones: sin roce del aire, objeto soltado sin impulso, instante inicial en el cuadro en que se suelta.</li>
+<li>Arma una tabla de posición y tiempo, con el tiempo de cada cuadro del video (\(\frac{1}{30}\) s o \(\frac{1}{60}\) s), y la grafica en GeoGebra.</li>
+<li>Compara un modelo afín y uno cuadrático de la posición y elige el cuadrático porque se ajusta a los datos.</li>
+<li>Sabe que la velocidad es la derivada de la posición y la aceleración es la derivada de la velocidad, y obtiene la aceleración como la segunda derivada del modelo: con \(d(t) = at^2 + bt + c\), es \(2a\).</li>
+<li>Calcula las velocidades medias entre cuadros consecutivos (U3T1L1 y U3T1L4), las grafica en el instante medio de cada intervalo y comprueba que quedan cerca de una recta: la velocidad crece lo mismo en tiempos iguales, y la pendiente de esa recta es otra estimación de la aceleración.</li>
+<li>Sabe que elegir un modelo cuadrático no prueba que la aceleración sea constante: lo supone. La evidencia la dan las velocidades medias.</li>
+<li>Compara su estimación con 9.8 m/s² y explica la diferencia por el experimento: la duración de cada cuadro, la elección del instante inicial, la escala y la perspectiva.</li>
+<li>Comunica el trabajo en un reporte y una presentación.</li>
+</ul>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>La velocidad media e instantánea y la razón de cambio con datos medidos se enseñan antes: U3T1L1 y U3T1L4. La segunda derivada como concepto llega después, en U3T3L3; aquí basta derivar dos veces.</li>
+<li>La integral como proceso inverso de la derivada (de la aceleración constante a la posición): Unidad 4.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se recuperan la velocidad media como pendiente de una secante y la velocidad instantánea como su límite (U3T1L1) y la razón media entre mediciones como la mejor estimación con datos medidos (U3T1L4). Pregunta actual de la Etapa 1.2: en un movimiento rectilíneo, ¿qué relación hay entre la aceleración y las derivadas?</li>
+<li><strong>Contexto.</strong> Un texto con imágenes reemplaza los dos videos. La creencia de que la calabaza llega antes que la manzana; Galileo la cuestiona; la caída es demasiado rápida para medirla en su época (un objeto cae 2 m en unos 0.64 s), por eso usó un plano inclinado y midió el tiempo con un reloj de agua. El problema: ¿con qué aceleración caen los objetos? Los V/F de la Etapa 1.1 se reescriben sobre el texto.</li>
+<li><strong>Construcción, el ciclo de modelamiento.</strong> Una cápsula presenta las cuatro etapas con la imagen del ciclo. El proyecto las recorre en orden y puede volver atrás.</li>
+<li><strong>Construcción, entender y simplificar.</strong> Cada equipo diseña el experimento y entrega un documento con el paso a paso, los datos que registrará, los materiales, cómo procesará los datos y sus simplificaciones. Las recomendaciones de las orientaciones al docente pasan al texto del estudiante: una escala en la pared, el objeto soltado desde la línea 0, la cámara quieta y paralela a la pared, grabar a 60 cuadros por segundo si se puede, un programa que avance cuadro a cuadro.</li>
+<li><strong>Construcción, matematizar y trabajar matemáticamente.</strong> Con al menos 10 puntos, el equipo grafica posición y tiempo y compara un modelo afín y uno cuadrático con deslizadores o con el comando <code>Ajusta</code> de GeoGebra. Deriva el modelo cuadrático dos veces y obtiene la aceleración. Después calcula las velocidades medias entre cuadros y les ajusta una recta.</li>
+<li><strong>Construcción, obstáculo.</strong> Con los datos de ejemplo de las orientaciones (19 puntos a 30 cuadros por segundo), un equipo fuerza el modelo \(d(t) = at^2\), porque "en \(t = 0\) la posición y la velocidad son 0", y obtiene \(2a \approx 8.35\) m/s². Otro ajusta \(at^2 + bt + c\) y obtiene 9.53 m/s², y la recta de las velocidades medias tiene pendiente 9.61 m/s². La pregunta: ¿por qué difieren? El instante 0 elegido en el video no es exactamente el de la suelta, y forzar el modelo por el origen traslada ese error a la aceleración. Las velocidades medias no dependen de esa elección.</li>
+<li><strong>Construcción, interpretar y validar.</strong> Las preguntas actuales de la Etapa 2.3: \(d(0)\) y \(v(0)\) del modelo y qué significan; el tiempo de caída desde 1 m (unos 0.45 s) y desde 3.5 m (unos 0.85 s), comparado con una medición; la comparación entre equipos que soltaron objetos de distinta masa.</li>
+<li><strong>Sistematización.</strong> La síntesis individual del ciclo (Etapa 2.4): qué se hizo en cada etapa, por qué se eligió el modelo, cómo se mejoraría. Una cápsula: la aceleración es la segunda derivada de la posición; las velocidades medias en línea recta son la evidencia de que es constante.</li>
+<li><strong>Entrega.</strong> Un reporte de equipo con la estructura actual y una presentación en formato libre, evaluados con la rúbrica de <code>LDI_Sugerencias de evaluación_Proyecto</code>. Una sola autoevaluación del trabajo en equipo, al final.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>El proyecto está bien orientado: un problema abierto, un experimento hecho por los estudiantes y entregas parciales por etapa del ciclo. Le faltan dos cosas: la evidencia de que la aceleración es constante, porque el epílogo concluye lo que el modelo cuadrático ya supone, y el lugar de las velocidades medias, que es donde la derivada se ve en los datos. Además se apoya en dos videos y en un ciclo de modelamiento que la Unidad 1 nueva ya no enseña.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introducción al trabajo por proyecto</td>
+<td>Video sobre qué es un proyecto y el ciclo de modelamiento</td>
+<td>—</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Etapa 1.1: Presentando un problema</td>
+<td>Video sobre Galileo; V/F sobre el video; completar; ideas relevantes</td>
+<td>3</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Etapa 1.2: Realizando una investigación</td>
+<td>Aceleración y aceleración de gravedad; relación con las derivadas; qué experimento hacer</td>
+<td>3</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Etapa 1.3</td>
+<td>Autoevaluación del trabajo en equipo</td>
+<td>Encuesta</td>
+<td>Sin equivalente</td>
+</tr>
+<tr>
+<td>Etapa 2.1: Entender y simplificar</td>
+<td>Ciclo de modelamiento; diseño del experimento; preguntas orientadoras; entrega del diseño</td>
+<td>1</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Etapa 2.2: Matematizar y trabajar matemáticamente</td>
+<td>Video del experimento; tabla; gráfico; \(d(t)\), \(v(t)\) y \(a(t)\); valor de \(g\); reporte</td>
+<td>10</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Etapa 2.3: Interpretar y validar</td>
+<td>\(d(0)\), \(v(0)\); tiempos de caída; comparación entre equipos; epílogo sobre la aceleración constante</td>
+<td>1</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Etapa 2.4: Síntesis del ciclo</td>
+<td>Tres preguntas individuales</td>
+<td>3</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Etapa 2.5: Reflexionemos</td>
+<td>Cuatro preguntas individuales</td>
+<td>4</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Etapa 2.6</td>
+<td>Autoevaluación del trabajo en equipo</td>
+<td>Encuesta</td>
+<td>Sin equivalente</td>
+</tr>
+<tr>
+<td>Etapa 3.1: Preparando un reporte</td>
+<td>Estructura y entrega del reporte</td>
+<td>1</td>
+<td>Entrega</td>
+</tr>
+<tr>
+<td>Etapa 3.2: Presentación de resultados</td>
+<td>Elementos y entrega de la presentación</td>
+<td>1</td>
+<td>Entrega</td>
+</tr>
+<tr>
+<td>Etapa 3.3</td>
+<td>Autoevaluación del trabajo en equipo</td>
+<td>Encuesta</td>
+<td>Sin equivalente</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>La conclusión es circular.</strong> El epílogo pregunta si la aceleración del modelo es constante y concluye que los datos "dan luces" de que la distancia es proporcional al tiempo al cuadrado. Si el equipo eligió \(d(t) = at^2\), la segunda derivada es constante por construcción. La evidencia está en las velocidades medias: el documento <code>LDI - Ruta proyecto</code> proponía construir la poligonal de los datos, tabular las pendientes de sus segmentos y ajustarles una recta, y esa estrategia no llegó a Moodle.</li>
+<li><strong>Forzar el modelo por el origen sesga la estimación.</strong> Las orientaciones al docente recomiendan \(d(t) = at^2\) porque \(d(0) = 0\) y \(v(0) = 0\). Con sus propios datos, ese modelo da 8.35 m/s², y el cuadrático completo, 9.53 m/s². La diferencia viene de elegir mal el cuadro inicial, el error más probable del experimento.</li>
+<li><strong>El problema promete más de lo que el experimento mide.</strong> "¿Cómo podemos determinar la aceleración de gravedad en el lugar donde vivimos?" sugiere que el valor cambia de un lugar a otro de manera medible. La aceleración de gravedad varía menos de 1 % en la superficie de la Tierra, y el experimento la estima con un error cercano al 10 %. La Etapa 2.3 ya pregunta "¿con qué aceleración caen los objetos?".</li>
+<li><strong>El ciclo de modelamiento se da por conocido.</strong> La introducción dice que se conoció "en las actividades anteriores": era la Actividad 4 de la Unidad 1 (las paltas), que sale del curso nuevo (decisión 2). El proyecto tiene que presentarlo.</li>
+<li><strong>Dos videos.</strong> La introducción y la historia de Galileo eran videos, y los V/F de la Etapa 1.1 dependen del segundo. Pasan a texto e imagen (decisión 5).</li>
+<li><strong>La matemática del curso aparece poco.</strong> La derivada entra solo para derivar un polinomio de grado 2. Las velocidades medias conectan el proyecto con U3T1L1 y U3T1L4.</li>
+<li><strong>Repetición.</strong> Tres autoevaluaciones de equipo, dos componentes de reflexión individual con preguntas parecidas (2.4 y 2.5) y tres cápsulas que dicen que la entrega "no es definitiva".</li>
+<li><strong>Herramientas.</strong> Moodle sugiere Filmora, MovieMaker y VirtualDub; MovieMaker ya no se distribuye y Filmora es pagado. Un programa gratuito de análisis de video cuadro a cuadro, como Tracker, hace el trabajo y entrega la tabla.</li>
+<li><strong>La precisión que se pide no existe.</strong> Moodle pide medir el tiempo "con al menos dos decimales"; a 30 cuadros por segundo, el tiempo avanza de a 0.033 s y lo da el número de cuadro, no una medición.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Las orientaciones al docente dan un tiempo de caída equivocado.</strong> Para 3.5 m escriben \(t \approx 0.45\) s, el mismo valor que para 1 m. Con \(d(t) \approx 5t^2\) son unos 0.84 s (con el modelo del ejemplo, \(4.17\,t^2\), unos 0.92 s).</li>
+<li><strong>Dos definiciones de aceleración aceptadas que no lo son.</strong> La guía "Para el profe" de la Etapa 1.2 acepta \(a = \frac{v}{t}\) y \(a = \frac{d}{t^2}\). La primera vale solo para una aceleración constante desde el reposo; la segunda es falsa incluso en ese caso, porque desde el reposo \(d = \frac{1}{2} a t^2\) y \(a = \frac{2d}{t^2}\).</li>
+<li><strong>Galileo y el péndulo.</strong> El video dice que Galileo midió los tiempos del plano inclinado con un péndulo. En su descripción del experimento (<em>Discorsi</em>, 1638) usó un reloj de agua.</li>
+<li><strong>Cifra del video.</strong> Un objeto que cae 2 m tarda \(\sqrt{\frac{4}{9.8}} \approx 0.639\) s; el video muestra 0.638.</li>
+<li><strong>Guion y Moodle.</strong> El guion rotula "encuesta" componentes que en Moodle son cuestionarios, numera "Proyecto 1.2" la Etapa 1.1, y su lista para el reporte no trae "Conclusiones", que Moodle sí trae. El guion pide "tantos decimales como sea posible" y Moodle "al menos dos".</li>
+<li><strong>Redacción.</strong> "en la cuál"; "perfil de instragram"; "experimentó"; "¿cuánto vale \(a(1)\)" sin cerrar la pregunta.</li>
+<li>Se verificaron: el tiempo de caída desde 2 m; el ajuste de los datos de ejemplo de las orientaciones (\(4.17\,t^2\), 8.35 m/s²); el tiempo desde 1 m (0.45 s con \(5t^2\)).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el ciclo de modelamiento completo y por etapas (<code>eb140a02bafc</code>, <code>3fac3836cc3b</code>, <code>afb8ab52e72d</code>), que se reutilizan. Los diseños del video de Galileo (caricatura, calabaza y manzana, torre de Pisa, plano inclinado con campanillas, reloj digital) sirven para el texto del Contexto, con el reloj de agua en lugar del péndulo.</li>
+<li><strong>Videos de contexto:</strong> la introducción contaba qué es un proyecto y las etapas del ciclo; el de Galileo, la creencia de que lo pesado cae antes, la torre de Pisa, la dificultad de medir y el plano inclinado. Pasan al Contexto como texto e imagen (decisión 5).</li>
+<li><strong>Documentos para el docente:</strong> <code>LDI_ORIENTACIONES PARA EL DOCENTE</code>, con las recomendaciones del experimento, un ejemplo de datos (19 puntos a 30 cuadros por segundo) y respuestas esperadas, que hay que corregir; <code>LDI_Sugerencias de evaluación_Proyecto</code>, con las rúbricas, que esta ficha no revisó.</li>
+<li><strong>GeoGebra:</strong> el estudiante trabaja en un archivo propio; no hay recursos incrustados.</li>
+<li>No hay personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el problema y el experimento; las preguntas de la Etapa 1.2; el diseño por equipo con sus seis aspectos; la Etapa 2.2, con las velocidades medias agregadas; las preguntas de interpretación y validación; la síntesis del ciclo; el reporte y la presentación; una autoevaluación de equipo.</li>
+<li><strong>Sale:</strong> los dos videos; "en el lugar donde vivimos"; la recomendación de forzar \(d(t) = at^2\); el epílogo como prueba de que la aceleración es constante; dos de las tres autoevaluaciones; la Etapa 2.5, que repite la 2.4; dos de las tres cápsulas sobre entregas no definitivas.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Cuántas clases ocupa.</strong> La ruta deja abierta la decisión 3 y dice que el proyecto puede ocupar más de una clase. Una propuesta: diseño y registro; modelo y validación; presentación.</li>
+<li><strong>La idea 3 de la ruta</strong> dice "ajustar un modelo cuadrático". La ficha propone comparar un modelo afín y uno cuadrático y agregar las velocidades medias, que son las que muestran que la aceleración es constante.</li>
+<li><strong>Si el proyecto evalúa la unidad.</strong> Hoy es una actividad aparte con rúbrica propia. Si cuenta como evaluación, la rúbrica tiene que revisarse junto con la evaluación de la unidad.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

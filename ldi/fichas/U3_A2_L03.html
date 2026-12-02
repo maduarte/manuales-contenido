@@ -1,0 +1,313 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U3 A2 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U3 A2 L3 · Derivada de funciones compuestas</h1>
+<p class="lead">Lección 3 de la Actividad 2 de la Unidad 3 del curso implementado, base de U3T2L3 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-derivada-de-funciones-compuestas"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T2L3"><i></i>Propuesta nueva · U3T2L3</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U3_A2_Lección3_Derivada de funciones compuestas</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Identificar propiedades básicas de derivación de funciones. En el guion: comprender y aplicar la regla de la cadena, para así resolver derivadas de funciones compuestas.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Derivar composiciones de funciones con la regla de la cadena, identificando la función de afuera y la de adentro, y usarla para relacionar las razones de cambio de cantidades que dependen unas de otras.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de cálculo. La clase parte de razones de cambio que se multiplican en una cadena de dependencias y termina en una regla para derivar composiciones. Corresponde a U3T2L3 de la ruta nueva.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li>Reconoce cuándo una cantidad depende de otra a través de una tercera y multiplica las dos razones de cambio: si la altura del agua sube 3 cm por minuto y cada centímetro de altura agrega \(\pi r^2\) cm³, el volumen sube \(3\pi r^2\) cm³ por minuto.</li>
+<li>Descompone una función en la de adentro, que se evalúa primero, y la de afuera, que recibe su resultado, como en la L1 del Tema 2 de la Unidad 1: \((x^3 - 3x^2 + 4x)^5\) es \(f(g(x))\) con \(f(x) = x^5\) y \(g(x) = x^3 - 3x^2 + 4x\).</li>
+<li>Aplica la regla de la cadena, \(\left(f(g(x))\right)' = f'(g(x)) \cdot g'(x)\), siempre que existan \(g'(x)\) y \(f'(g(x))\), y la explica: la razón media de la composición es el producto de dos razones medias.</li>
+<li>Ya no olvida la derivada de adentro. Lo detecta en un caso que se puede desarrollar: \(\left((2x)^2\right)'\) no es \(2 \cdot 2x = 4x\), porque \((4x^2)' = 8x\).</li>
+<li>Ya no evalúa \(f'\) en \(g'(x)\) en lugar de \(g(x)\), y encuentra ese error en el cálculo de otro estudiante.</li>
+</ul>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<p>Lecciones de la ruta nueva:</p>
+<ul>
+<li>La derivada de \(e^x\) y \((e^{kx})' = k e^{kx}\): U3T2L4 (A4 L1).</li>
+<li>La derivada de \(\ln x\), obtenida derivando \(e^{\ln x} = x\) con la cadena: U3T2L5 (A4 L2).</li>
+<li>Razones de cambio que no son constantes en una situación, como el tanque cónico: U3T2L6.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Derivar \(f(t) = 7t^2\) (las reglas valen con otra letra), la derivada de un producto con \(4x^3\) y \(3\sqrt{x}\), y escribir \(f(g(x))\) con esas mismas funciones. La pregunta de la suma sale, porque la L2 ya la ejercitó.</li>
+<li><strong>Contexto, la bicicleta.</strong> El plato (20 cm de diámetro), el piñón (15 cm) y la roldana del desviador (5 cm) van en la misma cadena. La animación de los engranajes, o un dibujo con una tabla de vueltas, muestra que cuando el plato da 3 vueltas el piñón da 4 y la roldana 12. Como la cadena avanza lo mismo en los tres, \(\frac{B}{A} = \frac{20}{15} = \frac{4}{3}\) y \(\frac{C}{B} = \frac{15}{5} = 3\), y la razón de vueltas de la roldana al plato es \(\frac{C}{A} = 3 \cdot \frac{4}{3} = 4\). El mismo 4 sale directo de \(\frac{20}{5}\): las dos cuentas coinciden.</li>
+<li><strong>Contexto, el tanque.</strong> El tanque cilíndrico, con su radio dado como número (por ejemplo, 50 cm). El volumen depende de la altura y la altura del tiempo: \(h'(t) = 3\) cm/min y \(V'(h) = 2500\pi\) cm³ por cm, así que el volumen sube \(7500\pi \approx 23\,562\) cm³ por minuto, unos 23.6 litros. Una línea dice qué tienen en común las dos situaciones: las razones de cambio se multiplican.</li>
+<li><strong>Construcción, adentro y afuera.</strong> Para derivar, la composición se descompone en dos funciones, como en la Unidad 1. Se practica con dos o tres expresiones antes de derivar.</li>
+<li><strong>Construcción, el argumento.</strong> La razón media de \(f(g(x))\) se escribe como el producto de dos razones medias, dividiendo y multiplicando por \(g(x + h) - g(x)\). Cuando el incremento tiende a 0, la primera tiende a \(f'(g(x))\), porque \(g(x + h)\) tiende a \(g(x)\) (\(g\) es continua por ser derivable, L2 del Tema 1), y la segunda a \(g'(x)\). Una línea dice que el argumento supone que \(g(x + h) - g(x)\) no vale 0, y que la regla vale igual sin ese supuesto. El incremento se nombra con una letra que no sea \(h\) ni \(r\).</li>
+<li><strong>Construcción, cápsula.</strong> La regla de la cadena, con su condición, en las dos notaciones: \(\left(f(g(x))\right)'\) y \((f \circ g)'(x)\).</li>
+<li><strong>Construcción, comprobar.</strong> \((3x^2 + 1)^2\) se deriva desarrollando, \(36x^3 + 12x\), y con la cadena, \(2(3x^2 + 1) \cdot 6x\): las dos vías coinciden.</li>
+<li><strong>Construcción, obstáculo.</strong> Un personaje deriva \((2x)^2\) como \(2 \cdot 2x = 4x\). El otro desarrolla: \((2x)^2 = 4x^2\), cuya derivada es \(8x\). En \(x = 1\), 4 frente a 8. Lo que falta es multiplicar por la derivada de adentro, que es 2.</li>
+<li><strong>Construcción, pasos.</strong> \((x^3 - 3x^2 + 4x)^5\) en cuatro pasos (identificar \(f\) y \(g\), derivarlas, evaluar \(f'\) en \(g(x)\), multiplicar), y las tarjetas que ordenan esos pasos para \(w(x) = \sqrt{x^3 + 2x}\), con \(w\) presentada antes de la pregunta.</li>
+<li><strong>Sistematización.</strong> Diapositivas con las dos situaciones, la regla, sus pasos y los dos errores.</li>
+<li><strong>Práctica.</strong> \(2(x^3 + 1)^5\), \(\sqrt{3 + x^2}\), el cálculo del estudiante que evalúa \(f'\) en \(g'(x)\) y su corrección (\(3\sqrt{x}\)), y la energía acústica \(E(r) = \frac{4r}{(r + 1)^2}\) del guion de la L2, que combina el cociente con la cadena. Las respuestas se corrigen solas.</li>
+<li><strong>Ticket.</strong> Las tres preguntas actuales, con un distractor más en la última: \(\frac{1}{\sqrt{5x^3}}\), la derivada de afuera sin multiplicar por la de adentro.</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase sigue el orden de la ruta, con dos situaciones que motivan la regla, un argumento con razones medias, una comprobación y práctica en pasos. Le falta el obstáculo central, olvidar la derivada de adentro, y tiene una clave errónea en Moodle. Las dos situaciones tienen razones de cambio constantes, así que la multiplicación se ve, pero no se ve que cada derivada se evalúe en el punto que le corresponde.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Derivada de \(7t^2\); suma y producto de \(4x^3\) y \(3\sqrt{x}\); composición</td>
+<td>4</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Abordando un problema (3.2)</td>
+<td>La bicicleta: comparar vueltas en el gif; distancias \(20A\pi\), \(15B\pi\) y \(5C\pi\); \(\frac{C}{A} = 4\); respuesta abierta; traducción a \(C(B(A))\)</td>
+<td>6</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Abordando un problema (3.3)</td>
+<td>El tanque: \(h'(t) = 3\), \(V'(h) = \pi r^2\), producto</td>
+<td>3 huecos</td>
+<td>Contexto</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.4)</td>
+<td>La regla con la definición y la variable auxiliar \(r\); el caso de \(g\) constante</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: Regla de la cadena</td>
+<td>La regla, con su condición, en dos notaciones</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (3.6)</td>
+<td>\((3x^2 + 1)^2\) por dos vías; \((x^3 - 3x^2 + 4x)^5\) en pasos; ordenar los pasos y derivar \(\sqrt{x^3 + 2x}\), con subidas</td>
+<td>12</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Práctica lo aprendido</td>
+<td>\(2(x^3 + 1)^5\) y \(\sqrt{3 + x^2}\) con subidas; encontrar y corregir el error de un estudiante</td>
+<td>7</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>La regla y sus pasos, con desplegables</td>
+<td>3 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Derivar \(f\), \(g\) y \(f(g(x))\)</td>
+<td>3</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No está el obstáculo central.</strong> Ninguna pregunta pone en juego olvidar la derivada de adentro. El único error trabajado es evaluar \(f'\) en \(g'(x)\), y el Ticket no tiene un distractor con la derivada de afuera sola.</li>
+<li><strong>En la bicicleta la regla no hace falta.</strong> Los tres engranajes van en la misma cadena, así que \(\frac{C}{A} = \frac{20}{5}\) sale directo, y la propia lección lo verifica así. Las vueltas son proporcionales y las razones son constantes: es la composición de dos funciones afines de la L2 del Tema 2 de la Unidad 1.</li>
+<li><strong>El tanque tampoco pide evaluar.</strong> \(V'(h) = \pi r^2\) no depende de \(h\), así que la nota "escribimos \(V'(h(t))\) para explicitar que todas las evaluaciones corresponden al instante \(t\)" no se puede observar en el ejemplo. El radio queda como letra y la respuesta no es un número.</li>
+<li><strong>La deducción con la variable auxiliar es larga</strong> para una clase sin demostraciones formales (decisión 12): cuatro preguntas que el estudiante responde reconociendo la definición. La ruta pide solo escribir la razón media como producto de dos razones medias.</li>
+<li><strong>Las letras \(h\) y \(r\) nombran dos cosas.</strong> \(h\) es el incremento en 3.4 y una función en 3.6 y en la Práctica; \(r\) es el radio del tanque en 3.3 y la variable auxiliar en 3.4.</li>
+<li><strong>Entregas manuscritas.</strong> Cinco preguntas piden subir una foto del desarrollo (decisión 17).</li>
+<li><strong>La Construcción tiene doce preguntas en un componente</strong>, y 3.6 mezcla comprobar la regla con practicarla.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>Clave errónea en Moodle.</strong> La pregunta 7 de 3.6 marca \(f'(x) = x^4\) como correcta para \(f(x) = x^5\). La correcta es \(5x^4\), como dice el guion, y la pregunta 8 ya usa \(5(g(x))^4\).</li>
+<li><strong>Objetivo en Moodle.</strong> Repite el de la L2. El guion tiene el suyo.</li>
+<li><strong>Retroalimentación de la pregunta 2 de 3.6</strong>, en el guion y en Moodle: "\((9x^4)' = 4 \cdot 9x^{4-3}\)" (el exponente es \(4 - 1\)) y "\((6x^2)' = 2 \cdot 3x^{2-1} = 12x\)" (es \(2 \cdot 6x\)).</li>
+<li><strong>Retroalimentación de la pregunta 3 de la Práctica, en Moodle:</strong> "evaluamos \(g(x)\) en \(f'(x)\)", al revés. El guion dice bien "evaluamos \(f'(x)\) en \(g(x)\)".</li>
+<li><strong>El tanque en el guion.</strong> Dice que el volumen aumenta \(3 \cdot 2\pi r^2\) cm³ por minuto; es \(3\pi r^2\). Moodle lo corrigió.</li>
+<li><strong>\(w\) sin presentar en Moodle.</strong> La pregunta 11 de 3.6 pide los pasos para derivar \(w'(x)\), y \(w(x) = \sqrt{x^3 + 2x}\) aparece recién en la retroalimentación de la 12. El guion la presenta antes.</li>
+<li><strong>La bicicleta.</strong> "La cadena transmite ese movimiento al piñón y al desviador, lo que finalmente impulsa a la rueda trasera": la rueda la impulsa el piñón, y la roldana del desviador solo tensa la cadena. "\(\frac{B}{A} = \frac{20}{15}\) corresponde a la razón de cambio instantánea": es el cociente entre totales, y coincide con la razón de cambio porque \(B\) es proporcional a \(A\).</li>
+<li><strong>Redacción y notación.</strong> "Está fórmula"; "número de vuelta"; "número de vueltas da el desviador"; "15 cm," con coma; los cuatro pasos del ¿Qué aprendimos? se ven como "1. 1. 1. 1." en Moodle; LaTeX roto en Moodle en la pregunta 7 de la Práctica (<code>\\( \[f(g(x))\]'\\\]</code>) y en el guion en el Ticket (<code>\dfrac{1}}</code>, <code>sqrt</code> sin barra) y en el Recordemos (<code>12\sqrt{x^3})</code>); en el guion, "también es siendo válida" y dos componentes rotulados 4º.</li>
+<li>Se verificaron y están correctas las demás claves: el Recordemos, la bicicleta (\(\frac{4}{3}\), 3 y 4, con el gif de 3, 4 y 12 vueltas), los huecos del tanque en Moodle, la deducción, \((3x^2 + 1)^2\), la derivada de \((x^3 - 3x^2 + 4x)^5\) y de \(w\), la Práctica (\(30x^2(x^3 + 1)^4\), \(\frac{x}{\sqrt{3 + x^2}}\), paso 3 y \(3\sqrt{x}\)) y el Ticket.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> el sistema de cambios de la bicicleta (<code>967afbc80a96</code>), el tanque (<code>9036d3e78ce4</code>) y las cuatro tarjetas de los pasos. Se redibujan en la paleta MatCon.</li>
+<li><strong>Gif de los engranajes</strong> (IPV del guion): los tres discos giran a la par, 3, 4 y 12 vueltas. Se reemplaza por un dibujo con la tabla de vueltas, o se conserva si diseño lo hace sin sonido; no es un video de contexto.</li>
+<li><strong>Arrastres:</strong> las tarjetas de \(36x^3 + 12x\) y las de los pasos.</li>
+<li><strong>Personajes:</strong> ninguno; el error es de "un estudiante" sin nombre.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos sin la pregunta de la suma; la bicicleta, con la descripción corregida; el tanque, con el radio como número; la descomposición en adentro y afuera; el argumento de las dos razones medias, en una pregunta; la Toma nota; \((3x^2 + 1)^2\) por dos vías; los pasos con \((x^3 - 3x^2 + 4x)^5\) y \(w(x)\); la Práctica completa con respuestas que se corrigen solas; el ¿Qué aprendimos?; el Ticket con un distractor más.</li>
+<li><strong>Sale:</strong> la variable auxiliar \(r\) y tres de las cuatro preguntas de 3.4; la pregunta de la suma del Recordemos; la respuesta abierta de la bicicleta, que pasa a una pregunta cerrada; las subidas de fotos; la pregunta "¿por qué conviene la regla de la cadena?" de 3.6, que la comprobación ya responde.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si la bicicleta se conserva.</strong> Con los tres engranajes en la misma cadena, la regla da lo que la cuenta directa ya da. Una alternativa en el mismo contexto es encadenar dos transmisiones distintas: el plato mueve al piñón por la cadena, y el piñón y la rueda trasera giran juntos en el mismo eje, así que la distancia que avanza la bicicleta por cada vuelta de los pedales es \(\frac{4}{3}\) del perímetro de la rueda. Otra es el globo de la L1 del Tema 2 de la Unidad 1, donde la presión depende de la altura y la altura del tiempo, que da razones que cambian si se tiene un modelo de la presión.</li>
+<li><strong>Notación de Leibniz</strong> (decisión 18). En el tanque, \(\frac{dV}{dt} = \frac{dV}{dh} \cdot \frac{dh}{dt}\) muestra la cadena mejor que \(V'(h(t)) \cdot h'(t)\), pero el curso hasta aquí usa solo \(f'\).</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

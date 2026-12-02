@@ -1,0 +1,386 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U1 A1 L03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U1 A1 L3 · Introducción a GeoGebra</h1>
+<p class="lead">Lección 3 de la Actividad 1 de la Unidad 1 del curso implementado, base de U1T1L4 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-3-introducción-a-geogebra"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U1.html#U1T1L4"><i></i>Propuesta nueva · U1T1L4</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U1_A1_Clase 3_GeoGebra</code>. La copia ajustada, <code>Copia de LDI_U1_A1_Clase 3_GeoGebra</code>, es la que se montó</td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Hacer uso de GeoGebra para graficar distintas familias de funciones, usar deslizadores y editar los gráficos, y crear una cuenta de GeoGebra para guardar el trabajo y compartirlo con compañeros y profesores.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Describir, con deslizadores de GeoGebra, qué le hace cada parámetro al gráfico de las funciones afín, cuadrática, potencia y exponencial, relacionar \(m\) y \(b\) con la rapidez del cambio, y elegir parámetros que ajusten un modelo a datos dados.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar a fondo</strong> (pasa a U1T1L4, "Variar los parámetros"; lo instrumental pasa a un instructivo)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición: la clase recoge los modelos de las Lecciones 1 a 3 y mira qué le pasa al gráfico cuando cambia cada parámetro. GeoGebra entra como la herramienta que permite moverlos.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante:</p>
+<ul>
+<li><strong>Crea un deslizador.</strong> Sabe que al escribir en GeoGebra una expresión con una letra libre se crea un deslizador para esa letra, que empieza en 1 y va de −5 a 5, y que se pueden cambiar su mínimo, su máximo y su incremento.</li>
+<li><strong>Describe cada parámetro de cada familia:</strong></li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Familia</th>
+<th>Parámetro</th>
+<th>Qué le hace al gráfico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\(mx + n\)</td>
+<td>\(m\)</td>
+<td>Cambia la razón de cambio: la inclinación de la recta</td>
+</tr>
+<tr>
+<td></td>
+<td>\(n\)</td>
+<td>Mueve la recta hacia arriba o hacia abajo</td>
+</tr>
+<tr>
+<td>\(a(x - h)^2 + k\)</td>
+<td>\(h\) y \(k\)</td>
+<td>Trasladan la parábola; su vértice es \((h, k)\). Con \(h = 2\), \(x - 2\) la mueve a la derecha</td>
+</tr>
+<tr>
+<td></td>
+<td>\(a\)</td>
+<td>La estira si \(\lvert a \rvert &gt; 1\), la achata si \(\lvert a \rvert &lt; 1\), y con \(a &lt; 0\) abre hacia abajo</td>
+</tr>
+<tr>
+<td>\(a \cdot b^x\)</td>
+<td>\(a\)</td>
+<td>Es el valor en \(x = 0\); con \(a &lt; 0\) el gráfico se refleja respecto del eje \(x\)</td>
+</tr>
+<tr>
+<td></td>
+<td>\(b\)</td>
+<td>Decide qué tan rápido cambia: con \(a &gt; 0\), crece si \(b &gt; 1\) y decrece si \(0 &lt; b &lt; 1\)</td>
+</tr>
+<tr>
+<td>\(x^n\), \(n\) entero positivo</td>
+<td>\(n\)</td>
+<td>La forma depende de la paridad: con \(n\) par el gráfico pasa por \((-1, 1)\) y \((1, 1)\) y nunca baja de 0; con \(n\) impar pasa por \((-1, -1)\) y \((1, 1)\)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Compara potencias.</strong> Entre −1 y 1, la potencia mayor queda más cerca de 0; fuera de ese intervalo, más lejos.</li>
+<li><strong>Ajusta un modelo a otros datos.</strong> Lee el valor inicial en los datos (\(n\) o \(a\)) y la razón de cambio o el factor en cómo cambian los datos (\(m\) o \(b\)).</li>
+</ul>
+<p>Ya no confunde el sentido de la traslación (en \((x - h)^2\) con \(h\) positivo, la parábola se mueve a la derecha) ni cree que \(x^n\) con \(n\) mayor queda siempre por encima.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Decidir qué familia modela una situación: U1T1L5.</li>
+<li>Las traslaciones y los estiramientos como composición con funciones afines: U1T2L3.</li>
+<li>Las potencias con exponente negativo y lo que hacen las potencias lejos de 0: Unidad 2, Tema 1, L2. Lo que hacen \(\frac{1}{x}\) y \(\frac{1}{x^2}\) cerca de 0: Unidad 2, Tema 3, L4.</li>
+<li>Qué le pasa a \(x^n\) con \(x\) fijo cuando \(n\) crece, que es el límite de una sucesión: Unidad 2, Tema 2.</li>
+<li>Crear una cuenta de GeoGebra, guardar y exportar archivos: instructivo aparte, fuera de las lecciones.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Los tres modelos de las Lecciones 1 a 3 en una diapositiva, con sus parámetros a la vista: \(V(t) = 300 - 15t\), \(d(v) = 0.0064\,v^2\) y el valor del auto, \(10 \cdot 0.85^t\) millones. Una pregunta pide asociar cada número con lo que significa en su situación.</li>
+<li><strong>Contexto.</strong> Los mismos modelos con otros datos: otro tanque, que se vacía a otro ritmo; el frenado en pavimento mojado; otra tasa de depreciación. La pregunta que abre la clase: qué número de la fórmula cambia en cada caso, y qué le pasa al gráfico.</li>
+<li><strong>Construcción, el deslizador.</strong> El paso a paso actual: escribir \(g(x) = (x - h)^2\), ver que GeoGebra grafica \(h = 1\) y que el deslizador va de −5 a 5. Se conservan las dos preguntas sobre eso.</li>
+<li><strong>Construcción, la recta.</strong> Los deslizadores de \(m\) y \(n\) del recurso <code>grafica_lineal_afin.ggb</code> (viene de la L1), con las cuatro frases actuales. \(m\) se lee como la razón de cambio de la L1.</li>
+<li><strong>Construcción, la parábola.</strong> Las preguntas actuales de \(h\) y \(k\). <strong>Obstáculo:</strong> el estudiante anticipa que \((x - 2)^2\) se mueve a la izquierda, por el signo menos. Se resuelve con un punto: \((x - 2)^2\) vale 0 en \(x = 2\), así que el vértice está en 2. Después, \(kx^2\) con la pregunta actual de los cuatro casos, con los nombres "estira" y "achata".</li>
+<li><strong>Construcción, la exponencial.</strong> Nueva: \(a \cdot b^x\) con deslizadores, \(b\) entre 0.1 y 3, porque con \(b \le 0\) la expresión no está definida para todo \(x\). Se relaciona \(b\) con la depreciación de la L3: \(b = 0.85\) pierde el 15 % por paso.</li>
+<li><strong>Construcción, las potencias.</strong> El deslizador de \(n\) con incremento 2, primero de 2 a 20 y después de 1 a 21. Se conservan las preguntas de \(f(1)\) y \(f(-1)\) y la comparación de los gráficos dentro y fuera de \([-1, 1]\).</li>
+<li><strong>Construcción, la tabla de parámetros.</strong> Una cápsula reúne lo que hace cada parámetro de cada familia.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la tabla de parámetros y la regla de ajuste: el valor inicial se lee en los datos, y la razón de cambio o el factor, en cómo cambian.</li>
+<li><strong>Práctica.</strong> Ajustar los modelos del Contexto con deslizadores: el tanque de 400 litros que se vacía en 16 minutos (\(m = -25\)), el frenado de un auto que a 50 km/h frena en 24 m (\(a = 0.0096\)) y un auto que pierde el 20 % por año (\(b = 0.8\)).</li>
+<li><strong>Ticket.</strong> Un gráfico de una familia dada y dos o tres afirmaciones sobre sus parámetros, como "\(h\) es negativo" o "\(b\) es mayor que 1".</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase es sobre todo instrumental: siete de sus doce componentes enseñan a acceder a GeoGebra, exportar imágenes, crear una cuenta y subir archivos, sin un problema que necesite la herramienta. Tiene una buena exploración de \((x - h)^2 + k\), \(kx^2\) y \(x^n\), pero le faltan la afín y la exponencial, y no relaciona los parámetros con la rapidez del cambio.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Explicar qué es el gráfico de una función</td>
+<td>1</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Toma nota: acceso a GeoGebra</td>
+<td>Por qué GeoGebra; recorrido guiado de acceso</td>
+<td>—</td>
+<td>Instructivo</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>\(x^2\) y \((x - h)^2\): valor inicial de \(h\), intervalo del deslizador, traslación horizontal; \(+k\) y el vértice</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: guarda tu trabajo</td>
+<td>Acomodar la vista y exportar una imagen</td>
+<td>—</td>
+<td>Instructivo</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Subir la imagen</td>
+<td>1</td>
+<td>Instructivo</td>
+</tr>
+<tr>
+<td>Toma nota: crea tu cuenta</td>
+<td>Recorrido guiado</td>
+<td>—</td>
+<td>Instructivo</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Crear la cuenta</td>
+<td>—</td>
+<td>Instructivo</td>
+</tr>
+<tr>
+<td>Toma nota: guardar y compartir</td>
+<td>Recorrido guiado de carpetas y archivos</td>
+<td>—</td>
+<td>Instructivo</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>Carpeta "Calculo"; \(kx^2\) en cuatro casos; subir el archivo</td>
+<td>2</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos</td>
+<td>\(x^n\) con \(n\) par y con \(n\) impar: \(f(1)\), \(f(-1)\) y qué pasa con \(x\) fijo cuando \(n\) crece; subir el archivo</td>
+<td>10</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota: gráficos de la función potencia</td>
+<td>Cinco formas según la paridad y el signo de \(n\)</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Deslizadores, traslaciones, conjeturar con graficadoras, ajustar a datos</td>
+<td>1 hueco</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>Graficar \(x^{-n}\) con \(n\) par y subir el archivo; elegir el gráfico de \(x^{-n}\) con \(n\) impar</td>
+<td>2</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay problema.</strong> La clase empieza con "explica qué es el gráfico de una función" y sigue con instrucciones. Ninguna situación pide mover un parámetro.</li>
+<li><strong>Lo instrumental ocupa la clase.</strong> Siete componentes son de acceso, cuenta, exportación y archivos, con tres recorridos guiados, y cuatro preguntas piden subir un archivo para que lo corrija el docente (decisión 17).</li>
+<li><strong>Los parámetros no se relacionan con el cambio.</strong> La clase describe traslaciones y estiramientos, y la ruta pide además leer \(m\) y \(b\) como la rapidez del cambio de las Lecciones 1 a 3.</li>
+<li><strong>Faltan la afín y la exponencial.</strong> La afín está en la L1 (deslizadores de \(m\) y \(n\)); la exponencial no aparece en la Actividad 1.</li>
+<li><strong>Las potencias mezclan dos preguntas.</strong> Una es cómo cambia el gráfico de \(x^n\) según \(n\); la otra, qué le pasa a \(x^n\) con \(x\) fijo cuando \(n\) crece, que es el límite de la sucesión \(x^n\) y es de la Unidad 2. Diez preguntas abiertas recorren los casos uno por uno.</li>
+<li><strong>Las potencias negativas entran sin construirse.</strong> La Toma nota y el Ticket usan \(x^{-n}\), con sus asíntotas, sin que ninguna pregunta las explore.</li>
+<li><strong>No hay obstáculo.</strong> La traslación de \((x - h)^2\) es el lugar natural del error de signo y la clase no lo aborda: la retroalimentación solo enuncia la regla.</li>
+<li><strong>Léxico.</strong> "Se contrae (se acerca al eje \(y\))" y "se dilata" describen \(kx^2\); la ruta dice "estira" y "achata", que describen lo que pasa en vertical.</li>
+<li><strong>La Sistematización tiene un solo hueco</strong>, y el Ticket mide las potencias negativas, que la clase no trabaja.</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>"\(x^n\) para \(n\) par es siempre positivo":</strong> vale 0 en \(x = 0\). Es "nunca es negativo".</li>
+<li><strong>El deslizador de 0 a 20 con incremento 2 incluye \(n = 0\)</strong>, y \(x^0 = 1\) es la recta horizontal, aunque el texto dice que \(n\) varía en los enteros positivos. Debe empezar en 2.</li>
+<li><strong>Retroalimentación de \(n\) impar con \(-1 &lt; x &lt; 0\):</strong> dice que \(x^n\) "toma valores cada vez más pequeños, pero siempre negativos". Toma valores cada vez mayores, que se acercan a 0: con \(x = -0.5\), vale −0.5, −0.125 y −0.03125. Lo que disminuye es su valor absoluto.</li>
+<li><strong>Retroalimentación de \(k\):</strong> dice "traslación vertical de la parábola \(f(x) = (x - h)^2\)", y \(f\) es \(x^2\).</li>
+<li><strong>Guion original y Moodle.</strong> El guion original pedía "los casos \(0 &lt; k &lt; 1\), \(k &lt; 1\)" (es \(k &gt; 1\)) y en el Ticket omitía \(n &gt; 0\). La copia ajustada y Moodle lo corrigen.</li>
+<li><strong>Imágenes en servidores antiguos.</strong> Las del paso a paso y las cuatro alternativas del Ticket están en <code>static.sumaysigue.uchile.cl</code> y en <code>lh*.googleusercontent.com</code>. Las del Ticket no se pudieron revisar.</li>
+<li><strong>Redacción.</strong> ".gbb" por ".ggb"; "Calculo" sin tilde; "click" en el guion original (la copia ajustada pide "clic"); "(\(h,k\)" sin cerrar el paréntesis.</li>
+<li>Se verificaron y están correctas las claves que no dependen de imágenes: \(h = 1\), de −5 a 5, mínimo 1, máximo 21 e incremento 2, y los casos de \(f(1)\) y \(f(-1)\).</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> las capturas del paso a paso de GeoGebra, que pasan al instructivo; los cuatro gráficos de \(kx^2\) (<code>fe0fb6d2a963</code>, <code>181476ad14f3</code>, <code>c5b5055235cf</code>, <code>798d024440e4</code>), que se reutilizan; las cinco formas de \(x^n\) (<code>cef8aa84f1b0</code>, <code>2f7d5351b892</code>, <code>9422dd8595a1</code>, <code>6e754983afbe</code>, <code>beb52b602ca0</code>): las tres de \(n\) positivo quedan aquí y las dos de \(n\) negativo pasan a la Unidad 2, Tema 1, L2.</li>
+<li><strong>GeoGebra:</strong> el estudiante trabaja en GeoGebra Clásico. Hacen falta recursos incrustados con deslizadores para las cuatro familias, con el rango de \(b\) fijado entre 0.1 y 3.</li>
+<li><strong>Recorridos guiados:</strong> tres grabaciones de pantalla (acceso, cuenta, carpetas y archivos) y el archivo "Manual de GeoGebra". No son videos de contexto: pasan al instructivo.</li>
+<li>No hay personajes.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> la exploración de \((x - h)^2 + k\) con sus cuatro preguntas; la de \(kx^2\); la de \(x^n\) con \(n\) positivo, reducida a la forma del gráfico y a la comparación dentro y fuera de \([-1, 1]\); las tres formas de \(x^n\) con \(n\) positivo; los deslizadores de \(m\) y \(n\) de la L1.</li>
+<li><strong>Sale:</strong> el acceso a GeoGebra, la cuenta, la exportación y las subidas de archivos, que pasan al instructivo; la pregunta "explica qué es el gráfico de una función"; el estudio de \(x^n\) con \(x\) fijo y \(n\) creciente; las potencias negativas de la Toma nota y el Ticket, que pasan a la Unidad 2.</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si la L4 conserva \(x^n\) con \(x\) fijo y \(n\) creciente</strong>, como anticipo de las sucesiones de la Unidad 2, o lo deja entero para el Tema 3 de esa unidad.</li>
+<li><strong>Si el estudiante trabaja en GeoGebra Clásico o en recursos incrustados</strong> (decisión 1). Con GeoGebra Clásico hace falta el instructivo antes de la L4, y la evidencia del trabajo depende de la decisión 17.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>

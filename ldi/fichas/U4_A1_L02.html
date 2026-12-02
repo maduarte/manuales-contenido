@@ -1,0 +1,358 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDI · Ficha U4 A1 L02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+header.top a{color:inherit;text-underline-offset:.2em}
+.enl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.enl a{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;font-size:.86rem;line-height:1.35;text-decoration:none;color:var(--ink);background:var(--ground)}
+.enl a:hover,.enl a:focus-visible{border-color:var(--c);outline:none}
+.enl i{width:.6rem;height:.6rem;border-radius:50%;background:var(--c);flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:1rem 0 1.6rem}
+a.card{display:grid;grid-template-columns:.8rem 1fr;gap:.8rem;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--c);transform:translateY(-1px);outline:none}
+a.card i{width:.8rem;height:.8rem;border-radius:50%;background:var(--c);margin-top:.3rem}
+a.card b{display:block;font-weight:600;line-height:1.3}
+a.card span{display:block;color:var(--muted);font-size:.86rem;margin-top:.2rem;line-height:1.4}
+main h3.tema{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:1.6rem 0 .3rem}
+.lecs{margin:0 0 1rem;border-top:1px solid var(--line)}
+.lec{padding:.75rem 0;border-bottom:1px solid var(--line)}
+.lec p{margin:0;max-width:none}
+.lec .cod{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;font-weight:600;color:var(--purple-ink);margin-right:.45rem}
+.lec small{display:block;color:var(--muted);font-size:.84rem;margin-top:.1rem}
+.lec .enl{margin:.5rem 0 0}
+.leccion h3{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h3 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
+.nota{color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script></head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow"><a href="../index.html">LDI</a> · Ficha de una lección implementada</p>
+<h1>U4 A1 L2 · Nociones de integración</h1>
+<p class="lead">Lección 2 de la Actividad 1 de la Unidad 4 del curso implementado, base de U4T1L2 en el curso nuevo.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#qué-logra-la-clase">Qué logra la clase</a></li><li class="sub"><a href="#logro">Logro</a></li><li class="sub"><a href="#lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</a></li><li class="sub"><a href="#cómo-lo-logra">Cómo lo logra</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<main>
+<div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-nociones-de-integración"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U4.html#U4T1L2"><i></i>Propuesta nueva · U4T1L2</a></div><div class="tablewrap"><table>
+<tbody>
+<tr>
+<td>Guion de Drive</td>
+<td><code>LDI_U4_A1_Clase2_ Aproximando áreas</code></td>
+</tr>
+<tr>
+<td>Objetivo declarado</td>
+<td>Usar sumas de Riemann para aproximar el área bajo una curva.</td>
+</tr>
+<tr>
+<td>Objetivo propuesto</td>
+<td>Acotar el área bajo una curva entre una suma inferior y una superior de rectángulos de igual base, eligiendo la altura de cada rectángulo según la función crezca o decrezca en el subintervalo; comprobar que con más rectángulos las dos sumas se acercan; y reconocer el área como el único número que queda entre todas ellas.</td>
+</tr>
+<tr>
+<td>Veredicto</td>
+<td><strong>Remodelar</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="qué-logra-la-clase">Qué logra la clase</h2>
+<p>Nivel de noción e intuición. La clase acota el área con sumas y ve cómo se acercan. El cálculo exacto con \(n\) cualquiera y el nombre de integral definida son de la L3.</p>
+<h3 id="logro">Logro</h3>
+<p>Al terminar, el estudiante acota el área bajo una curva que no es un segmento:</p>
+<ul>
+<li><strong>Suma inferior:</strong> la suma de las áreas de rectángulos de igual base que quedan bajo la curva. Es menor que el área.</li>
+<li><strong>Suma superior:</strong> la de rectángulos que cubren la curva. Es mayor que el área.</li>
+</ul>
+<p>Elige la altura de cada rectángulo según lo que hace la función en el subintervalo:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>La función en el subintervalo</th>
+<th>Altura inferior</th>
+<th>Altura superior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crece</td>
+<td>Valor en el borde izquierdo</td>
+<td>Valor en el borde derecho</td>
+</tr>
+<tr>
+<td>Decrece</td>
+<td>Valor en el borde derecho</td>
+<td>Valor en el borde izquierdo</td>
+</tr>
+<tr>
+<td>Sube y baja</td>
+<td>Su menor valor ahí, leído en GeoGebra</td>
+<td>Su mayor valor ahí</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ya no toma siempre el borde izquierdo como altura inferior: en una función decreciente, ese rectángulo queda sobre la curva.</p>
+<p>En \(x^2\) entre 0 y 3, calcula las dos sumas con 3 y con 6 rectángulos y lee las de 300 en GeoGebra:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rectángulos</th>
+<th>Suma inferior</th>
+<th>Suma superior</th>
+<th>Diferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>5</td>
+<td>14</td>
+<td>9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6.875</td>
+<td>11.375</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>300</td>
+<td>8.955</td>
+<td>9.045</td>
+<td>0.09</td>
+</tr>
+</tbody>
+</table></div>
+<p>Explica de dónde sale la diferencia: los rectángulos de las dos sumas son los mismos corridos un lugar, así que la superior tiene uno más alto al final y la inferior, uno de altura 0 al comienzo. La diferencia es \((f(3) - f(0)) \cdot \frac{3}{n} = \frac{27}{n}\). Lee esa diferencia con la frase del curso: desde cierto \(n\), todos los valores de \(\frac{27}{n}\) quedan tan cerca de 0 como queramos; por ejemplo, desde \(n = 271\) quedan bajo 0.1. Como el área queda entre las dos sumas para todo \(n\), y las sumas quedan tan cerca entre sí como queramos, un solo número queda entre todas ellas: ese número es el área. Con las tablas conjetura que es 9.</p>
+<p>Usa los comandos <code>SumaInferior(f, a, b, n)</code> y <code>SumaSuperior(f, a, b, n)</code> de GeoGebra.</p>
+<h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
+<ul>
+<li>Escribir las sumas para \(n\) cualquiera, calcular su límite y nombrar la integral definida: L3.</li>
+<li>Las sumas como sucesiones y su límite: U2, Tema 2 (U2T2L2 y U2T2L3), que la L3 retoma.</li>
+<li>Estimar una cantidad acumulada a partir de mediciones, con sumas inferior y superior: U4T1L4.</li>
+</ul>
+<h3 id="cómo-lo-logra">Cómo lo logra</h3>
+<ol type="1">
+<li><strong>Activación.</strong> Se recupera de la L1 que la distancia es el área bajo el gráfico de la velocidad, con el problema actual del Recordemos (90 m en 30 s), y que un gráfico que no es un segmento deja la pregunta abierta.</li>
+<li><strong>Sin Contexto.</strong> La clase trabaja directamente sobre \(x^2\) (decisión 2 del plan). La pregunta de la L1, cómo calcular el área si el gráfico es una curva, cumple ese papel.</li>
+<li><strong>Construcción, primera estimación.</strong> En grupo, el estudiante estima el área bajo \(x^2\) entre 0 y 3 con figuras conocidas. La cuadrícula de rectangulitos de 0.3 por 1 da una cota inferior de 22 rectangulitos y una superior de 40: el área queda entre 6.6 y 12. Esta estimación muestra la idea de acotar por abajo y por arriba.</li>
+<li><strong>Construcción, sumas con rectángulos de igual base.</strong> Con 3 rectángulos de base 1: la suma inferior usa las alturas 0, 1 y 4 y vale 5; la superior usa 1, 4 y 9 y vale 14. Con 6 rectángulos de base 0.5, el estudiante completa una tabla de alturas y obtiene 6.875 y 11.375. Las dos cotas se acercan.</li>
+<li><strong>Construcción, la diferencia.</strong> El estudiante compara las dos listas de alturas y ve que comparten todas menos una. Escribe la diferencia para 3, 6 y \(n\) rectángulos: 9, 4.5 y \(\frac{27}{n}\). En el GeoGebra de las sumas, mueve \(n\) hasta 300 y lee 8.955 y 9.045. Una pregunta lee la cercanía con un número elegido: desde qué \(n\) las dos sumas quedan a menos de 0.1 una de la otra (\(n = 271\)).</li>
+<li><strong>Construcción, el área como único número entre las sumas.</strong> Si dos números quedaran entre todas las sumas, su distancia sería menor que \(\frac{27}{n}\) para todo \(n\), y eso solo pasa si son iguales. Se nombra: el área es el único número que queda entre todas las sumas inferiores y superiores. Se conjetura que vale 9; la L3 lo calcula.</li>
+<li><strong>Construcción, obstáculo.</strong> \(4 - x^2\) entre 0 y 2, con 4 rectángulos de base 0.5 y un diálogo: un personaje arma la suma inferior con el borde izquierdo, como en \(x^2\), y obtiene 6.25; el otro usa el borde derecho y obtiene 4.25. El gráfico muestra que los rectángulos del primero quedan sobre la curva: 6.25 es la suma superior. El área, que se calcula en el Tema 2, es \(\frac{16}{3} \approx 5.33\). Se cierra la tabla de alturas según la función crezca o decrezca en el subintervalo.</li>
+<li><strong>Construcción, función que sube y baja.</strong> Con una función que tiene un mínimo dentro de un subintervalo, el estudiante busca en GeoGebra el menor valor en ese subintervalo y ve que no está en ningún borde.</li>
+<li><strong>Construcción, comandos.</strong> <code>SumaInferior</code> y <code>SumaSuperior</code> comprueban las sumas de los pasos 4 y 5.</li>
+<li><strong>Sistematización.</strong> Diapositivas con la suma inferior y la superior, la tabla de alturas según la función, la diferencia que tiende a 0 y el área como único número entre todas las sumas.</li>
+<li><strong>Práctica.</strong> \(12x - x^3\) entre 1 y 3 con 10 rectángulos de base 0.2: la función crece hasta 2 y decrece después, así que el estudiante elige el borde en cada mitad, completa la tabla de alturas inferiores (11; 12.672; …; 9) y obtiene 26.72; con <code>SumaSuperior</code> obtiene 29.12.</li>
+<li><strong>Ticket.</strong> El V/F actual sobre \(x^2\) entre 10 y 20, más una afirmación sobre una función decreciente: "en la suma inferior de \(4 - x^2\) entre 0 y 2, la altura del primer rectángulo es \(f(0)\)" (falsa).</li>
+</ol>
+<h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
+<p>La clase recorre la cuadrícula, la suma inferior y la superior con 10 rectángulos, el GeoGebra con \(n\) variable, la relación \(S_n = I_n + \frac{27}{n}\) y las funciones decrecientes y no monótonas. Hasta ahí sirve. Lo que falla es el cierre: la Toma nota define el área de forma circular y supone que las sumas convergen, cuando la relación \(S_n = I_n + \frac{27}{n}\) basta para concluir sin ese supuesto. Las funciones decrecientes se muestran ya resueltas, sin el error que la clase debe desarmar.</p>
+<h3 id="secuencia">Secuencia</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Qué hace</th>
+<th>Preguntas</th>
+<th>En PyE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recordemos</td>
+<td>Distancia como área con velocidad constante, aceleración constante y poligonal; distancia en 30 s</td>
+<td>1</td>
+<td>Activación</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.2)</td>
+<td>Estimar el área bajo \(x^2\) en grupo; cuadrícula; suma inferior y superior con 10 rectángulos de base 0.3; \(S = I + 0.3 \cdot 9\); recapitulación</td>
+<td>9</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.3)</td>
+<td>GeoGebra con \(n\) variable; base \(\frac{3}{n}\); demostrar \(S_n = I_n + \frac{27}{n}\), que los límites coinciden y que el área es ese límite</td>
+<td>5</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Aprendamos juntos (2.4)</td>
+<td>Alturas en funciones decrecientes, crecientes y no monótonas</td>
+<td>4</td>
+<td>Construcción</td>
+</tr>
+<tr>
+<td>Toma nota</td>
+<td>Equipartición; suma inferior con el mínimo y superior con el máximo; área como límite común</td>
+<td>—</td>
+<td>Cápsula</td>
+</tr>
+<tr>
+<td>Practica lo aprendido</td>
+<td>\(12x - x^3\) entre 1 y 3 con 10 rectángulos; comandos de GeoGebra</td>
+<td>7</td>
+<td>Práctica</td>
+</tr>
+<tr>
+<td>¿Qué aprendimos?</td>
+<td>Frases con desplegables</td>
+<td>6 huecos</td>
+<td>Sistematización</td>
+</tr>
+<tr>
+<td>Ticket de salida</td>
+<td>V/F sobre \(x^2\) entre 10 y 20</td>
+<td>6</td>
+<td>Ticket</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="hallazgos">Hallazgos</h3>
+<ul>
+<li><strong>No hay obstáculo.</strong> El componente 2.4 muestra los cuatro gráficos de las sumas de funciones crecientes y decrecientes ya dibujados, y pregunta qué borde se usó. El error de tomar siempre el borde izquierdo nunca se comete; recién la Práctica lo pone en juego, sin retroalimentación.</li>
+<li><strong>Los 10 rectángulos parecen 9.</strong> Con 10 subintervalos y el borde izquierdo, el primer rectángulo tiene altura \(f(0) = 0\). El texto dice "hay 9 rectángulos" y la tabla los numera del 1 al 9 empezando en \(f(0.3)\), así que el "rectángulo 1" de la tabla es el segundo subintervalo. Después la clase dice "el caso visto, \(n = 10\)". Con 3 y 6 rectángulos (los de la ruta) el rectángulo de altura 0 se ve y se nombra.</li>
+<li><strong>Las demostraciones suponen lo que hay que mostrar.</strong> La pregunta 4 del componente 2.3 pide demostrar que los límites de \(I_n\) y \(S_n\) coinciden "suponiendo" que existen, y la 5 aplica límites a \(I_n \le A \le S_n\). Para concluir basta \(S_n - I_n = \frac{27}{n}\) y que el área quede entre las dos sumas para todo \(n\): un solo número cumple eso (paso 6). Los límites de las sumas, como sucesiones, son de la L3.</li>
+<li><strong>La Toma nota es circular.</strong> Empieza con "sea \(A\) el área bajo la curva, que supondremos que existe" y termina "podemos definir el área \(A\) como" el límite. Lo que se define no puede suponerse antes.</li>
+<li><strong>"Positivas".</strong> La Toma nota dice que lo expuesto vale para funciones continuas y positivas. Debe decir que no toman valores negativos: \(x^2\) vale 0 en 0 y es justo el ejemplo de la clase.</li>
+<li><strong>El área se nombra con un promedio.</strong> La recapitulación pide el promedio de las cotas (9.3 con la cuadrícula, 9.05 con los rectángulos) como "aproximación del área". Es una estimación razonable, pero distrae de la idea de la clase, que es que las dos cotas se acercan.</li>
+<li><strong>Opciones que confunden el punto con el valor.</strong> En las preguntas 3 y 4 del componente 2.4, la altura "corresponde a el valor del subintervalo en donde la función alcanza el mínimo". El valor del subintervalo es un \(x\); la altura es el menor valor de la función, \(f\) en ese \(x\). Las opciones "el borde izquierdo de cada subintervalo" tienen el mismo problema: la altura es la función evaluada en el borde.</li>
+<li><strong>La relación del Ticket se lee mal.</strong> \(I_n + 20^2 \cdot \frac{10}{n} = S_n + 10^2 \cdot \frac{10}{n}\) es correcta, pero escrita así no se ve que es la diferencia de la clase, \(S_n - I_n = (f(20) - f(10)) \cdot \frac{10}{n}\).</li>
+</ul>
+<h3 id="errores">Errores</h3>
+<ul>
+<li><strong>"Dos decimales" y claves con uno.</strong> Las preguntas 3 y 8 del componente 2.2 piden dos decimales y aceptan 7.7 y 10.4. Los valores son 7.695 y 10.395, y el promedio es 9.045, que la recapitulación ofrece como 9.05. El guion acepta ±0.1; conviene pedir el valor sin redondear o con tres decimales.</li>
+<li><strong>Guion y Moodle.</strong> El guion clasifica el componente 2.2 como "contenido" y Moodle lo montó como cuestionario. En el guion, la tabla de alturas trae la respuesta de cada fila y una IPP dice que la última no se completa; Moodle deja fija la fila 9 (7.29).</li>
+<li><strong>Redacción y notación.</strong> "Suma Superior(f,a,b,n)", con espacio, en el ¿Qué aprendimos?; "en una lapso de tiempo"; "rectángulos corresponden" ("la altura de los rectángulos corresponde"); "calcula" por "calcular"; en el guion, LaTeX roto (<code>left[a,b]\right</code>, <code>I=}</code>, `\(n\.)`); decimales con coma (0,3; 7,29; 26,72). La Práctica escribe los intervalos como \([1, 2[\) y \(]2, 3]\): sirve, pero 2 es el máximo y pertenece a los dos tramos, así que \([1, 2]\) y \([2, 3]\) es más claro.</li>
+<li>Se verificaron y están correctas las demás claves: el Recordemos (90 m); la cuadrícula (22 y 40 rectangulitos, 6.6 y 12); las alturas con 10 rectángulos; \(S = I + 0.3 \cdot 9\); la base \(\frac{3}{n}\); las alturas en funciones crecientes, decrecientes y no monótonas; la Práctica (base 0.2; las siete alturas; 26.72 y 29.12, que encierran el área exacta, 28); el ¿Qué aprendimos?; el Ticket. Las cifras de la ruta (5 y 14; 6.875 y 11.375; 8.955 y 9.045) también se verificaron.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<ul>
+<li><strong>Imágenes:</strong> la parábola entre 0 y 3; la cuadrícula; las sumas inferior y superior con 10 rectángulos; los cuatro gráficos de funciones crecientes y decrecientes; los dos de la función no monótona con sus rectángulos (<code>41bb3917078c</code>, <code>d534c4e940b6</code>) y los dos de la retroalimentación; los de la Toma nota; los de la Práctica; los dos del Ticket. Se reutilizan, redibujados en la paleta MatCon, salvo los de 10 rectángulos, que se rehacen con 3 y 6.</li>
+<li><strong>GeoGebra:</strong> <code>gs6j2mht</code> (suma inferior con deslizador para \(n\)) y <code>xsscdjgd</code> (suma superior). Se reutilizan; conviene unirlos en uno que muestre las dos sumas y su diferencia. Hace falta uno nuevo, o una construcción guiada, para leer el menor valor de una función que sube y baja dentro de un subintervalo.</li>
+<li>No hay videos ni personajes. El trabajo en grupo se indica con un ícono.</li>
+</ul>
+<h2 id="se-conserva-y-sale">Se conserva y sale</h2>
+<ul>
+<li><strong>Se conserva:</strong> el Recordemos; la estimación libre en grupo y la cuadrícula; la tabla de alturas, con 3 y 6 rectángulos; la relación entre la suma superior y la inferior, ahora como diferencia \(\frac{27}{n}\); los dos GeoGebra; los gráficos de funciones crecientes, decrecientes y no monótonas, con las opciones reescritas; la Práctica completa; el Ticket, con una afirmación más.</li>
+<li><strong>Sale:</strong> los 10 rectángulos y la tabla de 9 alturas; las expresiones con puntos suspensivos para \(n = 10\), que pasan a la L3 como sumatoria; las preguntas 4 y 5 del componente 2.3 (demostrar con límites); la Toma nota en su versión circular; el promedio de las cotas como aproximación del área; "positivas".</li>
+</ul>
+<h2 id="para-decidir">Para decidir</h2>
+<ul>
+<li><strong>Si la función del obstáculo es \(4 - x^2\) entre 0 y 2.</strong> El Recordemos de la L3 usa \(-x^2 + 4\) entre 0.6 y 1.6; usar la misma función une las dos clases, pero la L3 la retomaría como algo ya visto.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>
