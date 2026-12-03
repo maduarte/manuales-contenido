@@ -157,7 +157,7 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tr>
 <tr>
 <td>Objetivo propuesto</td>
-<td>Resolver problemas de optimización en situaciones de negocios y de diseño, eligiendo las variables, comparando dos modelos del mismo problema, interpretando el resultado en el contexto, y resolver un problema con los costos como parámetros para comparar ofertas.</td>
+<td>Resolver problemas de optimización en situaciones de negocios y de diseño, eligiendo las variables, comparando dos modelos del mismo problema e interpretando el resultado en el contexto; evaluar un modelo ajustado a datos con un dato que lo contradice; y resolver un problema con los costos como parámetros para comparar ofertas.</td>
 </tr>
 <tr>
 <td>Veredicto</td>
@@ -166,11 +166,11 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tbody>
 </table></div>
 <h2 id="qué-logra-la-clase">Qué logra la clase</h2>
-<p>Clase de práctica del tema, de nivel de aplicación (U3T3L5 en la ruta). No introduce contenido nuevo: aplica las etapas de la L4 en tres situaciones que agregan, cada una, un juicio que los problemas geométricos no pedían.</p>
+<p>Clase de práctica del tema, de nivel de aplicación (U3T3L5 en la ruta). No introduce contenido nuevo: aplica las etapas de la L4 en tres situaciones que agregan, cada una, un juicio que los problemas geométricos no pedían. En la ruta nueva, las paltas de la Actividad 4 de la Unidad 1 reemplazan al edificio (decisión 2).</p>
 <h3 id="logro">Logro</h3>
 <p>Al terminar, el estudiante resuelve problemas de optimización fuera de la geometría y además:</p>
 <ul>
-<li><strong>Interpreta el resultado de un modelo continuo en una situación discreta.</strong> En el edificio de 175 departamentos, el ingreso máximo del modelo se alcanza con 137.5 departamentos arrendados, un número que no existe; los dos enteros vecinos, 137 y 138, dan el mismo ingreso, $66 171 000.</li>
+<li><strong>Evalúa un modelo ajustado a datos.</strong> Con la recta del precio de las paltas, el ingreso máximo del modelo está en unas 197.7 mil toneladas, dentro del tramo en que vale la recta, y es de unos 676 600 millones de pesos. El dato de 2020, 760 000 millones, supera ese máximo: el estudiante decide qué dice eso del modelo.</li>
 <li><strong>Sabe que la elección de las variables cambia el trabajo y no la respuesta.</strong> En la hoja con márgenes, tomando como variables las medidas de la zona de impresión o las de la hoja, llega a la misma hoja de 9 × 18 cm.</li>
 <li><strong>Reconoce un problema en un intervalo abierto.</strong> En la hoja, el dominio es \(]0, \infty[\) y el teorema de la L2 no asegura un mínimo. Lo justifica con el signo de la derivada: el área decrece hasta el número crítico y crece después.</li>
 <li><strong>Resuelve un problema con parámetros.</strong> En la tubería, el costo por kilómetro por el borde del campo es \(a\) y por el campo es \(b\). El número crítico es \(x = \frac{4a}{\sqrt{b^2 - a^2}}\), y queda dentro de \([0, 4]\) cuando \(b \ge \sqrt{2}\,a\). Con eso compara tres ofertas sin resolver tres veces, y reconoce que en una de ellas el mínimo está en un borde.</li>
@@ -178,13 +178,13 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <h3 id="lo-que-queda-para-otras-lecciones">Lo que queda para otras lecciones</h3>
 <ul>
 <li>Ejercicios de estudio de funciones y de optimización sin la lección que los respalda: la ejercitación del tema (U3T3L6).</li>
-<li>Evaluar si un modelo ajustado a datos sirve para decidir: la decisión abierta 5 de la ruta (las paltas) lo situaría en esta práctica.</li>
+<li>Ajustar la recta del precio a los datos: se entrega hecha. El ajuste a datos se trabaja en U3T2L7.</li>
 </ul>
 <h3 id="cómo-lo-logra">Cómo lo logra</h3>
 <ol type="1">
 <li><strong>Activación.</strong> El Recordemos actual: función objetivo, restricción, dominio y una sola variable, con desplegables.</li>
 <li><strong>Sin Contexto propio.</strong> Cada situación trae su enunciado; la práctica no necesita un relato común.</li>
-<li><strong>Práctica, el edificio.</strong> 175 departamentos se arriendan todos a $350 000; cada $14 000 de aumento deja 4 vacíos. Con \(x\) el aumento y \(y\) los departamentos arrendados, \(y = 175 - \frac{x}{3500}\) e \(I(x) = (350\,000 + x)\left(175 - \frac{x}{3500}\right)\) en \([0, 612\,500]\). El número crítico es \(x = 131\,250\): un arriendo de $481 250 y un ingreso de $66 171 875, con 137.5 departamentos. Se pregunta cuántos departamentos conviene arrendar: con 137 o 138 (aumentos de $133 000 o $129 500) el ingreso es $66 171 000.</li>
+<li><strong>Práctica, las paltas.</strong> Versión corta del ciclo de modelamiento que nombró U3T2L7. El Contexto plantea cuánto conviene producir y la decisión de maximizar el ingreso, y entrega la recta del precio promedio según la producción, \(p(x) = -17.32x + 6846.73\), en pesos por kilo y con \(x\) en miles de toneladas, ajustada a cinco años de datos y válida entre 140 y 245 mil toneladas. El ingreso es \(I(x) = p(x) \cdot x\), en millones de pesos; \(I'(x) = -34.64x + 6846.73\) se anula en \(x \approx 197.65\), dentro del tramo, con un ingreso de unos 676 600 millones. Cierra una pregunta cerrada con el dato de 2020: 190 mil toneladas a 4000 pesos por kilo dan 760 000 millones, más que el máximo del modelo.</li>
 <li><strong>Práctica, la hoja.</strong> 50 cm² de impresión con márgenes de 4 cm arriba y abajo y 2 cm a los lados. Primero se elige entre cuatro esquemas los dos correctos. Con \(x\) e \(y\) las medidas de la zona de impresión, el área de la hoja es \(A(x) = (x + 4)\left(\frac{50}{x} + 8\right) = 8x + \frac{200}{x} + 82\), en \(]0, \infty[\); \(A'(x) = 8 - \frac{200}{x^2}\) vale 0 en \(x = 5\), es negativa antes y positiva después: la hoja mide 9 × 18 cm y tiene 162 cm². Con \(x\) e \(y\) las medidas de la hoja, \(A(x) = x\left(\frac{50}{x - 4} + 8\right)\) en \(]4, \infty[\) da la misma hoja, con más trabajo algebraico.</li>
 <li><strong>Práctica, la tubería.</strong> Con los costos de 20 000 y 40 000 dólares por kilómetro, el número crítico \(\frac{4\sqrt{3}}{3} \approx 2.31\) km da el mínimo, unos 218 564 dólares. Con 22 000 y 28 000, el número crítico (unos 5.08 km) queda fuera de \([0, 4]\) y el mínimo está en el borde \(x = 4\), unos 158 392 dólares: la tubería cruza el campo en diagonal. Con los costos como parámetros, \(C(x) = a(4 - x) + b\sqrt{16 + x^2}\), se obtiene el número crítico general y la condición \(b \ge \sqrt{2}\,a\). Las tres empresas se comparan con esa condición y GeoGebra lo comprueba: A (crítico en 2.56 km, 215 453 dólares), B (1.41 km, 214 392 dólares) y C (el cociente \(\frac{35\,000}{25\,000} = 1.4\) es menor que \(\sqrt{2}\), así que el mínimo está en el borde, 197 990 dólares). C es la más barata.</li>
 <li><strong>Ticket.</strong> El V/F actual sobre las etapas, más una pregunta que use el resultado de la tubería: para unos costos \(a\) y \(b\) dados, ¿el mínimo está en el número crítico o en el borde?</li>
@@ -263,20 +263,20 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <h2 id="recursos">Recursos</h2>
 <ul>
 <li><strong>GeoGebra:</strong> <code>wtgkhhd6</code> (la función de costo con deslizadores para \(a\) y \(b\)). Se reutiliza para comprobar, después del cálculo con parámetros.</li>
-<li><strong>Imágenes:</strong> el gráfico del ingreso (<code>2b972ed581c7</code>); los cuatro esquemas de la hoja, dibujados a mano sobre cuaderno (<code>1fceb56e4c29</code>, <code>cfe43cbdff4f</code>, <code>1df6606b45aa</code>, <code>c844d4f25bd6</code>); la ilustración de las plantas y el campo de cultivo (<code>87ca674ded9a</code>). Se reutilizan.</li>
+<li><strong>Imágenes:</strong> los cuatro esquemas de la hoja, dibujados a mano sobre cuaderno (<code>1fceb56e4c29</code>, <code>cfe43cbdff4f</code>, <code>1df6606b45aa</code>, <code>c844d4f25bd6</code>); la ilustración de las plantas y el campo de cultivo (<code>87ca674ded9a</code>). Se reutilizan. El gráfico del ingreso del edificio (<code>2b972ed581c7</code>) sale con el edificio; el de las paltas se redibuja desde la parábola de U1 A4 L2.</li>
 <li><strong>Tarjetas arrastrables</strong> con las medidas de la hoja (1, 2, 4, 5, 8, 9, 10 y 18 cm). Se reutilizan.</li>
 <li><strong>Video.</strong> Resolvía la hoja con la primera representación: el área \((x + 4)(y + 8)\) con \(xy = 50\), el dominio abierto, el gráfico con la asíntota vertical en 0 y el mínimo en \(x = 5\). No se reutiliza (decisión 5 del plan); pasa a la retroalimentación escrita.</li>
 <li>No hay personajes.</li>
 </ul>
 <h2 id="se-conserva-y-sale">Se conserva y sale</h2>
 <ul>
-<li><strong>Se conserva:</strong> el Recordemos; el edificio, con las claves corregidas; la hoja, con sus dos representaciones; la tubería, con los dos juegos de costos, los parámetros y las tres empresas; el V/F del Ticket.</li>
-<li><strong>Sale:</strong> el video de la hoja; la comparación de empresas solo con deslizadores; los archivos de GeoGebra que se suben; "por el borde del campo", que pasa a "por la orilla del campo" o "junto al camino".</li>
+<li><strong>Se conserva:</strong> el Recordemos; la hoja, con sus dos representaciones; la tubería, con los dos juegos de costos, los parámetros y las tres empresas; el V/F del Ticket.</li>
+<li><strong>Sale:</strong> el edificio, que reemplazan las paltas; el video de la hoja; la comparación de empresas solo con deslizadores; los archivos de GeoGebra que se suben; "por el borde del campo", que pasa a "por la orilla del campo" o "junto al camino".</li>
 </ul>
 <h2 id="para-decidir">Para decidir</h2>
 <ul>
 <li><strong>El largo.</strong> Son tres problemas completos, cada uno de 5 a 10 preguntas. Si no caben en una clase, la segunda representación de la hoja puede pasar a la ejercitación (U3T3L6) sin que la clase pierda la comparación de modelos, que puede hacerse con una pregunta: ¿qué cambia en la función objetivo y qué se mantiene en la respuesta?</li>
-<li><strong>Las paltas.</strong> La decisión abierta 5 de la ruta propone llevar aquí el ciclo de modelamiento de las paltas (ingreso máximo con un precio ajustado a datos). Si entra, reemplaza al edificio, que trabaja el mismo tipo de función.</li>
+<li><strong>Quién decide la producción de paltas.</strong> Conviene que quien modela sea una asociación de productores o una oficina de estudios, y no un agricultor: solo así tiene sentido que el precio dependa de la producción.</li>
 </ul>
 
 </main>

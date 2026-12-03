@@ -143,7 +143,7 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 <p class="lead">Lección 2 de la Actividad 4 de la Unidad 1 del curso implementado, base de U3T3L5 en el curso nuevo.</p>
 </div></header>
 <div class="layout">
-<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#por-qué-sale">Por qué sale</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#por-qué-sale-de-la-unidad-1-y-adónde-va">Por qué sale de la Unidad 1 y adónde va</a></li><li><a href="#diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</a></li><li class="sub"><a href="#secuencia">Secuencia</a></li><li class="sub"><a href="#hallazgos">Hallazgos</a></li><li class="sub"><a href="#errores">Errores</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#se-conserva-y-sale">Se conserva y sale</a></li><li><a href="#para-decidir">Para decidir</a></li></ol></nav>
 <main>
 <div class="enl"><a style="--c:#4aa7ba" href="../../LDI_ruta_curso_implementado.html#lección-2-la-función-que-modela-el-problema"><i></i>Lección en el curso implementado</a><a style="--c:#423475" href="../ruta_U3.html#U3T3L5"><i></i>Propuesta nueva · U3T3L5</a></div><div class="tablewrap"><table>
 <tbody>
@@ -157,17 +157,17 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </tr>
 <tr>
 <td>Objetivo propuesto</td>
-<td>No corresponde: la lección sale de la Unidad 1.</td>
+<td>Pasa, con las otras dos lecciones de la Actividad 4, a la práctica U3T3L5 (Problemas de optimización), cuyo objetivo incluye evaluar un modelo ajustado a datos con un dato que lo contradice.</td>
 </tr>
 <tr>
 <td>Veredicto</td>
-<td><strong>Eliminar</strong></td>
+<td><strong>Mover y condensar</strong> en U3T3L5: la recta del precio, entregada, y el ingreso con su máximo calculado con la derivada</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="por-qué-sale">Por qué sale</h2>
+<h2 id="por-qué-sale-de-la-unidad-1-y-adónde-va">Por qué sale de la Unidad 1 y adónde va</h2>
 <p>Sale con el resto de la Actividad 4 (ver la ficha de la L1). En esta lección se suma una razón propia: <strong>su problema matemático es de optimización</strong>, y la Unidad 1 no tiene con qué resolverlo. El máximo del ingreso se lee aproximado en el gráfico ("cercano a 200"), sin la fórmula del vértice ni la derivada. En la Unidad 3 el mismo cálculo es exacto: \(I'(x) = -34.64x + 6846.73 = 0\) da \(x \approx 197.65\).</p>
-<p>Es la lección de la actividad con más material reutilizable si el ciclo va a la Unidad 3.</p>
+<p>Es la lección de la actividad con más material reutilizable, y pasa a U3T3L5 sin el ajuste: la recta del precio se entrega. Ahí aporta lo que el edificio no tenía: un precio que sale de datos reales y que vale solo en el tramo de esos datos.</p>
 <h2 id="diagnóstico-de-la-versión-implementada">Diagnóstico de la versión implementada</h2>
 <p>La clase ajusta una recta a cinco datos de producción y precio, multiplica el precio por la cantidad para obtener el ingreso y lee en el gráfico la producción que lo hace máximo. Cada paso viene indicado: qué comando usar, qué funciones multiplicar, qué forma tiene el gráfico. El estudiante sigue instrucciones y no decide nada de lo que la clase llama matematizar.</p>
 <h3 id="secuencia">Secuencia</h3>
@@ -254,7 +254,7 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </ul>
 <h2 id="recursos">Recursos</h2>
 <ul>
-<li><strong>Tabla de datos de cinco años</strong> (producción en miles de toneladas y precio promedio en $/kg, "estimados a partir de ODEPA"). Es el insumo principal si el ciclo va a la Unidad 3. Los datos no están verificados contra la fuente.</li>
+<li><strong>Tabla de datos de cinco años</strong> (producción en miles de toneladas y precio promedio en $/kg, "estimados a partir de ODEPA"). Es el insumo principal de las paltas en U3T3L5. Los datos no están verificados contra la fuente.</li>
 <li><strong>Gráficos de GeoGebra:</strong> la nube de puntos (<code>c5dbd366803d.png</code>), la recta de ajuste (<code>325f3794d109.png</code>), la parábola del ingreso con su máximo (<code>04f4e415269b.png</code>) y los tres bosquejos de la pregunta 4. Se reutilizan, redibujados en la paleta MatCon.</li>
 <li><strong>Applet de deslizadores</strong> (<code>kwjn4tdd</code>) y <code>GeoGebra2.ggb</code> (<code>481c350760d2.ggb</code>).</li>
 <li><strong>Video</strong> "¿Cómo se calcula el ingreso?": contaba que el ingreso es precio por cantidad y que el precio baja cuando hay más paltas, con animaciones de paltas y signos peso. No se reutiliza (decisión 5 del plan); cabe en dos líneas del Contexto.</li>
@@ -262,15 +262,11 @@ table.meta th{background:var(--surface-2);color:var(--ink);width:11rem}
 </ul>
 <h2 id="se-conserva-y-sale">Se conserva y sale</h2>
 <ul>
-<li><strong>Se conserva</strong>, para la Unidad 3 si el ciclo va allá: la tabla de datos, la recta de ajuste, la construcción \(I(x) = p(x) \cdot x\) con el cuidado de las unidades (miles de toneladas por pesos por kilogramo da millones de pesos), y los gráficos.</li>
-<li><strong>Sale:</strong> la lección de la Unidad 1; el ajuste con deslizadores sin criterio; la lectura aproximada del máximo en el gráfico; la pregunta de la forma del gráfico; las dos Toma nota de etapas del ciclo; el video; el Ticket de ordenar acciones.</li>
+<li><strong>Se conserva</strong>, en U3T3L5: la tabla de datos, la recta de ajuste (entregada), la construcción \(I(x) = p(x) \cdot x\) con el cuidado de las unidades (miles de toneladas por pesos por kilogramo da millones de pesos), y los gráficos.</li>
+<li><strong>Sale:</strong> la lección de la Unidad 1; el ajuste de la recta, con deslizadores y con AjusteLineal; la lectura aproximada del máximo en el gráfico; la pregunta de la forma del gráfico; las dos Toma nota de etapas del ciclo; el video; el Ticket de ordenar acciones.</li>
 </ul>
 <h2 id="para-decidir">Para decidir</h2>
-<ul>
-<li><strong>Si el ciclo de las paltas va a la Unidad 3 o sale del curso.</strong> Si va, su lugar es la práctica del Tema 3 (U3T3L5, "Problemas de optimización"), como propone <code>LDI_Unidad_3_ruta.md</code>. Ahí la lección aporta lo que esa práctica no tiene: un precio que sale de ajustar datos, y no uno dado. El máximo se calcula con la derivada: \(I'(x) = -34.64x + 6846.73\) se anula en \(x \approx 197.65\), la mitad de donde la recta del precio llega a 0.</li>
-<li><strong>Si reemplaza al edificio de U3T3L5.</strong> El arriendo del edificio tiene la misma estructura (ingreso = precio · cantidad, con una cantidad que baja cuando sube el precio). Tener los dos en la misma práctica repite el problema. Las paltas suman el ajuste a datos y la evaluación del modelo (habilidad f y OA 3, "evaluar la necesidad de ajustar el modelo"); el edificio no.</li>
-<li><strong>Si el estudiante ajusta la recta o la recibe.</strong> En la Unidad 3 el ajuste lineal ya está en el proyecto (ajuste cuadrático de la caída). Dar la recta ahorra media clase.</li>
-</ul>
+<p>Sin decisiones pendientes. Quedaron tomadas el 2026-11-25: las paltas van a U3T3L5 y reemplazan al edificio, y la recta del precio se entrega. El máximo se calcula con la derivada: \(I'(x) = -34.64x + 6846.73\) se anula en \(x \approx 197.65\), dentro del tramo de 140 a 245 mil toneladas en que vale la recta.</p>
 
 </main>
 </div>
