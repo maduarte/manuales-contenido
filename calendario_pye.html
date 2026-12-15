@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de trabajo PyE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#fcfbfe; --surface:#f3f1f8; --surface-2:#ebe7f4; --line:#e0dcea;
+  --ink:#231d3b; --muted:#625c76;
+  --purple:#423475; --purple-ink:#423475; --on-purple:#ffffff;
+  --red:#d45762; --red-ink:#a8323e; --red-tint:#fbeef0;
+  --green:#61b89a; --green-ink:#2c7a5f; --green-tint:#eaf6f1;
+  --blue:#4aa7ba; --blue-ink:#27788a;
+  --orange:#f3972d; --orange-ink:#a85f0c;
+  --yellow:#f0f57d;
+  --code-bg:#eeebf6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+    --ink:#ece9f6; --muted:#aaa4c2;
+    --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+    --red-ink:#f0939b; --red-tint:#2e1b2c;
+    --green-ink:#86d6b9; --green-tint:#18302b;
+    --blue-ink:#85cfdd; --orange-ink:#f7b667;
+    --code-bg:#2a2548;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#16132a; --surface:#1f1b36; --surface-2:#29244a; --line:#35305a;
+  --ink:#ece9f6; --muted:#aaa4c2;
+  --purple:#4a3b86; --purple-ink:#b9adf0; --on-purple:#ffffff;
+  --red-ink:#f0939b; --red-tint:#2e1b2c;
+  --green-ink:#86d6b9; --green-tint:#18302b;
+  --blue-ink:#85cfdd; --orange-ink:#f7b667;
+  --code-bg:#2a2548;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;margin:0}
+.strip{display:flex;height:6px}
+.strip span{flex:1}
+header.top{background:var(--purple);color:var(--on-purple);padding-block:2.4rem 2.2rem;padding-inline:16px}
+header.top .in{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0 0 .6rem}
+header.top h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 .8rem;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
+header.top .lead{max-width:68ch;margin:0;font-size:1.05rem;opacity:.93}
+.layout{max-width:1120px;margin:0 auto;padding-inline:16px;padding-block:2rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:3rem}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);align-self:start;font-size:.88rem;max-height:calc(100vh - 2rem);overflow:auto}
+nav.toc p{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+nav.toc a{color:var(--ink);text-decoration:none;display:block;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--surface-2);outline:none}
+nav.toc .sub a{padding-left:1.3rem;color:var(--muted)}
+main{min-width:0;max-width:760px}
+main h2{font-size:1.55rem;line-height:1.25;margin:3rem 0 1rem;color:var(--purple-ink);text-wrap:balance;font-weight:650}
+main h2:first-child{margin-top:0}
+main h3{font-size:1.2rem;margin:2.2rem 0 .7rem;text-wrap:balance;font-weight:620}
+main h4{font-size:1.1rem;margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+a{color:var(--purple-ink)}
+code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--code-bg);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:2.5rem 0}
+ul,ol{padding-left:1.3rem}
+li{margin:.3rem 0}
+li::marker{color:var(--purple-ink)}
+.tablewrap{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th{background:var(--purple);color:var(--on-purple);text-align:left;font-weight:600;padding:.55rem .7rem}
+td{padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--surface)}
+blockquote{margin:1.4rem 0;padding:1rem 1.2rem;background:var(--surface);border-radius:10px}
+blockquote p{margin:.4rem 0}
+blockquote .tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:.3rem;color:var(--muted)}
+blockquote.capsula{background:var(--green-tint)}
+blockquote.capsula .tag{color:var(--green-ink)}
+blockquote.revision{background:var(--red-tint)}
+blockquote.revision .tag{color:var(--red-ink)}
+.hito{display:flex;gap:.7rem;align-items:baseline;margin:1.6rem 0 .4rem;font-size:1.02rem;font-weight:620;line-height:1.4}
+.hito .hid{flex:none;background:var(--purple);color:var(--on-purple);font-family:"Geist Mono",ui-monospace,monospace;font-size:.78rem;font-weight:600;padding:.15rem .5rem;border-radius:999px;position:relative;top:-.08em}
+.hito + ul{margin-top:.2rem;padding-left:3.4rem}
+.leccion{border-top:1px solid var(--line);padding-top:1.4rem;margin-top:2.6rem}
+.leccion h4{font-size:1.3rem;margin-top:0;color:var(--purple-ink);text-wrap:balance}
+.leccion h4 .ln{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+details{margin:1rem 0}
+summary{cursor:pointer;font-weight:600;color:var(--purple-ink);padding:.35rem 0}
+summary:focus-visible{outline:2px solid var(--purple-ink);outline-offset:3px;border-radius:4px}
+.arco{list-style:none;padding:0;counter-reset:a;display:grid;gap:.7rem}
+.arco li{counter-increment:a;position:relative;padding-left:3rem;min-height:2.2rem;max-width:none}
+.arco li::before{content:counter(a);position:absolute;left:0;top:0;background:var(--surface-2);color:var(--purple-ink);font-weight:650;border-radius:50%;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-family:"Geist Mono",monospace}
+.paso{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;margin:1.3rem 0}
+.paso .num{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--purple-ink);background:var(--surface-2);border-radius:8px;height:2.4rem;display:grid;place-items:center}
+.paso p{margin:0}
+.paso + ul{padding-left:4.6rem}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.5rem 0 2rem}
+.fase{background:var(--surface);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.fase .fn{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.fase .ft{font-weight:650;color:var(--purple-ink);font-size:1.05rem}
+.fase .fp{font-family:"Geist Mono",monospace;font-size:.82rem;color:var(--muted)}
+.fase .rv{margin-top:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.fase .rv span{font-size:.75rem;font-weight:600;color:var(--red-ink);background:var(--red-tint);border-radius:999px;padding:.1rem .55rem}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:1.5rem}
+  nav.toc{position:static;max-height:none;background:var(--surface);border-radius:10px;padding:1rem}
+  .fases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:460px){ .fases{grid-template-columns:1fr} .hito + ul{padding-left:1.3rem} .paso + ul{padding-left:1.3rem} }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div class="strip"><span style="background:#423475"></span><span style="background:#d45762"></span><span style="background:#61b89a"></span><span style="background:#f0f57d"></span><span style="background:#4aa7ba"></span><span style="background:#f3972d"></span></div>
+<header class="top"><div class="in">
+<p class="eyebrow">Probabilidad y Estadística · equipo de contenido</p>
+<h1>Calendario de trabajo, 15 de diciembre a 29 de enero</h1>
+<p class="lead">Quién hace qué cada semana para dejar listas las cinco unidades del curso el 29 de enero de 2027.</p>
+</div></header>
+<div class="layout">
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#plazo">Plazo</a></li><li><a href="#qui-n-hace-qu">Quién hace qué</a></li><li><a href="#calendario-por-semana">Calendario por semana</a></li><li><a href="#hitos">Hitos</a></li><li><a href="#cu-ndo-una-lecci-n-est-lista">Cuándo una lección está lista</a></li></ol></nav>
+<main>
+<h2 id="plazo">Plazo</h2>
+<p>El 29 de enero de 2027 quedan listas las cinco unidades de PyE: la Unidad 1 remodelada, la Unidad 2 adaptada a los estándares actuales, la Unidad 3 corregida, y las Unidades 4 y 5 construidas.</p>
+<p>Hay 30 días hábiles. No se trabaja el 24, 25 y 31 de diciembre ni el 1 de enero.</p>
+<h2 id="qui-n-hace-qu">Quién hace qué</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Horas por semana</th>
+<th>Trabajo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mauricio</td>
+<td>20</td>
+<td>Estructura de la Unidad 1 y modelo de U1T1L1; decide los cambios de las lecciones de la Unidad 1; Unidad 3; produce las Unidades 4 y 5</td>
+</tr>
+<tr>
+<td>Amitai</td>
+<td>8</td>
+<td>Estructura de la Unidad 1 y modelo de U1T1L1; produce lecciones de las Unidades 4 y 5</td>
+</tr>
+<tr>
+<td>Ricardo</td>
+<td>15</td>
+<td>Estructura de la Unidad 1 y modelo de U1T1L1; listas de cambios de la Unidad 2; revisa y decide las lecciones de la Unidad 2 y del Tema 2 de la Unidad 1</td>
+</tr>
+<tr>
+<td>Román</td>
+<td>40</td>
+<td>Temas 1 y 3 de la Unidad 1, evaluación de la Unidad 1 y Tema 3 de la Unidad 2</td>
+</tr>
+<tr>
+<td>Manuel</td>
+<td>20, desde el 4 de enero</td>
+<td>Tema 2 de la Unidad 1 y Temas 1 y 2 de la Unidad 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Román toma el Tema 3 de la Unidad 2 porque recibe la correlación que sale de la Unidad 1, que él mismo deja ordenada.</p>
+<h2 id="calendario-por-semana">Calendario por semana</h2>
+<p>Las lecciones de la Unidad 1 van con su número nuevo, según la planificación de la unidad.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Mauricio y Amitai</th>
+<th>Ricardo</th>
+<th>Román</th>
+<th>Manuel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 al 18 de diciembre</td>
+<td>Con Ricardo: estructura de la Unidad 1 (martes 16) y U1T1L1 modelada (viernes 18). Mauricio: correcciones de la Unidad 3 y comentarios del Tema 1 de la Unidad 4. Unidad 4: U4T2L1 a U4T2L4</td>
+<td>Con Mauricio y Amitai: estructura de la Unidad 1 y U1T1L1</td>
+<td>Lee la planificación, el encargo y el mapa de la Unidad 1. Recomendaciones de T1L2 a T1L5</td>
+<td>—</td>
+</tr>
+<tr>
+<td>21 al 23 de diciembre</td>
+<td>Rutas de las cuatro lecciones nuevas de la Unidad 1. Unidad 4: U4T2L5, U4T2L6 y evaluación del Tema 2</td>
+<td>Listas de cambios de la Unidad 2, Tema 1</td>
+<td>T1L2 (agrupar datos) y T1L3 (gráfico de líneas)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>28 al 30 de diciembre</td>
+<td>Mauricio: Unidad 3 corregida en los Docs. Ruta del Tema 3 de la Unidad 4; U4T3L1 y U4T3L2</td>
+<td>Listas de cambios de la Unidad 2, Tema 2</td>
+<td>T1L4 (variación porcentual) y T1L5 (gráfico circular)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4 al 8 de enero</td>
+<td>Unidad 4: U4T3L3 a U4T3L7</td>
+<td>Listas de cambios de la Unidad 2, Tema 3. Recibe a Manuel con U1T1L1 como modelo</td>
+<td>T1L6 (práctica), T1L7 (ejercitación, nueva) y T3L1 (medidas de posición)</td>
+<td>Lee U1T1L1 y la planificación. T2L1 (histogramas)</td>
+</tr>
+<tr>
+<td>11 al 15 de enero</td>
+<td>Evaluación del Tema 3 de la Unidad 4. Unidad 5, Tema 1: L1 a L5</td>
+<td>Revisa el Tema 2 de la Unidad 1</td>
+<td>T3L2 (diagrama de cajón, fusión), T3L3 (dispersión) y T3L4 (línea de tendencia a mano, nueva)</td>
+<td>T2L2 (comparar distribuciones), T2L3 (práctica) y T2L4 (ejercitación, nueva)</td>
+</tr>
+<tr>
+<td>18 al 22 de enero</td>
+<td>Unidad 5: U5T1L6, evaluación del Tema 1; Tema 2: L1 a L4</td>
+<td>Revisa y decide la Unidad 2, Tema 1</td>
+<td>T3L5 (práctica, fusión), T3L6 (ejercitación, nueva) y evaluación de la Unidad 1</td>
+<td>Unidad 2, Tema 1</td>
+</tr>
+<tr>
+<td>25 al 29 de enero</td>
+<td>Unidad 5: U5T2L5, U5T2L6, evaluación del Tema 2; Tema 3 y su evaluación</td>
+<td>Revisa y decide la Unidad 2, Temas 2 y 3</td>
+<td>Unidad 2, Tema 3, con la lección nueva de correlación</td>
+<td>Unidad 2, Tema 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mauricio decide los cambios de cada lección de la Unidad 1 la misma semana en que llegan. Lo que no alcance del Tema 3 de la Unidad 5 pasa a febrero.</p>
+<h2 id="hitos">Hitos</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Qué queda listo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>martes 16 de diciembre</td>
+<td>Estructura de la Unidad 1 aprobada</td>
+</tr>
+<tr>
+<td>viernes 18 de diciembre</td>
+<td>U1T1L1 modelada, como ejemplo para el resto de la unidad</td>
+</tr>
+<tr>
+<td>martes 30 de diciembre</td>
+<td>Unidad 3 corregida. Rutas de las lecciones nuevas de la Unidad 1. Tema 2 de la Unidad 4</td>
+</tr>
+<tr>
+<td>viernes 8 de enero</td>
+<td>Unidad 1, Tema 1. Listas de cambios de la Unidad 2</td>
+</tr>
+<tr>
+<td>viernes 15 de enero</td>
+<td>Unidad 1, Tema 2. Unidad 4 completa</td>
+</tr>
+<tr>
+<td>viernes 22 de enero</td>
+<td>Unidad 1 completa, con su evaluación</td>
+</tr>
+<tr>
+<td>viernes 29 de enero</td>
+<td>Unidad 2 completa. Unidad 5 completa</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cu-ndo-una-lecci-n-est-lista">Cuándo una lección está lista</h2>
+<ul>
+<li>El guion final está en su Doc, con el formato actual.</li>
+<li>Mauricio aprobó los cambios de las Unidades 1, 4 y 5; Ricardo, los de la Unidad 2.</li>
+<li>Las claves están revisadas y las imágenes nuevas tienen su boceto o su nota de diseño.</li>
+</ul>
+
+</main>
+</div>
+</body>
+</html>
